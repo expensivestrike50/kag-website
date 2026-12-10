@@ -1,0 +1,47 @@
+<!--meta {"title": "I’m New", "css": "im-new", "description": "New to Kingdom Alignment Global? Tell us about yourself and take your next step."} -->
+<section class="section bg-cream new">
+  <div class="container new__inner">
+    <div class="new__intro">
+      <h1 class="new__title">New Here?<br><span class="accent">Welcome Home.</span></h1>
+      <p class="new__lead">Come as you are. Here you’ll find a family that prays with you, grows with you, and helps you discover God’s purpose for your life. Whatever your story, there’s a place for you here.</p>
+      <h2 class="new__next">What happens next</h2>
+      <ol class="new__steps">
+        <li><span class="new__num" aria-hidden="true">1</span><div><h3>Tell us about yourself</h3><p>Fill in the form so we can get to know you.</p></div></li>
+        <li><span class="new__num" aria-hidden="true">2</span><div><h3>We’ll reach out</h3><p>A member of our team will get back to you within 24 to 48 hours.</p></div></li>
+        <li><span class="new__num" aria-hidden="true">3</span><div><h3>Join us this week</h3><p>Worship with us on Sundays at 10:00 AM GMT in Accra, or online daily at 5:00 PM GMT.</p></div></li>
+      </ol>
+      <p class="new__talk">Prefer to talk? WhatsApp us at <a href="https://wa.me/233555567406" target="_blank" rel="noopener">+233 55 556 7406</a></p>
+    </div>
+
+    <form class="new__card" data-thanks="thank-you.html" novalidate>
+      <div class="new__card-head">
+        <h2>Tell Us About You</h2>
+        <p>Fields marked * are required.</p>
+      </div>
+      <div class="new__row">
+        <div class="field"><label for="new-first">First Name *</label><input class="input" id="new-first" name="first_name" type="text" placeholder="Ama" autocomplete="given-name" required></div>
+        <div class="field"><label for="new-last">Last Name *</label><input class="input" id="new-last" name="last_name" type="text" placeholder="Mensah" autocomplete="family-name" required></div>
+      </div>
+      <div class="field"><label for="new-email">Email *</label><input class="input" id="new-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="field"><label for="new-phone">Phone / WhatsApp *</label><input class="input" id="new-phone" name="phone" type="tel" placeholder="+233" autocomplete="tel" required></div>
+      <fieldset class="new__choice">
+        <legend>How should we contact you?</legend>
+        <div class="new__chips">
+          <label class="new__chip"><input type="radio" name="contact_method" value="WhatsApp" checked><span>WhatsApp</span></label>
+          <label class="new__chip"><input type="radio" name="contact_method" value="Email"><span>Email</span></label>
+          <label class="new__chip"><input type="radio" name="contact_method" value="Phone Call"><span>Phone Call</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="new__choice">
+        <legend>How will you join us?</legend>
+        <div class="new__chips">
+          <label class="new__chip"><input type="radio" name="join_method" value="In person in Accra" checked><span>In person in Accra</span></label>
+          <label class="new__chip"><input type="radio" name="join_method" value="Online"><span>Online</span></label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="new-msg">Questions or Prayer Requests</label><textarea class="textarea" id="new-msg" name="message" placeholder="Anything you’d like us to know or pray about?"></textarea></div>
+      <button class="btn btn--dark btn--block new__submit" type="submit">Submit</button>
+      <p class="new__note">We’ll only use your details to welcome you and help you get connected.</p>
+    </form>
+  </div>
+</section>

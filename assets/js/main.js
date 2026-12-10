@@ -1,0 +1,102 @@
+/* Kingdom Alignment Global — shared behaviour */
+(function () {
+  "use strict";
+
+  /* ---- Menu overlay ---- */
+  const body = document.body;
+  const menuBtn = document.querySelector("[data-menu-toggle]");
+  if (menuBtn) {
+    menuBtn.addEventListener("click", () => {
+      const open = body.classList.toggle("menu-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && body.classList.contains("menu-open")) {
+        body.classList.remove("menu-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---- Current page in nav ---- */
+  const here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".site-nav a").forEach((a) => {
+    if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
+  });
+
+  /* ---- Square-grid corner pattern ----
+     <div class="sq-pattern sq-pattern--tr" data-w="312" data-h="400" data-ink="#2A2016" data-lo=".03" data-hi=".13" data-seed="7"></div>
+     11px squares on a 24px pitch, fading out from the named corner with seeded random dropout. */
+  document.querySelectorAll(".sq-pattern").forEach((el, i) => {
+    const w = +el.dataset.w || 312, h = +el.dataset.h || 400;
+    const ink = el.dataset.ink || "#2A2016";
+    const lo = el.dataset.lo != null ? +el.dataset.lo : 0.03;
+    const hi = el.dataset.hi != null ? +el.dataset.hi : 0.13;
+    let seed = +el.dataset.seed || 7 + i * 13;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const corner = (el.className.match(/sq-pattern--(tr|tl|br|bl)/) || [, "tr"])[1];
+    const cols = Math.floor(w / 24), rows = Math.floor(h / 24);
+    const cx = corner.includes("r") ? cols - 1 : 0, cy = corner.includes("b") ? rows - 1 : 0;
+    const maxD = Math.hypot(cols, rows);
+    let rects = "";
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const keep = 1 - (Math.hypot(c - cx, r - cy) / maxD) * 1.25;
+      if (keep <= 0 || rnd() > keep * 0.95) continue;
+      const op = (lo + (hi - lo) * keep).toFixed(3);
+      rects += `<rect x="${c * 24 + 6}" y="${r * 24 + 6}" width="11" height="11" rx="2" fill="${ink}" fill-opacity="${op}"/>`;
+    }
+    el.style.width = w + "px"; el.style.height = h + "px";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+  });
+
+  /* ---- Single-choice groups (amount chips, tabs, filters) ----
+     <div data-choice> <button data-choice-item class="is-active">…</button> … </div> */
+  document.querySelectorAll("[data-choice]").forEach((group) => {
+    group.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-choice-item]");
+      if (!item || !group.contains(item)) return;
+      group.querySelectorAll("[data-choice-item]").forEach((b) => {
+        b.classList.toggle("is-active", b === item);
+        b.setAttribute("aria-pressed", String(b === item));
+      });
+      group.dispatchEvent(new CustomEvent("choice", { detail: item }));
+    });
+  });
+
+  /* ---- Tab panels ----
+     <div data-tabs> <button data-tab="a">…</button> … <div data-panel="a">…</div> */
+  document.querySelectorAll("[data-tabs]").forEach((root) => {
+    const tabs = root.querySelectorAll("[data-tab]");
+    const show = (id) => {
+      tabs.forEach((t) => t.classList.toggle("is-active", t.dataset.tab === id));
+      root.querySelectorAll("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== id));
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.tab)));
+  });
+
+  /* ---- Horizontal carousels ----
+     <div data-carousel> <button data-prev> <div data-track>…</div> <button data-next> */
+  document.querySelectorAll("[data-carousel]").forEach((root) => {
+    const track = root.querySelector("[data-track]");
+    if (!track) return;
+    const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 20 : 400);
+    root.querySelectorAll("[data-prev]").forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" })));
+    root.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" })));
+  });
+
+  /* ---- Forms: go to the thank-you page (no backend yet) ---- */
+  document.querySelectorAll("form[data-thanks]").forEach((f) => {
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      location.href = f.dataset.thanks || "thank-you.html";
+    });
+  });
+
+  /* ---- Reveal on scroll ---- */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" }) : null;
+  document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("is-visible")));
+})();

@@ -1,0 +1,169 @@
+<!--meta {"title": "Give Online", "css": "give-online", "scripts": ["give-online.js"], "description": "Sow into the Kingdom. Give online to Kingdom Alignment Global as a one-time gift or as a monthly Kingdom Partner."} -->
+<nav class="gv-subnav" aria-label="Giving">
+  <div class="container gv-subnav__inner">
+    <a class="gv-subnav__title" href="give.html">Giving</a>
+    <ul class="gv-subnav__list">
+      <li><a class="is-active" href="give.html#why-give">Why Give?</a></li>
+      <li><a href="give.html#where-it-goes">Where It Goes</a></li>
+      <li><a href="give.html#how-to-give">How to Give</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="section bg-cream go-main">
+  <div class="sq-pattern sq-pattern--tr" data-w="312" data-h="456" data-seed="7"></div>
+  <div class="sq-pattern sq-pattern--bl" data-w="312" data-h="600" data-seed="21"></div>
+  <div class="container go-main__inner">
+    <div class="go-intro">
+      <h1 class="go-intro__title">Sow Into<br><span>the Kingdom.</span></h1>
+      <p class="go-intro__text">Your generosity fuels worship and sound production, discipleship resources, apostolic outreach, compassion projects, and Kingdom Alignment Hubs around the world.</p>
+      <h2 class="go-intro__h">Your gift makes an impact</h2>
+      <dl class="go-impact">
+        <div><dt>GHS 20</dt><dd>provides study materials for a new believer</dd></div>
+        <div><dt>GHS 100</dt><dd>sponsors one hour of broadcast ministry</dd></div>
+        <div><dt>GHS 500</dt><dd>funds an outreach event in a community</dd></div>
+        <div><dt>GHS 1,000</dt><dd>sponsors a discipleship training session</dd></div>
+      </dl>
+      <h3 class="go-intro__other">Other ways to give</h3>
+      <p class="go-intro__note">Prefer Bank Transfer or Mobile Money? Email <a href="mailto:give@kingdombearer.com">give@kingdombearer.com</a> and we’ll send you the details.</p>
+    </div>
+
+    <form class="go-card" data-thanks="thank-you.html" data-give-form>
+      <input type="hidden" name="frequency" value="One-Time">
+      <input type="hidden" name="amount" value="100">
+      <input type="hidden" name="fund" value="General Ministry Fund">
+
+      <div class="go-freq" data-choice data-field="frequency" role="group" aria-label="Gift frequency">
+        <button type="button" class="is-active" data-choice-item data-value="One-Time" aria-pressed="true">One-Time</button>
+        <button type="button" data-choice-item data-value="Monthly Partner" aria-pressed="false">Monthly Partner</button>
+      </div>
+
+      <div class="go-block">
+        <p class="go-label" id="go-amount-label">Select Amount (GHS)</p>
+        <div class="go-amounts" data-choice data-amounts role="group" aria-labelledby="go-amount-label">
+          <button type="button" data-choice-item data-value="20" aria-pressed="false">GHS 20</button>
+          <button type="button" data-choice-item data-value="50" aria-pressed="false">GHS 50</button>
+          <button type="button" class="is-active" data-choice-item data-value="100" aria-pressed="true">GHS 100</button>
+          <button type="button" data-choice-item data-value="200" aria-pressed="false">GHS 200</button>
+          <button type="button" data-choice-item data-value="500" aria-pressed="false">GHS 500</button>
+          <button type="button" data-choice-item data-value="1000" aria-pressed="false">GHS 1000</button>
+        </div>
+        <label class="go-other">
+          <span class="go-other__cur" aria-hidden="true">₵</span>
+          <span class="sr-only">Other amount in Ghana cedis</span>
+          <input type="number" inputmode="decimal" min="1" step="any" name="other_amount" placeholder="Other amount" data-other-amount>
+        </label>
+      </div>
+
+      <div class="go-block">
+        <p class="go-label" id="go-fund-label">Designate Your Gift</p>
+        <div class="go-funds" data-choice data-field="fund" role="group" aria-labelledby="go-fund-label">
+          <button type="button" class="go-fund is-active" data-choice-item data-value="General Ministry Fund" data-key="general" aria-pressed="true">
+            <span class="go-fund__radio" aria-hidden="true"><img class="on" src="assets/img/pages/give-online/radio-on.svg" alt="" width="20" height="20"><img class="off" src="assets/img/pages/give-online/radio-off.svg" alt="" width="20" height="20"></span>
+            <span class="go-fund__text"><strong>General Ministry Fund</strong><span>Where it’s needed most</span></span>
+          </button>
+          <button type="button" class="go-fund" data-choice-item data-value="Media &amp; Broadcast" data-key="media" aria-pressed="false">
+            <span class="go-fund__radio" aria-hidden="true"><img class="on" src="assets/img/pages/give-online/radio-on.svg" alt="" width="20" height="20"><img class="off" src="assets/img/pages/give-online/radio-off.svg" alt="" width="20" height="20"></span>
+            <span class="go-fund__text"><strong>Media &amp; Broadcast</strong><span>Reach more lives through our daily podcast</span></span>
+          </button>
+          <button type="button" class="go-fund" data-choice-item data-value="Outreach &amp; Community" data-key="outreach" aria-pressed="false">
+            <span class="go-fund__radio" aria-hidden="true"><img class="on" src="assets/img/pages/give-online/radio-on.svg" alt="" width="20" height="20"><img class="off" src="assets/img/pages/give-online/radio-off.svg" alt="" width="20" height="20"></span>
+            <span class="go-fund__text"><strong>Outreach &amp; Community</strong><span>Support local missions and welfare</span></span>
+          </button>
+          <button type="button" class="go-fund" data-choice-item data-value="Building Fund" data-key="building" aria-pressed="false">
+            <span class="go-fund__radio" aria-hidden="true"><img class="on" src="assets/img/pages/give-online/radio-on.svg" alt="" width="20" height="20"><img class="off" src="assets/img/pages/give-online/radio-off.svg" alt="" width="20" height="20"></span>
+            <span class="go-fund__text"><strong>Building Fund</strong><span>Help us build and expand our facilities</span></span>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="go-submit" data-give-label>Give GHS 100</button>
+      <p class="go-secure"><img src="assets/img/pages/give-online/icon-lock.svg" alt="" width="16" height="16">Secure and encrypted. Your information is always safe.</p>
+    </form>
+  </div>
+</section>
+
+<section class="section bg-white gv-taps">
+  <div class="sq-pattern sq-pattern--br gv-taps__pat" data-w="242" data-h="156" data-seed="9" data-ink="#1E1A2A" data-hi=".11"></div>
+  <div class="container gv-taps__inner">
+    <div class="gv-steps reveal" role="img" aria-label="How to give in 4 steps: 1 choose an amount, 2 pick MoMo or bank, 3 confirm with your PIN, 4 gift received">
+      <img src="assets/img/pages/give-online/steps-sketch.svg" alt="" width="500" height="494" loading="lazy">
+      <span class="t b" style="left:24%;top:24.9%;--fs:7.5">GHS 50</span>
+      <span class="t b" style="left:32%;top:24.9%;--fs:7.5">GHS 100</span>
+      <span class="t b" style="left:23.4%;top:30.16%;--fs:7.5">GHS 200</span>
+      <span class="t b" style="left:33%;top:30.16%;--fs:7.5">Other</span>
+      <span class="t b w" style="left:27.4%;top:37.45%;--fs:8">Continue</span>
+      <span class="t m g" style="left:28%;top:10.93%;--fs:7">Your gift</span>
+      <span class="t k" style="left:24.8%;top:16.6%;--fs:15">GHS 100</span>
+      <span class="t k" style="left:10%;top:4.45%;--fs:30">1</span>
+      <span class="t b" style="left:19.6%;top:46.15%;--fs:13">Choose an amount</span>
+      <span class="t m g" style="left:78.2%;top:10.93%;--fs:7">Pay with</span>
+      <span class="t k" style="left:77.6%;top:15.38%;--fs:11">MoMo</span>
+      <span class="t s" style="left:76.6%;top:18.62%;--fs:6.5">Mobile Money</span>
+      <span class="t b" style="left:80.8%;top:27.33%;--fs:10">Bank</span>
+      <span class="t b w" style="left:79%;top:37.45%;--fs:8">Next</span>
+      <span class="t k" style="left:60%;top:4.45%;--fs:30">2</span>
+      <span class="t b" style="left:69.4%;top:46.15%;--fs:13">Pick MoMo or bank</span>
+      <span class="t b" style="left:24.8%;top:60.32%;--fs:8">Enter MoMo PIN</span>
+      <span class="t b" style="left:24.8%;top:68.83%;--fs:8">1</span>
+      <span class="t b" style="left:29.6%;top:68.83%;--fs:8">2</span>
+      <span class="t b" style="left:34.4%;top:68.83%;--fs:8">3</span>
+      <span class="t b" style="left:24.6%;top:73.68%;--fs:8">4</span>
+      <span class="t b" style="left:29.6%;top:73.68%;--fs:8">5</span>
+      <span class="t b" style="left:34.4%;top:73.68%;--fs:8">6</span>
+      <span class="t b" style="left:24.8%;top:78.54%;--fs:8">7</span>
+      <span class="t b" style="left:29.6%;top:78.54%;--fs:8">8</span>
+      <span class="t b" style="left:34.4%;top:78.54%;--fs:8">9</span>
+      <span class="t b" style="left:29.4%;top:83.4%;--fs:8">0</span>
+      <span class="t k" style="left:10%;top:53.44%;--fs:30">3</span>
+      <span class="t b" style="left:17.4%;top:95.14%;--fs:13">Confirm with your PIN</span>
+      <span class="t k" style="left:74.6%;top:75.3%;--fs:12">Thank you!</span>
+      <span class="t s g2" style="left:74.6%;top:78.95%;--fs:7.5">GHS 100 received</span>
+      <span class="t k" style="left:60%;top:53.44%;--fs:30">4</span>
+      <span class="t b" style="left:73%;top:95.14%;--fs:13">Gift received</span>
+    </div>
+    <div class="gv-taps__copy reveal">
+      <h2 class="gv-taps__title">Give in a few taps.</h2>
+      <p class="gv-taps__text">Give by Mobile Money, bank transfer or card. Choose a one-time gift or become a monthly Kingdom Partner.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-cream gv-faq" id="faq">
+  <div class="sq-pattern sq-pattern--br go-faq-pat" data-w="264" data-h="192" data-seed="10"></div>
+  <div class="sq-pattern sq-pattern--bl go-faq-pat" data-w="312" data-h="600" data-seed="14"></div>
+  <div class="container gv-faq__inner">
+    <div class="gv-faq__head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="gv-faq__title">Questions About Giving</h2>
+      <p class="gv-faq__text">Still have a question? Email us at <a href="mailto:give@kingdombearer.com">give@kingdombearer.com</a> and our team will get back to you.</p>
+    </div>
+    <div class="accordion gv-acc reveal">
+      <details open>
+        <summary>How can I give?</summary>
+        <div>You can give online by Mobile Money, bank transfer or card. Choose a one-time gift or become a monthly Kingdom Partner.</div>
+      </details>
+      <details>
+        <summary>Can I choose where my gift goes?</summary>
+        <div>Yes. When you give, designate your gift to the General Ministry Fund, Media &amp; Broadcast, Outreach &amp; Community or the Building Fund.</div>
+      </details>
+      <details>
+        <summary>How do I give by bank transfer?</summary>
+        <div>Transfer your gift to our GCB Bank Ghana account, then email give@kingdombearer.com with your name and proof of payment.</div>
+      </details>
+      <details>
+        <summary>What does it mean to be a Monthly Partner?</summary>
+        <div>Partners sow a seed every month to sustain our broadcasts, outreach and discipleship. You receive a monthly newsletter, dedicated prayer coverage, digital resources and partner recognition.</div>
+      </details>
+      <details>
+        <summary>Is giving online safe?</summary>
+        <div>Yes. Online giving is secure and encrypted, so your information is always safe.</div>
+      </details>
+      <details>
+        <summary>How is my gift used?</summary>
+        <div>We steward every gift with integrity and accountability across ministry and teaching, community outreach, media and broadcast, and administration.</div>
+      </details>
+    </div>
+  </div>
+</section>

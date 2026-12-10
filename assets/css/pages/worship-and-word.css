@@ -1,0 +1,201 @@
+/* Worship & Word */
+
+/* ---- Sub navigation ---- */
+.ww-subnav { background: #F6F6F6; border-top: 2px solid #1C2023; }
+.ww-subnav__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 62px; padding-inline: calc(var(--gutter) + 16px); }
+.ww-subnav__title { font-size: 24px; font-weight: 600; color: #1C2023; white-space: nowrap; }
+.ww-subnav__list { display: flex; align-items: flex-start; height: 62px; overflow-x: auto; scrollbar-width: none; }
+.ww-subnav__list::-webkit-scrollbar { display: none; }
+.ww-subnav__list a { display: block; padding: 18px; font-size: 16px; color: #1C2023; white-space: nowrap; border-bottom: 3px solid transparent; transition: border-color .15s; }
+.ww-subnav__list a:hover { border-bottom-color: rgba(28,32,35,.3); }
+.ww-subnav__list a.is-active { border-bottom-color: #1C2023; }
+
+/* ---- Hero ---- */
+.ww-hero { min-height: 658px; display: flex; color: var(--white); background: #000; }
+.ww-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ww-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.7)), rgba(0,0,0,.45); }
+.ww-hero__inner { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 104px; padding-bottom: 72px; }
+.ww-hero__title { max-width: 800px; font-size: 64px; font-weight: 900; line-height: 64px; }
+.ww-hero__text { max-width: 800px; margin-top: 40px; font-size: 20px; line-height: 32px; color: #ECECEC; }
+.ww-hero__btn { margin-top: 48px; min-height: 56px; padding: 17px 32px; font-size: 20px; font-weight: 400; color: #000; }
+
+/* ---- Shared dark bits ---- */
+.ww-dark { background: #2D2D2E; color: var(--white); }
+.ww-pat.sq-pattern--br { right: 24px; bottom: 24px; }
+.ww-pat.sq-pattern--bl { left: 24px; bottom: 24px; }
+.ww-pat.sq-pattern--tr { right: 24px; top: 24px; }
+.ww-eyebrow { font-size: 14px; font-weight: 700; letter-spacing: 2.24px; color: var(--lilac); }
+.ww-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-size: 16px; font-weight: 600; white-space: nowrap; transition: transform .15s ease, opacity .15s; }
+.ww-pill:hover { transform: translateY(-1px); }
+.ww-pill img { flex-shrink: 0; }
+.ww-pill--white { background: var(--white); color: var(--ink); }
+.ww-pill--outline { border: 1.5px solid var(--white); color: var(--white); padding: 12px 24px; }
+.ww-pill--lg { padding: 14px 26px; }
+.ww-pill--block { width: 100%; font-weight: 700; padding: 12px 14px; }
+.ww-pill--outline.ww-pill--block { padding: 10px 14px; }
+
+/* ---- Our Sound ---- */
+.ww-sound { padding: 104px 0; }
+.ww-sound__inner { display: flex; align-items: center; gap: 60px; }
+.ww-sound__copy { flex: 0 0 auto; width: 469px; display: flex; flex-direction: column; gap: 22px; }
+.ww-sound__title { font-size: 50px; font-weight: 900; line-height: 1.08; letter-spacing: -0.75px; }
+.ww-sound__title span { color: var(--lilac); }
+.ww-sound__text { max-width: 440px; font-size: 18px; line-height: 1.65; opacity: .82; }
+.ww-pillars { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.ww-pillars li { display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 600; }
+.ww-sound__btns { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 12px; }
+
+.ww-media { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.ww-player { position: relative; display: flex; gap: 28px; padding: 28px; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; }
+.ww-player__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ww-player > *:not(.ww-player__bg) { position: relative; }
+.ww-player__cover { flex: 0 0 264px; width: 264px; height: 264px; border-radius: 8px; overflow: hidden; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+.ww-player__cover > img { width: 100%; height: 100%; object-fit: cover; }
+.ww-player__play { position: absolute; left: 211px; top: 216px; width: 66px; height: 69px; }
+.ww-player__tracks { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ww-player__head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; }
+.ww-player__kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.54px; color: var(--lilac); }
+.ww-player__name { font-size: 18px; font-weight: 700; }
+.ww-player__cols { display: flex; gap: 16px; }
+.ww-player__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ww-track { display: flex; align-items: center; gap: 12px; padding: 5px 10px 5px 8px; border-radius: 6px; transition: background-color .15s; }
+.ww-track:hover, .ww-track.is-playing { background: rgba(0,0,0,.35); }
+.ww-track__num { flex: 0 0 16px; width: 16px; text-align: center; font-size: 13px; font-weight: 600; opacity: .6; }
+.ww-track.is-playing .ww-track__num { opacity: 1; }
+.ww-track__art { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 4px; object-fit: cover; }
+.ww-track__text { display: flex; flex-direction: column; min-width: 0; }
+.ww-track__text strong { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ww-track__text span { font-size: 12px; font-weight: 500; opacity: .6; }
+.ww-track--all span { padding: 10px 0; font-size: 14px; font-weight: 600; color: #1DB954; }
+
+.ww-cards { display: flex; gap: 20px; }
+.ww-card { position: relative; flex: 1 1 0; min-width: 0; height: 230px; border-radius: 14px; overflow: hidden; }
+.ww-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.ww-card:hover .ww-card__img { transform: scale(1.03); }
+.ww-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(10,4,20,.92)); }
+.ww-card--live .ww-card__shade { background: linear-gradient(180deg, rgba(92,41,135,.15), rgba(10,4,20,.92)); }
+.ww-card__yt { position: absolute; right: 16px; top: 16px; }
+.ww-card__copy { position: absolute; left: 22px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ww-card__kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.54px; color: var(--lilac); }
+.ww-card__title { font-size: 22px; font-weight: 700; }
+.ww-card__btn { margin-top: 8px; padding: 9px 16px; border-radius: 50px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 700; }
+.ww-live { position: absolute; left: 57.3%; top: 16px; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 4px; background: var(--live); font-size: 11px; font-weight: 700; letter-spacing: 1.1px; }
+
+/* ---- Sermons ---- */
+.ww-sermons { padding: 96px 0 104px; }
+.ww-sermons__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+.ww-sermons__head > div { display: flex; flex-direction: column; gap: 12px; }
+.ww-sermons__titlerow { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.ww-sermons__title { font-size: 48px; font-weight: 900; letter-spacing: -0.48px; line-height: 1.2; }
+.ww-sermons__sub { font-size: 30px; font-weight: 700; padding: 2px 0; }
+.ww-sermons__text { max-width: 640px; font-size: 18px; line-height: 1.6; opacity: .8; }
+
+.ww-grid { display: flex; flex-direction: column; gap: 20px; }
+.ww-row1 { display: flex; gap: 20px; height: 520px; }
+.ww-row2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.ww-row3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.ww-tile__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+
+.ww-feature { position: relative; flex: 0 1 940px; min-width: 0; border-radius: 6px; overflow: hidden; }
+.ww-feature:hover .ww-tile__img { transform: scale(1.02); }
+.ww-feature__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(10,4,20,.7)); }
+.ww-feature__yt { position: absolute; right: 18px; top: 18px; }
+.ww-feature__btn { position: absolute; left: 28px; bottom: 28px; padding: 12px 20px; font-weight: 700; }
+.ww-badge { position: absolute; left: 20px; top: 20px; padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 1.1px; }
+.ww-badge--red { background: var(--live); color: var(--white); }
+.ww-badge--green { background: #1DB954; color: var(--ink); }
+
+.ww-podcast { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; border-radius: 6px; background: var(--purple); overflow: hidden; }
+.ww-podcast > *:not(.sq-pattern) { position: relative; z-index: 1; }
+.ww-podcast__pat.sq-pattern--br { right: -4px; bottom: -4px; }
+.ww-podcast__kicker { font-size: 13px; font-weight: 700; letter-spacing: 2.08px; color: var(--lilac); }
+.ww-podcast__title { max-width: 336px; font-size: 32px; font-weight: 700; line-height: 1.15; }
+.ww-podcast__text { max-width: 336px; font-size: 17px; line-height: 1.55; opacity: .85; }
+.ww-podcast__btns { margin-top: auto; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.ww-podcast__other { display: flex; gap: 10px; }
+
+.ww-episode { position: relative; height: 400px; border-radius: 6px; overflow: hidden; }
+.ww-episode:hover .ww-tile__img, .ww-episode:hover .ww-episode__crop img { transform: scale(1.03); }
+.ww-episode--dim::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,.3); }
+.ww-episode__crop { position: absolute; inset: 0; overflow: hidden; }
+.ww-episode__crop img { position: absolute; left: -50%; top: -12.9%; width: 166.67%; height: 161.29%; max-width: none; object-fit: cover; transition: transform .4s ease; }
+.ww-episode__shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,0) 15%, rgba(10,4,20,.55) 55%, rgba(10,4,20,.95)); }
+.ww-episode .ww-badge, .ww-episode__icon, .ww-episode__copy { z-index: 2; }
+.ww-episode__icon { position: absolute; right: 18px; top: 18px; }
+.ww-episode__copy { position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+.ww-episode__copy strong { max-width: 330px; font-size: 22px; font-weight: 700; line-height: 1.15; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.ww-episode__copy span { max-width: 330px; font-size: 14px; line-height: 1.5; opacity: .85; }
+
+.ww-video { display: flex; flex-direction: column; min-height: 285px; border-radius: 6px; overflow: hidden; background: #1E1E20; }
+.ww-video__thumb { position: relative; height: 191px; overflow: hidden; }
+.ww-video__thumb > img:first-child { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.ww-video:hover .ww-video__thumb > img:first-child { transform: scale(1.03); }
+.ww-video__yt { position: absolute; right: 10px; bottom: 10px; }
+.ww-video__body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 18px; }
+.ww-video__body strong { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.ww-video__body span { font-size: 12px; font-weight: 500; color: var(--lilac); }
+
+/* ---- CTA ---- */
+.ww-cta { color: var(--white); background: linear-gradient(180deg, #2D2D2E, #0E0E0E); padding: 136px 0 176px; }
+.ww-cta__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ww-cta__title { font-size: 32px; font-weight: 700; line-height: 38.4px; }
+.ww-cta__text { max-width: 592px; margin-top: 24px; font-size: 20px; line-height: 32px; color: #ECECEC; }
+.ww-cta__btn { margin-top: 32px; min-height: 40px; padding: 10px 32px; font-size: 16px; font-weight: 600; border-width: 1px; }
+
+/* ---- Responsive ---- */
+@media (max-width: 1279px) {
+  .ww-sound__inner { flex-direction: column; align-items: stretch; gap: 48px; }
+  .ww-sound__copy { width: auto; max-width: 640px; }
+}
+@media (max-width: 1100px) {
+  .ww-hero { min-height: 560px; }
+  .ww-hero__inner { padding-top: 80px; padding-bottom: 64px; }
+  .ww-sound, .ww-sermons { padding: 80px 0; }
+  .ww-row1 { flex-direction: column; height: auto; }
+  .ww-feature { flex: none; aspect-ratio: 940 / 520; }
+  .ww-podcast__title, .ww-podcast__text { max-width: none; }
+  .ww-row2 { grid-template-columns: repeat(2, 1fr); }
+  .ww-row2 .ww-episode:last-child { grid-column: span 2; }
+  .ww-row3 { grid-template-columns: repeat(2, 1fr); }
+  .ww-cta { padding: 104px 0 120px; }
+}
+@media (max-width: 760px) {
+  .ww-subnav__inner { flex-direction: column; align-items: stretch; gap: 0; padding-inline: var(--gutter); }
+  .ww-subnav__title { padding-top: 14px; font-size: 20px; }
+  .ww-subnav__list { height: 56px; margin-inline: -18px; }
+  .ww-subnav__list a { padding: 16px 18px; }
+  .ww-hero { min-height: 0; }
+  .ww-hero__inner { padding-top: 72px; padding-bottom: 56px; }
+  .ww-hero__title { font-size: clamp(34px, 10vw, 48px); line-height: 1.05; }
+  .ww-hero__text { margin-top: 24px; font-size: 17px; line-height: 1.65; }
+  .ww-hero__btn { margin-top: 32px; font-size: 18px; }
+  .ww-dark .sq-pattern, .ww-cta .sq-pattern { display: none; }
+  .ww-sound, .ww-sermons { padding: 64px 0; }
+  .ww-sound__title { font-size: clamp(34px, 9vw, 44px); }
+  .ww-sound__text { font-size: 17px; }
+  .ww-player { flex-direction: column; padding: 20px; gap: 20px; }
+  .ww-player__cover { flex: none; width: 100%; max-width: 320px; height: auto; aspect-ratio: 1; }
+  .ww-player__play { left: auto; top: auto; right: -18px; bottom: -26px; }
+  .ww-player__cols { flex-direction: column; gap: 4px; }
+  .ww-track { min-height: 46px; }
+  .ww-cards { flex-direction: column; }
+  .ww-live { left: auto; right: 16px; }
+  .ww-sermons__head { flex-direction: column; align-items: flex-start; }
+  .ww-sermons__title { font-size: clamp(34px, 9vw, 44px); }
+  .ww-sermons__sub { font-size: 22px; }
+  .ww-sermons__text { font-size: 17px; }
+  .ww-feature { aspect-ratio: 4 / 3; }
+  .ww-feature__btn { left: 16px; bottom: 16px; }
+  .ww-podcast { padding: 24px; }
+  .ww-podcast__title { font-size: 28px; }
+  .ww-row2, .ww-row3 { grid-template-columns: 1fr; }
+  .ww-row2 .ww-episode:last-child { grid-column: auto; }
+  .ww-episode { height: 360px; }
+  .ww-episode__copy { left: 20px; right: 20px; bottom: 20px; }
+  .ww-cta { padding: 80px 0 96px; }
+  .ww-cta__text { font-size: 17px; line-height: 1.65; }
+}
+@media (max-width: 420px) {
+  .ww-sound__btns .ww-pill { width: 100%; }
+  .ww-podcast__other { flex-direction: column; }
+}

@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Build the static site.
+
+Each page's main content lives in _src/pages/<slug>.html and starts with a
+metadata comment:
+
+    <!--meta {"title": "Give", "css": "give", "layout": "default", "description": "..."} -->
+
+layout: "default" wraps the content with the shared header, menu overlay and
+footer; "bare" only adds <head> and scripts (used by the Attend Online player).
+
+Run:  python3 build.py      -> writes <slug>.html files at the site root.
+"""
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent
+SRC = ROOT / "_src"
+PAGES = SRC / "pages"
+PARTS = SRC / "partials"
+
+META_RE = re.compile(r"^\s*<!--meta\s+(\{.*?\})\s*-->\s*", re.S)
+
+
+def read(p: pathlib.Path) -> str:
+    return p.read_text(encoding="utf-8")
+
+
+def build() -> None:
+    head = read(PARTS / "head.html")
+    header = read(PARTS / "header.html")
+    footer = read(PARTS / "footer.html")
+    built = []
+    for src in sorted(PAGES.glob("*.html")):
+        text = read(src)
+        m = META_RE.match(text)
+        meta = json.loads(m.group(1)) if m else {}
+        content = text[m.end():] if m else text
+        slug = src.stem
+        title = meta.get("title", slug.replace("-", " ").title())
+        full_title = "Kingdom Alignment Global" if slug == "index" else f"{title} | Kingdom Alignment Global"
+        css = meta.get("css", slug)
+        page_css = f'<link rel="stylesheet" href="assets/css/pages/{css}.css">' if (ROOT / "assets/css/pages" / f"{css}.css").exists() else ""
+        h = (head.replace("{{title}}", full_title)
+                 .replace("{{description}}", meta.get("description", "Kingdom Alignment Global. Carrying Heaven's Presence. Establishing Kingdom Order."))
+                 .replace("{{page_css}}", page_css))
+        body_class = meta.get("bodyClass", "")
+        if meta.get("layout", "default") == "bare":
+            body = content
+        else:
+            body = header + '\n<main id="main">\n' + content.strip() + "\n</main>\n" + footer
+        classes = f"page-{slug} {body_class}".strip()
+        html = (f'<!DOCTYPE html>\n<html lang="en">\n{h}\n<body class="{classes}">\n'
+                + body
+                + '\n<script src="assets/js/main.js" defer></script>\n'
+                + "".join(f'<script src="assets/js/{s}" defer></script>\n' for s in meta.get("scripts", []))
+                + "</body>\n</html>\n")
+        (ROOT / f"{slug}.html").write_text(html, encoding="utf-8")
+        built.append(slug)
+    print(f"Built {len(built)} pages: {', '.join(built)}")
+
+
+if __name__ == "__main__":
+    build()

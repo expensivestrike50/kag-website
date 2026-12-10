@@ -1,0 +1,68 @@
+/* Shared: "Gather With Us" live player mock (used on Media and Events) */
+.mlive-col, .mseries { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.mhead { display: flex; align-items: center; gap: 14px; }
+.mhead--between { justify-content: space-between; }
+.mhead__title { font-size: 32px; font-weight: 900; letter-spacing: -0.32px; line-height: normal; color: var(--ink); }
+.mlive__badge-lg { background: var(--live); color: var(--white); border-radius: 4px; padding: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; white-space: nowrap; }
+
+/* Live player mock */
+.mlive { background: #050505; border-radius: 5.538px; overflow: hidden; box-shadow: 0 16.615px 36.923px rgba(0, 0, 0, .18); color: var(--white); }
+.mlive__bar { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 18.462px; }
+.mlive__logo { display: flex; align-items: center; gap: 6px; }
+.mlive__logo img { width: 21px; height: 21px; }
+.mlive__logo > span { display: flex; flex-direction: column; white-space: nowrap; }
+.mlive__logo-name { font-size: 9.882px; font-weight: 700; line-height: 12.706px; }
+.mlive__logo-sub { font-size: 7.059px; font-weight: 600; line-height: 8.471px; letter-spacing: 1.835px; margin-top: 2px; }
+.mlive__links { display: flex; align-items: center; gap: 24px; font-size: 12.923px; font-weight: 600; white-space: nowrap; }
+.mlive__links a:hover { opacity: .8; }
+.mlive__links img { width: 18.462px; height: 14.769px; }
+.mlive__body { display: grid; grid-template-columns: minmax(0, 683fr) minmax(0, 277fr); }
+.mlive__main { display: flex; flex-direction: column; min-width: 0; }
+.mlive__video { position: relative; display: block; aspect-ratio: 683 / 428.3; overflow: hidden; }
+.mlive__video > img { position: absolute; max-width: none; width: 144.72%; height: 119.05%; left: -4.34%; top: -10.12%; }
+.mlive__live, .mlive__viewers { position: absolute; top: 11.08px; display: flex; align-items: center; gap: 5.538px; border-radius: 3.692px; font-size: 11.077px; font-weight: 700; }
+.mlive__live { left: 12.92px; background: var(--live); padding: 4.615px 9.231px 4.615px 8.308px; letter-spacing: .886px; }
+.mlive__live img { width: 6.462px; height: 6.462px; }
+.mlive__viewers { right: 12.92px; background: rgba(5, 5, 5, .45); padding: 3.692px 7.385px; }
+.mlive__viewers img { width: 12.923px; height: 9.231px; }
+.mlive__titlebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 40.615px; padding: 0 12.923px 0 18.462px; background: #050505; }
+.mlive__titlebar p { font-size: 12.923px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mlive__watch { display: inline-flex; align-items: center; gap: 7.385px; background: var(--white); color: var(--ink); border-radius: 999px; padding: 6.462px 14.769px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.mlive__watch img { width: 9.231px; height: 11.077px; }
+.mlive__chat { display: flex; flex-direction: column; background: #141414; min-width: 0; }
+.mlive__msgs { flex: 1 1 0; min-height: 0; overflow: hidden; padding: 9.231px 11.077px 0; display: flex; flex-direction: column; gap: 12.923px; }
+.mlive__first { font-size: 11.077px; font-weight: 500; opacity: .85; }
+.mlive__invite { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: #232323; border-radius: 7.385px; padding: 7.385px 9.231px; font-size: 11.077px; font-weight: 600; }
+.mlive__invite span { display: flex; align-items: center; gap: 7.385px; white-space: nowrap; }
+.mlive__invite img { width: 18.462px; height: 18.462px; }
+.mlive__invite a { border: .923px solid rgba(255, 255, 255, .7); border-radius: 999px; padding: 3.692px 11.077px; font-size: 10.154px; font-weight: 500; }
+.mlive__list { display: flex; flex-direction: column; gap: 12.923px; }
+.mlive__msg { display: flex; align-items: flex-start; gap: 7.385px; }
+.mlive__msg > img:first-child { width: 16.615px; height: 16.615px; flex: 0 0 auto; }
+.mlive__msg > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2.769px; }
+.mlive__meta { display: flex; align-items: center; gap: 5.538px; font-size: 10.154px; font-weight: 500; color: #9A9A9A; }
+.mlive__host { background: #7B3FD0; color: var(--white); border-radius: 2.769px; padding: .923px 4.615px; font-size: 8.308px; font-weight: 700; }
+.mlive__time { font-weight: 400; }
+.mlive__text { font-size: 11.077px; font-weight: 500; line-height: 15.692px; }
+.mlive__heart { width: 11.077px; height: 10.154px; flex: 0 0 auto; }
+.mlive__input { display: flex; align-items: center; gap: 7.385px; padding: 9.231px; border-top: .923px solid #2A2A2A; background: #141414; }
+.mlive__field { flex: 1 1 0; min-width: 0; background: #232323; border-radius: 999px; padding: 7.385px 9.231px; font-size: 11.077px; font-weight: 500; color: #9A9A9A; }
+.mlive__heart-btn { display: flex; border: .923px solid rgba(255, 255, 255, .5); border-radius: 999px; padding: 7.385px; }
+.mlive__heart-btn img { width: 12.923px; height: 12px; }
+.mlive__pray { border: .923px solid rgba(255, 255, 255, .7); border-radius: 999px; padding: 6.462px 11.077px; font-size: 11.077px; font-weight: 700; white-space: nowrap; }
+.mlive__pray:hover, .mlive__invite a:hover { background: rgba(255, 255, 255, .1); }
+.mlive__tabs { display: flex; justify-content: space-between; background: #0C0C0C; padding: 8.308px 12.923px; }
+.mlive__tab { display: flex; flex-direction: column; align-items: center; gap: 3.692px; font-size: 9.231px; font-weight: 500; color: #9A9A9A; }
+.mlive__tab img { width: 18.462px; height: 18.462px; }
+.mlive__tab.is-active { color: var(--white); font-weight: 700; }
+
+@media (max-width: 1500px) {
+  .mlive__body { grid-template-columns: minmax(0, 1fr) 250px; }
+  .mlive__links { gap: 16px; }
+}
+@media (max-width: 760px) {
+  .mhead__title { font-size: 26px; }
+  .mlive__links a:not(:last-child) { display: none; }
+  .mlive__body { grid-template-columns: minmax(0, 1fr); }
+  .mlive__chat { display: none; }
+}

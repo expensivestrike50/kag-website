@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Telegram" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z" fill="black"/>
+<path id="Vector_2" d="M23.2 9.4L7.9 15.3C6.9 15.7 6.9 16.3 8.1 16.6L12 17.8L13.5 22.4C13.7 22.9 13.6 23.1 14.1 23.1C14.5 23.1 14.7 22.9 14.9 22.7L16.8 20.9L20.7 23.8C21.4 24.2 21.9 24 22.1 23.1L24.7 10.9C25 9.8 24.3 9.3 23.5 9.6L23.2 9.4ZM21.3 12.3L14 18.9L13.7 21.9L12.3 17.5L20.8 12.1C21.2 11.9 21.5 12 21.3 12.3Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

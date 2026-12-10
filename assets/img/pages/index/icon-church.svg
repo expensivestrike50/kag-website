@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="Vector" d="M31 0H25V18H31V0Z" fill="#1E1E1E"/>
+<path id="Vector_2" d="M37 5H19V10H37V5Z" fill="#1E1E1E"/>
+<path id="Vector_3" d="M28 16L42 28V56H34V44C34 42.4087 33.3679 40.8826 32.2426 39.7574C31.1174 38.6321 29.5913 38 28 38C26.4087 38 24.8826 38.6321 23.7574 39.7574C22.6321 40.8826 22 42.4087 22 44V56H14V28L28 16Z" fill="#1E1E1E"/>
+<path id="Vector_4" d="M0 38L12 32V56H0V38Z" fill="#1E1E1E"/>
+<path id="Vector_5" d="M56 38L44 32V56H56V38Z" fill="#1E1E1E"/>
+<path id="Vector_6" d="M4 46C4 45.2044 4.31607 44.4413 4.87868 43.8787C5.44129 43.3161 6.20435 43 7 43C7.79565 43 8.55871 43.3161 9.12132 43.8787C9.68393 44.4413 10 45.2044 10 46V56H4V46Z" fill="white"/>
+<path id="Vector_7" d="M46 46C46 45.2044 46.3161 44.4413 46.8787 43.8787C47.4413 43.3161 48.2044 43 49 43C49.7956 43 50.5587 43.3161 51.1213 43.8787C51.6839 44.4413 52 45.2044 52 46V56H46V46Z" fill="white"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Spotify logo" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M15 30C23.2843 30 30 23.2843 30 15C30 6.71573 23.2843 0 15 0C6.71573 0 0 6.71573 0 15C0 23.2843 6.71573 30 15 30Z" fill="#1DB954"/>
+<path id="Vector_2" d="M7.75 11.625C12.625 10.125 18.125 10.625 22.25 13M8.5 15.625C12.5 14.5 16.875 14.875 20.375 16.875M9.25 19.25C12.375 18.375 15.625 18.625 18.375 20.125" stroke-width="2.125" stroke-linecap="round" stroke="black"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="30" height="30" fill="white"/>
+</clipPath>
+</defs>
+</svg>

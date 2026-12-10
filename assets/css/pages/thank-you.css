@@ -1,0 +1,8 @@
+.thanks { padding: 160px 0 180px; }
+.thanks__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.thanks__check { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 999px; background: var(--ink); margin-bottom: 36px; }
+.thanks .eyebrow { margin-bottom: 16px; }
+.thanks .display { line-height: 1.05; }
+.thanks__text { max-width: 640px; margin-top: 24px; }
+.thanks__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
+@media (max-width: 760px) { .thanks { padding: 96px 0 110px; } .thanks__check { width: 80px; height: 80px; } }

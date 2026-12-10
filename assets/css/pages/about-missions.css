@@ -1,0 +1,97 @@
+/* Missions (about-missions) */
+
+/* Sub navigation band */
+.msn-subnav { background: #F6F6F6; border-top: 2px solid #1C2023; }
+.msn-subnav__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; }
+.msn-subnav__title { padding-left: 16px; font-size: 24px; font-weight: 600; color: #1C2023; }
+.msn-subnav__list { display: flex; margin-right: 129px; }
+.msn-subnav__link { position: relative; display: block; padding: 18px; font-size: 16px; color: #1C2023; white-space: nowrap; }
+.msn-subnav__link.is-active::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 1px; height: 3px; background: #121212; }
+
+/* Hero */
+.msn-hero { display: flex; align-items: center; min-height: 574px; padding: 72px 0; background: #ECECEC; color: var(--white); }
+.msn-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 4%; }
+.msn-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,.5)),
+              linear-gradient(90deg, rgba(10,5,20,.82) 0%, rgba(10,5,20,.45) 55%, rgba(10,5,20,.05) 100%);
+}
+.msn-hero__inner { position: relative; z-index: 1; padding-inline: calc(var(--gutter) + 16px); }
+.msn-hero__mark { position: relative; display: inline-block; margin-top: 24px; font-size: 44px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.27; }
+.msn-hero__mark::before { content: ""; position: absolute; left: -16px; top: 8px; width: 6px; height: 40px; border-radius: 2px; background: var(--lilac); }
+.msn-hero__title { max-width: 800px; margin: 32px 0 96px; font-size: clamp(40px, 5vw, 72px); font-weight: 900; line-height: 1; }
+
+/* Shared headings */
+.msn-h-xl { font-size: clamp(40px, 4.4vw, 64px); font-weight: 900; line-height: 1; color: #000; text-align: center; }
+.msn-h-lg { font-size: clamp(30px, 2.8vw, 40px); font-weight: 900; line-height: 1.2; color: #000; }
+
+/* Approach */
+.msn-approach { padding: 48px 0; }
+.msn-approach__inner { display: flex; flex-direction: column; align-items: center; max-width: calc(800px + var(--gutter) * 2); padding-top: 32px; padding-bottom: 32px; }
+.msn-approach__text { margin-top: 24px; font-size: 20px; line-height: 32px; color: #404041; text-align: center; }
+.msn-approach__verse { margin-top: 24px; }
+.msn-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 388px)); gap: 24px; justify-content: center; width: 100%; margin-top: 56px; }
+
+/* Cards */
+.msn-card { display: flex; flex-direction: column; background: var(--white); border-radius: 8px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); overflow: hidden; }
+.msn-card__img { width: 100%; height: 194px; object-fit: cover; }
+.msn-card__body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 24px 16px; }
+.msn-card__title { font-size: 24px; font-weight: 700; line-height: 24px; color: #000; }
+.msn-card__text { padding: 16px 0; font-size: 16px; line-height: 25.6px; color: #404041; }
+.msn-card__text--ink { color: #000; }
+.msn-card__link { margin-top: 8px; font-size: 16px; font-weight: 700; line-height: 16px; color: #009ECC; }
+.msn-card__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.msn-card__sub { padding-top: 4px; font-size: 20px; line-height: 20px; color: #666667; }
+.msn-card__sub:hover { color: var(--ink); }
+
+/* FAQ */
+.msn-faq { padding: 72px 0; }
+.msn-faq__inner { display: flex; flex-direction: column; align-items: center; }
+.msn-faq__list { width: 100%; max-width: 768px; margin-top: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.25); overflow: hidden; padding-bottom: 36px; background: var(--white); }
+.msn-faq .accordion details { border-bottom: 1px solid #ECECEC; background: var(--white); }
+.msn-faq .accordion summary { min-height: 59px; padding: 16px; font-size: 20px; font-weight: 700; color: #000; line-height: 1.2; }
+.msn-faq .accordion summary::after { content: ""; flex: 0 0 13px; width: 13px; height: 26px; background: url("../../img/pages/about-missions/icon-chevron.svg") center / 13px 26px no-repeat; transition: transform .2s; }
+.msn-faq .accordion details[open] summary::after { transform: rotate(180deg); }
+.msn-faq .accordion details > div { padding: 0 16px 20px; font-size: 16px; color: #404041; }
+.msn-faq .accordion details > div a { color: #009ECC; font-weight: 700; }
+
+/* Updates / newsletter */
+.msn-updates { padding: 48px 0 72px; }
+.msn-updates__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.msn-updates__copy { flex: 0 1 584px; padding-left: 16px; }
+.msn-updates__text { margin-top: 24px; font-size: 16px; color: #000; }
+.msn-sub { position: relative; width: 100%; max-width: 520px; margin: 32px; }
+.msn-sub__input { width: 100%; height: 55px; padding: 0 140px 0 25px; border: 1px solid #777779; border-radius: 47px; background: var(--white); font-size: 18px; outline: none; }
+.msn-sub__input::placeholder { color: #757575; }
+.msn-sub__input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,42,134,.12); }
+.msn-sub__btn { position: absolute; top: 4px; right: 5px; height: 47px; padding: 0 24px; border-radius: 999px; background: #000; color: var(--white); font-size: 16px; font-weight: 600; }
+.msn-sub__btn:hover { background: var(--ink-2); }
+.msn-card--update { flex: 0 1 397px; min-height: 504px; margin-right: 93px; margin-bottom: 24px; }
+.msn-card--update .msn-card__img { height: 198.5px; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .msn-subnav__list { margin-right: 0; }
+  .msn-card--update { margin-right: 0; }
+  .msn-hero { min-height: 480px; }
+}
+@media (max-width: 760px) {
+  .msn-subnav__title { font-size: 20px; padding-left: 0; }
+  .msn-subnav__link { padding: 18px 0; }
+  .msn-subnav__link.is-active::after { left: 0; right: 0; }
+  .msn-hero { min-height: 420px; padding: 56px 0; }
+  .msn-hero__inner { padding-inline: calc(var(--gutter) + 12px) var(--gutter); }
+  .msn-hero__mark { font-size: 34px; margin-top: 0; }
+  .msn-hero__mark::before { left: -12px; top: 7px; height: 30px; width: 5px; }
+  .msn-hero__title { margin: 24px 0 24px; }
+  .msn-approach__text { font-size: 18px; line-height: 1.6; }
+  .msn-cards { grid-template-columns: 1fr; margin-top: 40px; }
+  .msn-faq { padding: 56px 0; }
+  .msn-faq .accordion summary { font-size: 17px; }
+  .msn-updates__inner { flex-direction: column; align-items: stretch; }
+  .msn-updates__copy { padding-left: 0; flex-basis: auto; }
+  .msn-sub { margin: 28px 0 0; }
+  .msn-sub__input { padding-right: 130px; font-size: 16px; }
+  .msn-card--update { flex-basis: auto; min-height: 0; margin: 16px 0 0; }
+  .msn-approach .sq-pattern, .msn-faq .sq-pattern, .msn-updates .sq-pattern { display: none; }
+}

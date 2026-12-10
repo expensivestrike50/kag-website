@@ -1,0 +1,153 @@
+<!--meta {"title": "Shop", "css": "shop", "scripts": ["shop.js"], "description": "Shop Kingdom Alignment Global apparel, books, audio teachings and accessories. Wear your faith, share your hope."} -->
+<section class="shop-top">
+  <form class="shop-search" action="#shop-collection" role="search" onsubmit="return false">
+    <label class="shop-search__field">
+      <span class="sr-only">Search the shop</span>
+      <img src="assets/img/pages/shop/icon-search.png" alt="" width="24" height="24">
+      <input type="search" name="q" placeholder="Search books, apparel and teachings">
+    </label>
+    <button class="shop-search__btn" type="submit">Search</button>
+  </form>
+  <div class="shop-filters">
+    <div class="shop-filters__chips" data-choice>
+      <button class="shop-chip is-active" type="button" data-choice-item aria-pressed="true">All Products</button>
+      <button class="shop-chip" type="button" data-choice-item aria-pressed="false">Apparel</button>
+      <button class="shop-chip" type="button" data-choice-item aria-pressed="false">Books</button>
+      <button class="shop-chip" type="button" data-choice-item aria-pressed="false">Audio Teachings</button>
+      <button class="shop-chip" type="button" data-choice-item aria-pressed="false">Devotionals</button>
+    </div>
+    <span class="shop-filters__divider" aria-hidden="true"></span>
+    <label class="shop-sort">
+      <span class="sr-only">Sort products</span>
+      <select name="sort">
+        <option>Sort: Newest First</option>
+        <option>Sort: Price, Low to High</option>
+        <option>Sort: Price, High to Low</option>
+      </select>
+      <img src="assets/img/pages/shop/icon-chevron-down.svg" alt="" width="12" height="12">
+    </label>
+  </div>
+</section>
+
+<section class="shop-hero" data-carousel aria-label="Featured collections">
+  <div class="shop-hero__track" data-track>
+      <div class="shop-slide">
+        <img src="assets/img/pages/shop/hero.jpg" alt="">
+        <div class="shop-slide__copy">
+          <h1 class="shop-slide__title">Kingdom Alignment Global Apparel</h1>
+          <a class="shop-slide__btn" href="#shop-collection">SHOP NOW</a>
+        </div>
+      </div>
+      <div class="shop-slide">
+        <img src="assets/img/pages/shop/hero.jpg" alt="" loading="lazy">
+        <div class="shop-slide__copy">
+          <h2 class="shop-slide__title">Wear Your Faith. <br>Share Your Hope.</h2>
+          <a class="shop-slide__btn" href="#shop-collection">SHOP THE COLLECTION</a>
+        </div>
+      </div>
+  </div>
+  <button class="shop-hero__btn shop-hero__btn--prev" type="button" data-prev aria-label="Previous slide"><img src="assets/img/pages/shop/hero-prev.svg" alt="" width="24" height="24"></button>
+  <button class="shop-hero__btn shop-hero__btn--next" type="button" data-next aria-label="Next slide"><img src="assets/img/pages/shop/hero-next.svg" alt="" width="24" height="24"></button>
+</section>
+
+<section class="shop-collection" id="shop-collection">
+  <h2 class="shop-collection__title">Shop our Kingdom-carrying collection.</h2>
+  <div class="shop-products" data-carousel>
+    <p class="shop-products__eyebrow">APPAREL · 2026</p>
+    <div class="shop-products__frame">
+      <button class="shop-products__btn shop-products__btn--prev" type="button" data-prev aria-label="Previous products"><img src="assets/img/pages/shop/icon-prev.svg" alt="" width="13" height="13"></button>
+      <button class="shop-products__btn shop-products__btn--next" type="button" data-next aria-label="Next products"><img src="assets/img/pages/shop/icon-next.svg" alt="" width="13" height="13"></button>
+      <div class="shop-products__track" data-track>
+          <a class="shop-prod" href="#">
+            <span class="shop-prod__img"><img src="assets/img/pages/shop/product-wing-hoodie.jpg" alt="Kingdom Alignment Global Wing Hoodie" loading="lazy"></span>
+            <span class="shop-prod__name">Kingdom Alignment Global Wing Hoodie</span>
+            <span class="shop-prod__price">GHS 250</span>
+          </a>
+          <a class="shop-prod" href="#">
+            <span class="shop-prod__img"><img src="assets/img/pages/shop/product-crewneck.jpg" alt="Kingdom Alignment Global Crewneck" loading="lazy"><span class="shop-prod__sale">Sale</span></span>
+            <span class="shop-prod__name">Kingdom Alignment Global Crewneck</span>
+            <span class="shop-prod__price shop-prod__price--sale"><span class="shop-prod__now">GHS 150</span><s>GHS 200</s></span>
+          </a>
+          <a class="shop-prod" href="#">
+            <span class="shop-prod__img"><img src="assets/img/pages/shop/product-sticker-pack.jpg" alt="Kingdom Alignment Global Sticker Pack" loading="lazy"></span>
+            <span class="shop-prod__name">Kingdom Alignment Global Sticker Pack</span>
+            <span class="shop-prod__price">GHS 40</span>
+          </a>
+          <a class="shop-prod" href="#">
+            <span class="shop-prod__img"><img src="assets/img/pages/shop/product-cap.jpg" alt="Kingdom Alignment Global Cap" loading="lazy"></span>
+            <span class="shop-prod__name">Kingdom Alignment Global Cap</span>
+            <span class="shop-prod__price">GHS 100</span>
+          </a>
+          <a class="shop-prod" href="#">
+            <span class="shop-prod__img"><img src="assets/img/pages/shop/product-hoodie-cap-bundle.jpg" alt="Wing Hoodie &amp; Cap Bundle" loading="lazy"></span>
+            <span class="shop-prod__name">Wing Hoodie &amp; Cap Bundle</span>
+            <span class="shop-prod__price">GHS 320</span>
+          </a>
+          <a class="shop-prod" href="#">
+            <span class="shop-prod__img"><img src="assets/img/pages/shop/product-crewneck-cap-bundle.jpg" alt="Crewneck &amp; Cap Bundle" loading="lazy"><span class="shop-prod__sale">Sale</span></span>
+            <span class="shop-prod__name">Crewneck &amp; Cap Bundle</span>
+            <span class="shop-prod__price shop-prod__price--sale"><span class="shop-prod__now">GHS 260</span><s>GHS 300</s></span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="shop-viewall"><a class="shop-viewall__btn" href="#">VIEW ALL</a></div>
+</section>
+
+<section class="shop-banner">
+  <div class="shop-banner__inner">
+    <div class="shop-banner__img"><img src="assets/img/pages/shop/banner-kids.jpg" alt="Two smiling kids wearing Kingdom Alignment Global apparel" loading="lazy"></div>
+    <div class="shop-banner__copy">
+      <h2 class="shop-banner__title">Carry the Kingdom <br>Everywhere You Go</h2>
+      <a class="shop-banner__btn" href="#shop-collection">SHOP COLLECTION</a>
+    </div>
+  </div>
+</section>
+
+<section class="shop-mosaic" aria-label="Shop by category">
+  <a class="shop-tile shop-tile--all" href="#shop-collection">
+    <img src="assets/img/pages/shop/tile-group.jpg" alt="Group wearing Kingdom Alignment Global apparel" loading="lazy">
+    <span class="shop-tile__label">All Products</span>
+  </a>
+  <a class="shop-tile shop-tile--sweat" href="#">
+    <img src="assets/img/pages/shop/tile-black-hoodie.jpg" alt="Kingdom Alignment Global black hoodie" loading="lazy">
+    <span class="shop-tile__label">Sweatshirts</span>
+  </a>
+  <div class="shop-tile shop-tile--books">
+    <a class="shop-tile__link" href="#" aria-label="Books"></a>
+    <img src="assets/img/pages/shop/tile-books.jpg" alt="Carriers of the Kingdom book by B.P.K.A" loading="lazy">
+    <span class="shop-tile__label">Books</span>
+    <img class="shop-tile__arrow shop-tile__arrow--prev" src="assets/img/pages/shop/books-prev.svg" alt="" width="68" height="68">
+    <img class="shop-tile__arrow shop-tile__arrow--next" src="assets/img/pages/shop/books-next.svg" alt="" width="68" height="68">
+    <span class="shop-tile__book">
+      <span class="shop-tile__book-title">Carriers of the Kingdom · by B.P.K.A</span>
+      <span class="shop-tile__book-price"><b>GHS 80</b><s>GHS 120</s></span>
+    </span>
+    <img class="shop-tile__dots" src="assets/img/pages/shop/books-dots.svg" alt="" width="74" height="10">
+  </div>
+  <a class="shop-tile shop-tile--acc" href="#">
+    <img src="assets/img/pages/shop/tile-accessories.jpg" alt="Kingdom Alignment Global accessories: journal, cap, mug, bottle and more" loading="lazy">
+    <span class="shop-tile__label">Accessories</span>
+  </a>
+</section>
+
+<section class="shop-connect-title">
+  <h2>Connect with Kingdom Alignment Global. Anytime, anywhere.</h2>
+</section>
+
+<section class="section shop-connect">
+  <div class="shop-connect__collage" aria-hidden="true">
+    <img class="sc sc--hands" src="assets/img/pages/shop/collage-worship-hands.jpg" alt="" loading="lazy">
+    <img class="sc sc--preach" src="assets/img/pages/shop/collage-bpka-preaching.jpg" alt="" loading="lazy">
+    <img class="sc sc--phone sc--give" src="assets/img/pages/shop/collage-app-give.jpg" alt="" loading="lazy">
+    <img class="sc sc--events" src="assets/img/pages/shop/collage-app-events.jpg" alt="" loading="lazy">
+    <img class="sc sc--phone sc--conv" src="assets/img/pages/shop/collage-app-conversation.jpg" alt="" loading="lazy">
+    <img class="sc sc--phone sc--home" src="assets/img/pages/shop/collage-phone-home.jpg" alt="" loading="lazy">
+    <img class="sc sc--phone sc--store" src="assets/img/pages/shop/collage-phone-store.jpg" alt="" loading="lazy">
+    <img class="sc sc--phone sc--sermons" src="assets/img/pages/shop/collage-phone-sermons.jpg" alt="" loading="lazy">
+  </div>
+  <div class="shop-connect__inner">
+    <a class="shop-connect__icon" href="https://useforceaudio.com" target="_blank" rel="noopener" aria-label="ForceAudio"><img src="assets/img/pages/shop/forceaudio-icon.svg" alt="ForceAudio app icon" width="212" height="212" loading="lazy"></a>
+    <a class="btn btn--outline-white shop-connect__btn" href="https://useforceaudio.com" target="_blank" rel="noopener">Open ForceAudio</a>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+<!--meta {"title": "Serve", "css": "serve", "description": "Sign up to serve at Kingdom Alignment Global on the Serve Squad, Prayer Team or Worship Team."} -->
+<section class="section bg-cream srv">
+  <div class="container srv__inner">
+    <h1 class="srv__title">Serve</h1>
+    <form class="srv-card" data-thanks="thank-you.html" novalidate>
+      <ol class="srv-steps" aria-label="Sign-up progress">
+        <li class="srv-step is-current" aria-current="step">1. Basic Info</li>
+        <li class="srv-step">2. Choose a Team</li>
+        <li class="srv-step">3. Availability</li>
+        <li class="srv-step">4. Review</li>
+      </ol>
+      <div class="srv-head">
+        <h2 class="srv-head__title">Basic Info</h2>
+        <p class="srv-head__sub">Step 1 of 4. Fields marked * are required.</p>
+      </div>
+      <div class="srv-row">
+        <div class="field">
+          <label for="srv-first">First Name *</label>
+          <input class="input" id="srv-first" name="first_name" type="text" placeholder="Kwame" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="srv-last">Last Name *</label>
+          <input class="input" id="srv-last" name="last_name" type="text" placeholder="Asante" autocomplete="family-name" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="srv-email">Email *</label>
+        <input class="input" id="srv-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="srv-phone">Phone / WhatsApp *</label>
+        <input class="input" id="srv-phone" name="phone" type="tel" placeholder="+233" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <label for="srv-dob">Date of Birth *</label>
+        <input class="input" id="srv-dob" name="dob" type="text" inputmode="numeric" placeholder="DD / MM / YYYY" autocomplete="bday" required>
+      </div>
+      <div class="srv-actions">
+        <button class="srv-back" type="button" disabled>Back</button>
+        <button class="srv-next" type="submit">Next: Choose a Team</button>
+      </div>
+    </form>
+  </div>
+</section>

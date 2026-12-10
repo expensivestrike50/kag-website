@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="174" height="150" viewBox="0 0 174 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Decor" clip-path="url(#clip0_0_13)">
+<path id="Vector" d="M156 62C178.091 62 196 44.0914 196 22C196 -0.0913906 178.091 -18 156 -18C133.909 -18 116 -0.0913906 116 22C116 44.0914 133.909 62 156 62Z" fill="#FFE45C" fill-opacity="0.9"/>
+<path id="Vector_2" d="M-10 182C10.9868 182 28 164.987 28 144C28 123.013 10.9868 106 -10 106C-30.9868 106 -48 123.013 -48 144C-48 164.987 -30.9868 182 -10 182Z" fill="#2BD6B3" fill-opacity="0.85"/>
+<path id="Vector_3" d="M104 150L174 104V150H104Z" fill="#3A1A8C" fill-opacity="0.55"/>
+<g id="Group">
+<path id="Vector_4" d="M22 60C23.1046 60 24 59.1046 24 58C24 56.8954 23.1046 56 22 56C20.8954 56 20 56.8954 20 58C20 59.1046 20.8954 60 22 60Z" fill="white"/>
+<path id="Vector_5" d="M34 51.5C34.8284 51.5 35.5 50.8284 35.5 50C35.5 49.1716 34.8284 48.5 34 48.5C33.1716 48.5 32.5 49.1716 32.5 50C32.5 50.8284 33.1716 51.5 34 51.5Z" fill="white"/>
+<path id="Vector_6" d="M110 14C111.105 14 112 13.1046 112 12C112 10.8954 111.105 10 110 10C108.895 10 108 10.8954 108 12C108 13.1046 108.895 14 110 14Z" fill="white"/>
+</g>
+<path id="Vector_7" d="M14 16L17 22L23 25L17 28L14 34L11 28L5 25L11 22L14 16Z" fill="white" fill-opacity="0.9"/>
+</g>
+<defs>
+<clipPath id="clip0_0_13">
+<rect width="174" height="150" fill="white"/>
+</clipPath>
+</defs>
+</svg>

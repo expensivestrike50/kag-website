@@ -1,6 +1,6 @@
-# Kingdom Alignment Global website
+# Kingdom Alignment Church website
 
-Static, responsive website built from the KAG Figma design. Plain HTML, CSS and a little JavaScript: no framework, no build server needed to host it.
+Static, responsive website built from the KAC Figma design. Plain HTML, CSS and a little JavaScript: no framework, no build server needed to host it.
 
 ## Structure
 
@@ -27,7 +27,7 @@ build.py                        ← assembles _src into the finished pages
 cd BKPA_New
 git init
 git add .
-git commit -m "KAG website"
+git commit -m "KAC website"
 git branch -M main
 git remote add origin https://github.com/<your-account>/<repo-name>.git
 git push -u origin main

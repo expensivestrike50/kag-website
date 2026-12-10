@@ -97,7 +97,7 @@
 .ln-song__title { font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--white); }
 .ln-song__sub { font-size: 12px; font-weight: 500; color: var(--lilac); }
 
-/* ---------- KAG Worship ---------- */
+/* ---------- KAC Worship ---------- */
 .ln-worship { background: linear-gradient(180deg, rgba(45, 45, 46, .7), rgba(0, 0, 0, .7)), #2D2D2E; padding: 136px 0 8px; color: var(--white); }
 .ln-worship__pat { top: 24px; right: 24px; }
 .ln-worship__inner { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: calc(592px + var(--gutter) * 2); padding-bottom: 72px; }

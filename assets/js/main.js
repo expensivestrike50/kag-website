@@ -1,4 +1,4 @@
-/* Kingdom Alignment Global — shared behaviour */
+/* Kingdom Alignment Church — shared behaviour */
 (function () {
   "use strict";
 

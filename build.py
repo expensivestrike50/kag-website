@@ -39,11 +39,11 @@ def build() -> None:
         content = text[m.end():] if m else text
         slug = src.stem
         title = meta.get("title", slug.replace("-", " ").title())
-        full_title = "Kingdom Alignment Global" if slug == "index" else f"{title} | Kingdom Alignment Global"
+        full_title = "Kingdom Alignment Church" if slug == "index" else f"{title} | Kingdom Alignment Church"
         css = meta.get("css", slug)
         page_css = f'<link rel="stylesheet" href="assets/css/pages/{css}.css">' if (ROOT / "assets/css/pages" / f"{css}.css").exists() else ""
         h = (head.replace("{{title}}", full_title)
-                 .replace("{{description}}", meta.get("description", "Kingdom Alignment Global. Carrying Heaven's Presence. Establishing Kingdom Order."))
+                 .replace("{{description}}", meta.get("description", "Kingdom Alignment Church. Carrying Heaven's Presence. Establishing Kingdom Order."))
                  .replace("{{page_css}}", page_css))
         body_class = meta.get("bodyClass", "")
         if meta.get("layout", "default") == "bare":

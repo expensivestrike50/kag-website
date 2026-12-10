@@ -1,6 +1,6 @@
-# Brief: convert Figma pages to the KAG static site
+# Brief: convert Figma pages to the KAC static site
 
-You are converting pages of the Kingdom Alignment Global (KAG) website from Figma into a static,
+You are converting pages of the Kingdom Alignment Church (KAC) website from Figma into a static,
 responsive HTML/CSS site. The goal is a site that looks **exactly like the Figma design** at desktop
 width (the Figma frames are 1920 wide, content column 1232) and adapts cleanly to tablet and phone.
 

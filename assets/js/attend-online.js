@@ -33,7 +33,7 @@
   const share = document.querySelector("[data-ao-share]");
   if (share) {
     share.addEventListener("click", async () => {
-      const data = { title: "Kingdom Alignment Global — Live", url: location.href.split("#")[0] };
+      const data = { title: "Kingdom Alignment Church — Live", url: location.href.split("#")[0] };
       try {
         if (navigator.share) { await navigator.share(data); return; }
         await navigator.clipboard.writeText(data.url);

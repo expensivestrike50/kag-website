@@ -315,7 +315,7 @@ a.hm-card:hover .hm-card__img { transform: scale(1.04); }
 .hm-ev__arrow { font-size: 16px; font-weight: 700; transition: transform .15s; }
 .hm-ev__list a:hover .hm-ev__arrow { transform: translateX(3px); }
 
-/* ---------- New to KAG ---------- */
+/* ---------- New to KAC ---------- */
 .hm-new { background: #000; min-height: 352px; padding: 64px 0; display: flex; align-items: center; }
 .hm-new__photo { position: absolute; top: 0; right: 0; bottom: 0; width: min(1100px, 100%); overflow: hidden; }
 .hm-new__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 20%; transform: scale(1.25); transform-origin: 0 0; }

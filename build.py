@@ -20,6 +20,9 @@ SRC = ROOT / "_src"
 PAGES = SRC / "pages"
 PARTS = SRC / "partials"
 
+# Set to False on launch day to remove the "Coming Soon" overlay from every page.
+COMING_SOON = True
+
 META_RE = re.compile(r"^\s*<!--meta\s+(\{.*?\})\s*-->\s*", re.S)
 
 
@@ -52,6 +55,7 @@ def build() -> None:
             body = header + '\n<main id="main">\n' + content.strip() + "\n</main>\n" + footer
         classes = f"page-{slug} {body_class}".strip()
         html = (f'<!DOCTYPE html>\n<html lang="en">\n{h}\n<body class="{classes}">\n'
+                + (read(PARTS / "coming-soon.html") + "\n" if COMING_SOON else "")
                 + body
                 + '\n<script src="assets/js/main.js" defer></script>\n'
                 + "".join(f'<script src="assets/js/{s}" defer></script>\n' for s in meta.get("scripts", []))

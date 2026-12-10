@@ -13,6 +13,37 @@
   <link rel="stylesheet" href="assets/css/pages/thank-you.css">
 </head>
 <body class="page-404">
+<div class="cs-overlay" id="coming-soon" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+  <div class="cs-card">
+    <p class="cs-eyebrow">Kingdom Alignment Church</p>
+    <h1 class="cs-title" id="cs-title">Coming Soon</h1>
+    <p class="cs-text">We are getting ready to launch. Our new home online is almost here, so check back soon.</p>
+    <p class="cs-follow">Stay connected with us</p>
+    <div class="footer-social cs-social">
+      <a href="https://www.facebook.com/share/1C6ybf335q/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/img/shared/facebook.png" alt=""></a>
+      <a href="https://www.instagram.com/bpkaofficial" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/img/shared/instagram.png" alt=""></a>
+      <a href="https://www.tiktok.com/@bpkaofficial" target="_blank" rel="noopener" aria-label="TikTok"><img src="assets/img/shared/tiktok.png" alt=""></a>
+      <a href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/img/shared/youtube.png" alt=""></a>
+      <a href="https://wa.me/233555567406" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/img/shared/whatsapp.svg" alt=""></a>
+      <a href="https://t.me/bpkaofficial" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/img/shared/telegram.svg" alt=""></a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get("preview");
+  try {
+    if (q === "1") localStorage.setItem("kacPreview", "1");
+    if (q === "0") localStorage.removeItem("kacPreview");
+    if (localStorage.getItem("kacPreview") === "1") {
+      document.getElementById("coming-soon").remove();
+      return;
+    }
+  } catch (e) {}
+  document.documentElement.classList.add("cs-on");
+})();
+</script>
+
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container site-header__inner">

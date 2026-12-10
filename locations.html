@@ -9,10 +9,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/pages/locations.css">
+  <link rel="stylesheet" href="assets/css/base.css?v=1796946806">
+  <link rel="stylesheet" href="assets/css/pages/locations.css?v=1796946806">
 </head>
 <body class="page-locations">
+<style>
+/* ---------- Coming soon overlay ---------- */
+.cs-on, .cs-on body { overflow: hidden; }
+.cs-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(18, 18, 18, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+.cs-card {
+  font-family: Figtree, system-ui, -apple-system, sans-serif; box-sizing: border-box;
+  width: 100%; max-width: 560px;
+  background: #FFFFFF; color: #121212;
+  border-radius: 20px; padding: 56px 48px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+.cs-eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #5B2A86; }
+.cs-title { margin: 0 0 18px; font-size: 64px; line-height: 1.02; font-weight: 900; letter-spacing: -0.02em; }
+.cs-text { margin: 0 auto 32px; max-width: 420px; font-size: 18px; line-height: 1.6; color: #2B2B2B; }
+.cs-follow { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6B6B6B; }
+.cs-social { display: flex; gap: 15px; justify-content: center; }
+.cs-social a, .cs-social img { display: block; width: 32px; height: 32px; }
+@media (max-width: 760px) {
+  .cs-card { padding: 40px 24px; }
+  .cs-title { font-size: 44px; }
+  .cs-text { font-size: 16px; }
+}
+</style>
 <div class="cs-overlay" id="coming-soon" role="dialog" aria-modal="true" aria-labelledby="cs-title">
   <div class="cs-card">
     <p class="cs-eyebrow">Kingdom Alignment Church</p>
@@ -191,6 +222,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=1796946806" defer></script>
 </body>
 </html>

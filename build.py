@@ -23,6 +23,9 @@ PARTS = SRC / "partials"
 # Set to False on launch day to remove the "Coming Soon" overlay from every page.
 COMING_SOON = True
 
+import time
+VER = str(int(time.time()))  # cache-busting stamp for CSS/JS links
+
 META_RE = re.compile(r"^\s*<!--meta\s+(\{.*?\})\s*-->\s*", re.S)
 
 
@@ -44,10 +47,11 @@ def build() -> None:
         title = meta.get("title", slug.replace("-", " ").title())
         full_title = "Kingdom Alignment Church" if slug == "index" else f"{title} | Kingdom Alignment Church"
         css = meta.get("css", slug)
-        page_css = f'<link rel="stylesheet" href="assets/css/pages/{css}.css">' if (ROOT / "assets/css/pages" / f"{css}.css").exists() else ""
+        page_css = f'<link rel="stylesheet" href="assets/css/pages/{css}.css?v={VER}">' if (ROOT / "assets/css/pages" / f"{css}.css").exists() else ""
         h = (head.replace("{{title}}", full_title)
                  .replace("{{description}}", meta.get("description", "Kingdom Alignment Church. Carrying Heaven's Presence. Establishing Kingdom Order."))
-                 .replace("{{page_css}}", page_css))
+                 .replace("{{page_css}}", page_css)
+                 .replace("assets/css/base.css", f"assets/css/base.css?v={VER}"))
         body_class = meta.get("bodyClass", "")
         if meta.get("layout", "default") == "bare":
             body = content
@@ -57,8 +61,8 @@ def build() -> None:
         html = (f'<!DOCTYPE html>\n<html lang="en">\n{h}\n<body class="{classes}">\n'
                 + (read(PARTS / "coming-soon.html") + "\n" if COMING_SOON else "")
                 + body
-                + '\n<script src="assets/js/main.js" defer></script>\n'
-                + "".join(f'<script src="assets/js/{s}" defer></script>\n' for s in meta.get("scripts", []))
+                + f'\n<script src="assets/js/main.js?v={VER}" defer></script>\n'
+                + "".join(f'<script src="assets/js/{s}?v={VER}" defer></script>\n' for s in meta.get("scripts", []))
                 + "</body>\n</html>\n")
         (ROOT / f"{slug}.html").write_text(html, encoding="utf-8")
         built.append(slug)

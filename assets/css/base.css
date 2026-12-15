@@ -225,4 +225,5 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 .page-locations .site-header,
 .page-give .site-header,
 .page-shop .site-header,
-.page-events .site-header { background: var(--cream); }
+.page-events .site-header,
+.page-who-we-are .site-header { background: var(--cream); }

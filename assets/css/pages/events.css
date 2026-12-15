@@ -99,3 +99,10 @@
 .ev-live { padding: 80px 0; }
 .ev-live__inner { max-width: calc(1060px + var(--gutter) * 2); }
 @media (max-width: 760px) { .ev-live { padding: 48px 0; } }
+
+/* ---------- Past events ---------- */
+.ev-past { margin-top: 40px; }
+.ev-past__title { margin: 0 0 16px; font-size: 22px; font-weight: 700; }
+.ev-card--past { opacity: .85; }
+.ev-card--past:hover { box-shadow: none; transform: none; }
+.ev-card__tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 4px; background: #EEE8F6; color: #2A1150; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }

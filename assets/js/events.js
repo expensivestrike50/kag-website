@@ -31,8 +31,8 @@
       const title = c.querySelector("[data-event-title]").textContent.toLowerCase();
       const ok = (!q || title.includes(q))
         && (!where || c.dataset.location === where)
-        && c.dataset.date.startsWith(ym)
-        && (!upcoming.checked || c.dataset.date >= today);
+        && (c.dataset.recurring || c.dataset.date.startsWith(ym))
+        && (c.dataset.recurring || !upcoming.checked || c.dataset.date >= today);
       c.hidden = !ok;
       if (ok) shown++;
     });

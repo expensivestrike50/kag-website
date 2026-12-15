@@ -1,7 +1,7 @@
 /* Worship & Word */
 
 /* ---- Sub navigation ---- */
-.ww-subnav { background: #F6F6F6; border-top: 2px solid #1C2023; }
+.ww-subnav { background: var(--cream); border-top: 2px solid #1C2023; }
 .ww-subnav__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 62px; padding-inline: calc(var(--gutter) + 16px); }
 .ww-subnav__title { font-size: 24px; font-weight: 600; color: #1C2023; white-space: nowrap; }
 .ww-subnav__list { display: flex; align-items: flex-start; height: 62px; overflow-x: auto; scrollbar-width: none; }

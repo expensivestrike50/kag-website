@@ -1,7 +1,7 @@
 /* Who We Are */
 
 /* ---- About Us sub-nav ---- */
-.wwa-subnav { background: #F6F6F6; border-top: 2px solid #1C2023; }
+.wwa-subnav { background: var(--cream); border-top: 2px solid #1C2023; }
 .wwa-subnav__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; padding-inline: calc(var(--gutter) + 16px); }
 .wwa-subnav__title { font-size: 24px; font-weight: 600; color: #1C2023; line-height: 1.2; }
 .wwa-subnav__links { display: flex; align-self: stretch; }

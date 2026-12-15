@@ -1,7 +1,7 @@
 /* Listen Now page (Figma 5249:2) */
 
 /* ---------- Sub navigation ---------- */
-.ln-subnav { background: #F6F6F6; border-top: 2px solid #1C2023; }
+.ln-subnav { background: var(--cream); border-top: 2px solid #1C2023; }
 .ln-subnav__inner { display: flex; align-items: center; justify-content: space-between; min-height: 62px; padding-inline: calc(var(--gutter) + 16px); }
 .ln-subnav__title { font-size: 24px; font-weight: 600; color: #1C2023; white-space: nowrap; }
 .ln-subnav__links { display: flex; width: 841px; max-width: 70%; padding-left: 16px; overflow-x: auto; scrollbar-width: none; }

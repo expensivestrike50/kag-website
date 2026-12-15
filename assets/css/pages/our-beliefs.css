@@ -1,7 +1,7 @@
 /* Our Beliefs */
 
 /* ---- About Us sub-nav ---- */
-.ob-subnav { background: #F6F6F6; border-top: 2px solid #1C2023; }
+.ob-subnav { background: var(--cream); border-top: 2px solid #1C2023; }
 .ob-subnav__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; padding-inline: calc(var(--gutter) + 16px); }
 .ob-subnav__title { font-size: 24px; font-weight: 600; color: #1C2023; line-height: 1.2; }
 .ob-subnav__links { display: flex; align-self: stretch; }

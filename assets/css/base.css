@@ -226,4 +226,5 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 .page-give .site-header,
 .page-shop .site-header,
 .page-events .site-header,
-.page-who-we-are .site-header { background: var(--cream); }
+.page-who-we-are .site-header,
+.page-worship-and-word .site-header { background: var(--cream); }

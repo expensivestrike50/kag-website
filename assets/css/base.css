@@ -219,3 +219,9 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 @media (max-width: 340px) {
   .menu-btn__label { display: none; }
 }
+
+/* Cream header on these pages */
+.page-media .site-header,
+.page-locations .site-header,
+.page-give .site-header,
+.page-shop .site-header { background: var(--cream); }

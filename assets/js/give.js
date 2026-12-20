@@ -12,6 +12,7 @@
     if (e) e.preventDefault();
     show('choose');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    dlg.querySelector('.pay__box').focus();
     document.documentElement.classList.add('pay-lock');
   }
   function close() {

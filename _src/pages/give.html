@@ -193,16 +193,11 @@
      PAYSTACK: put the Paystack payment page link in the href of [data-paystack-link].
      MOMO: put the number and account name in [data-momo-number] / [data-momo-name]. -->
 <dialog class="pay" data-pay aria-labelledby="pay-title">
-  <div class="pay__box">
+  <div class="pay__box" tabindex="-1">
     <button class="pay__close" type="button" data-pay-close aria-label="Close">&times;</button>
     <div class="pay__view" data-pay-view="choose">
-      <div class="pay__head">
-        <img class="pay__emblem" src="assets/img/shared/kac-emblem-white.svg" alt="" width="45" height="32">
-        <p class="pay__eyebrow">Give Online</p>
-        <h2 class="pay__title" id="pay-title">How would you like to give?</h2>
-        <p class="pay__sub">Choose a way to give. Every gift helps carry Heaven’s presence to more lives.</p>
-      </div>
       <div class="pay__body">
+        <h2 class="pay__title pay__title--choose" id="pay-title">Choose your payment method</h2>
         <a class="pay__opt" href="give-online.html" data-paystack-link>
           <span class="pay__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
           <span class="pay__txt">

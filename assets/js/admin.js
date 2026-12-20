@@ -240,7 +240,7 @@
     const d = dirty();
     saveBar.classList.toggle("is-dirty", d);
     publishBtn.disabled = !d;
-    $("[data-adm-save-text]").textContent = d ? "You have unpublished changes." : "All changes published.";
+    const st = $("[data-adm-save-text]"); st.textContent = d ? "You have unpublished changes." : ""; st.hidden = !d;
   }
   window.addEventListener("beforeunload", (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
 

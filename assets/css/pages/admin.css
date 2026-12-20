@@ -201,7 +201,9 @@ body.page-admin { background: var(--cream); color: var(--ink); }
 .adm-detail .adm-empty { margin: auto 0; border: 0; }
 
 /* Save bar + toast */
-.adm-save { position: fixed; left: 50%; bottom: 14px; z-index: 30; display: flex; align-items: center; gap: 14px; padding: 5px 5px 5px 18px; border: 1px solid rgba(18,18,18,.1); border-radius: 999px; background: rgba(255, 255, 255, .96); box-shadow: 0 8px 28px rgba(0,0,0,.12); backdrop-filter: blur(8px); transform: translateX(-50%); white-space: nowrap; }
+.adm-save { position: fixed; right: var(--pad); bottom: 14px; z-index: 30; display: flex; align-items: center; gap: 14px; padding: 5px 5px 5px 18px; border: 1px solid rgba(18,18,18,.1); border-radius: 999px; background: rgba(255, 255, 255, .96); box-shadow: 0 8px 28px rgba(0,0,0,.12); backdrop-filter: blur(8px); white-space: nowrap; }
+.adm-save:not(.is-dirty) { padding-left: 5px; }
+.adm-save p[hidden] { display: none; }
 .adm-save[hidden] { display: none; }
 .adm-save p { font-size: 13px; font-weight: 600; color: var(--grey-2); }
 .adm-save .adm-btn--lg { height: 34px; padding: 0 16px; font-size: 13px; }

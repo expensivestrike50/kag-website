@@ -143,6 +143,29 @@
     });
   });
 
+  /* ---- Live now: blinking red dot next to "Events" in the menus while the CMS says we're live ---- */
+  const eventLinks = [...document.querySelectorAll('.site-header a[href="events.html"], .menu-overlay a[href="events.html"], header a[href="events.html"]')];
+  if (eventLinks.length) {
+    const checkLive = async () => {
+      let c = null;
+      try { const r = await fetch("/api/live"); if (r.ok) c = (await r.json()).config; } catch { /* static host */ }
+      if (!c) { try { c = await (await fetch("content/live.json", { cache: "no-store" })).json(); } catch { c = {}; } }
+      const live = c.status === "live" && String(c.youtube || "").trim() !== "";
+      eventLinks.forEach((a) => {
+        let dot = a.querySelector(".live-dot");
+        if (live && !dot) {
+          dot = document.createElement("span");
+          dot.className = "live-dot";
+          dot.setAttribute("role", "img");
+          dot.setAttribute("aria-label", "Live now");
+          (a.querySelector("strong") || a).append(dot);
+        } else if (!live && dot) dot.remove();
+      });
+    };
+    checkLive();
+    setInterval(checkLive, 60000);
+  }
+
   /* ---- Reveal on scroll ---- */
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });

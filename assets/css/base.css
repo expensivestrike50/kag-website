@@ -337,3 +337,10 @@ html.hm-fs-lock, html.hm-fs-lock body { overflow: hidden; }
 .hm-cmsg__av { flex-shrink: 0; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 999px; background: #2E2E2E; color: #fff; font-size: 9px; font-weight: 700; }
 .hm-cmsg__av.is-host { background: var(--purple); }
 .hm-side__empty { margin-top: auto; padding-bottom: 8px; font-size: 13px; color: #A8A3B5; }
+
+/* Blinking "live now" dot next to Events (main.js) */
+.live-dot { position: relative; display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 999px; background: var(--live); vertical-align: 2px; animation: live-blink 1.2s ease-in-out infinite; }
+.live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid var(--live); opacity: 0; animation: live-ring 1.2s ease-out infinite; }
+@keyframes live-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes live-ring { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .live-dot, .live-dot::after { animation: none; } }

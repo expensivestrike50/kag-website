@@ -67,18 +67,27 @@
 
   /* ---------------- Sections ---------------- */
   let section = "live";
-  function go(name) {
+  function go(name, fromHistory) {
+    const changed = section !== name;
     section = name;
     $$("[data-adm-nav]").forEach((b) => b.classList.toggle("is-active", b.dataset.admNav === name));
     $$("[data-adm-sec]").forEach((s) => { s.hidden = s.dataset.admSec !== name; });
     $("[data-adm-save]").hidden = true;
-    history.replaceState(null, "", `#${name}`);
+    if (!fromHistory) {
+      if (changed && location.hash.slice(1) !== name && location.hash) history.pushState(null, "", `#${name}`);
+      else history.replaceState(null, "", `#${name}`);
+    }
     if (name === "chat" || name === "live") pollChat();
     if (name === "inbox") loadInbox();
     document.dispatchEvent(new CustomEvent("adm:section", { detail: name }));
     window.scrollTo(0, 0);
   }
   $$("[data-adm-nav]").forEach((b) => b.addEventListener("click", () => go(b.dataset.admNav)));
+  /* Browser Back and Forward move between admin sections. */
+  window.addEventListener("popstate", () => {
+    const name = location.hash.slice(1);
+    if (name && $(`[data-adm-sec="${name}"]`)) go(name, true);
+  });
   $$("[data-adm-goto]").forEach((b) => b.addEventListener("click", () => go(b.dataset.admGoto)));
 
   /* Side lists jump to each block in the middle column; Enter sends a chat message. */

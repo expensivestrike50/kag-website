@@ -110,7 +110,29 @@
     fillForm();
     navLive();
   }
-  function navLive() { $("[data-adm-nav-live]").hidden = !(cfg.status === "live" && youtubeId(cfg.youtube)); }
+  function navLive() {
+    const c = savedCfg();
+    const live = c.status === "live" && Boolean(youtubeId(c.youtube));
+    $("[data-adm-nav-live]").hidden = !live;
+    $$("[data-adm-end-live]").forEach((b) => { b.hidden = !live; });
+  }
+
+  /* End Live: switch the published settings to Off air straight away (other unsaved edits stay unsaved). */
+  $$("[data-adm-end-live]").forEach((btn) => btn.addEventListener("click", async () => {
+    if (!confirm("End the live stream on the website now? Viewers will see the off air screen within about 45 seconds.")) return;
+    const out = { ...savedCfg(), status: "offline" };
+    $$("[data-adm-end-live]").forEach((b) => { b.disabled = true; });
+    try {
+      await api("/api/live", { method: "PUT", body: JSON.stringify(out) });
+      const wasDirty = dirty();
+      savedJson = JSON.stringify(out);
+      if (wasDirty) cfg.status = "offline"; else cfg = structuredClone(out);
+      fillForm();
+      navLive();
+      toast("Live ended. The website is now off air.");
+    } catch (ex) { toast(ex.message, true); }
+    $$("[data-adm-end-live]").forEach((b) => { b.disabled = false; });
+  }));
 
   function fillForm() {
     $$("[data-cfg]").forEach((el) => {

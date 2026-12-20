@@ -236,3 +236,12 @@ body.page-admin { background: var(--cream); color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { .adm-nav__live, .adm-seg .adm-dot { animation: none !important; } }
 .adm-card__head > p.adm-hint { flex-basis: 100%; margin-top: -2px; }
+
+/* End Live */
+.adm-hero__actions { align-items: center; }
+.adm-btn--stop { border-color: var(--live); background: var(--white); color: var(--live); }
+.adm-btn--stop:hover { background: var(--live); color: var(--white); }
+.adm-btn--stop i { width: 10px; height: 10px; border-radius: 2px; background: currentColor; }
+.adm-btn--block { width: 100%; padding: 13px 20px; font-size: 15px; }
+.adm-card--dark .adm-btn--stop { background: transparent; }
+.adm-card--dark .adm-btn--stop:hover { background: var(--live); }

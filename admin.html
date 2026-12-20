@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=1797753153">
-  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797753153">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797753238">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797753238">
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="page-admin">
@@ -65,7 +65,10 @@
         <header class="adm-hero">
           <span class="adm-pattern adm-pattern--tr" aria-hidden="true"></span>
           <div><p class="adm-eyebrow">Live Service</p><h1>Go <span class="adm-accent">Live</span></h1><p class="adm-lead">Paste your YouTube stream, switch to Live and publish. Every live box on the website follows these settings.</p></div>
-          <span class="adm-status" data-adm-status>Off air</span>
+          <div class="adm-hero__actions">
+            <span class="adm-status" data-adm-status>Off air</span>
+            <button class="adm-btn adm-btn--stop" type="button" data-adm-end-live hidden><i></i>End Live</button>
+          </div>
         </header>
 
         <div class="adm-grid">
@@ -109,6 +112,7 @@
                 <div class="adm-preview__off" data-adm-preview-off><p data-adm-preview-eyebrow></p><strong data-adm-preview-headline></strong></div>
               </div>
               <p class="adm-preview__title" data-adm-preview-title></p>
+              <button class="adm-btn adm-btn--stop adm-btn--block" type="button" data-adm-end-live hidden><i></i>End Live Now</button>
             </div>
             <div class="adm-card adm-card--chat">
               <div class="adm-card__head"><h2>Live Chat</h2><button class="adm-link" type="button" data-adm-goto="chat">Open</button></div>
@@ -248,6 +252,6 @@
   </div>
   <div class="adm-toast" data-adm-toast role="status" hidden></div>
 </div>
-<script src="assets/js/admin.js?v=1797753153" defer></script>
+<script src="assets/js/admin.js?v=1797753238" defer></script>
 </body>
 </html>

@@ -107,14 +107,14 @@
 .hm-fo__title { font-size: calc(45.758 * var(--u)); line-height: 1.04; letter-spacing: calc(1.3727 * var(--u)); }
 .hm-fo__sub { font-size: calc(18.063 * var(--u)); font-weight: 600; color: rgba(255,255,255,.85); }
 
-.hm-flyer--group .hm-flyer__layer { background: linear-gradient(90deg, rgba(18,10,28,0) 0%, rgba(42,17,80,.55) 45%, rgba(42,17,80,.95) 70%, #2A1150 100%); }
+.hm-flyer--group .hm-flyer__layer { background: linear-gradient(90deg, rgba(42,17,80,.72) 0%, rgba(42,17,80,.82) 45%, rgba(42,17,80,.95) 70%, #2A1150 100%); }
 .hm-flyer--group .hm-flyer__copy { left: calc(325.13 * var(--u)); top: calc(68.64 * var(--u)); gap: calc(14.45 * var(--u)); align-items: flex-start; }
 .hm-fg__kicker, .hm-fs__kicker { font-size: calc(13.246 * var(--u)); font-weight: 700; letter-spacing: calc(2.1193 * var(--u)); color: var(--lilac); }
 .hm-fg__title { font-size: calc(50.575 * var(--u)); line-height: .94; letter-spacing: calc(-0.5058 * var(--u)); }
 
 .hm-flyer--kag .hm-flyer__duo { background: linear-gradient(39.8deg, #1A0745 14.286%, #5A1FD1 53.571%, #D9A8FF 85.714%); mix-blend-mode: color; }
 .hm-flyer--kag .hm-flyer__layer { background: linear-gradient(90deg, rgba(11,7,18,.6) 0%, rgba(11,7,18,0) 60%); }
-.hm-fk__emblem { position: absolute; left: calc(-27.38 * var(--u)); top: calc(55.7 * var(--u)); width: calc(271.5 * var(--u)); height: calc(275.17 * var(--u)); max-width: none; }
+.hm-fk__emblem { position: absolute; left: calc(-30 * var(--u)); top: calc(40 * var(--u)); width: calc(380 * var(--u)); height: auto; max-width: none; opacity: .28; }
 .hm-flyer--kag .hm-flyer__copy { left: calc(187.85 * var(--u)); top: calc(205.91 * var(--u)); gap: calc(7.225 * var(--u)); font-weight: 900; }
 .hm-fk__title { font-size: calc(48.167 * var(--u)); line-height: .88; letter-spacing: calc(-1.9267 * var(--u)); }
 .hm-fk__sub { font-size: calc(16.858 * var(--u)); letter-spacing: calc(-0.1686 * var(--u)); color: #E2CCFF; }

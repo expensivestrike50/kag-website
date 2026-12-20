@@ -149,3 +149,18 @@ html.pay-lock { overflow: hidden; }
 @media (max-width: 560px) { .pay__title--choose { font-size: 25px; margin-top: 6px; } }
 .pay__soon { margin: 2px 4px 0; padding: 12px 14px; border-radius: 12px; background: var(--white); border: 1.5px solid #E2DCD3; font-size: 14px; font-weight: 600; text-align: center; }
 .pay__soon[hidden] { display: none; }
+
+/* Other ways to give (information, not a payment method) */
+.pay__other { margin-top: 10px; padding-top: 18px; border-top: 1px solid #E2DCD3; }
+.pay__other-title { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin: 0 4px 12px; }
+.pay__info { display: flex; align-items: flex-start; gap: 16px; padding: 4px 4px 0; }
+.pay__info .pay__ico { width: 44px; height: 44px; background: var(--white); }
+.pay__info-txt { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.pay__info-txt > strong { font-size: 17px; }
+.pay__info-txt > span { font-size: 14.5px; color: var(--grey); }
+.pay__info-list { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 28px; margin: 10px 0 8px; }
+.pay__info-list dt { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+.pay__info-list dd { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.pay__link { justify-self: start; border: 0; background: none; padding: 0; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pay__link:hover { color: var(--purple); }
+@media (max-width: 560px) { .pay__info-list { grid-template-columns: 1fr 1fr; } }

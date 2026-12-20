@@ -104,8 +104,13 @@
     if (window.KACPay) window.KACPay.open({ amount: v.amount.value, about: v.fund.value, view: "momo" });
   }));
 
-  // Preselect a fund from ?fund=building|outreach|media|discipleship|general (links from give.html).
+  // Fund dropdown: show the chosen fund's short description; preselect from ?fund=building|outreach|media|general.
+  const fundSelect = form.querySelector("[data-fund-select]");
+  const fundNote = form.querySelector("[data-fund-note]");
+  const syncNote = () => { fundNote.textContent = fundSelect.selectedOptions[0].dataset.note || ""; };
   const key = new URLSearchParams(location.search).get("fund");
-  const fundBtn = key && form.querySelector(`.go-fund[data-key="${CSS.escape(key)}"]`);
-  if (fundBtn) fundBtn.click();
+  const opt = key && fundSelect.querySelector(`option[data-key="${CSS.escape(key)}"]`);
+  if (opt) fundSelect.value = opt.value;
+  fundSelect.addEventListener("change", syncNote);
+  syncNote();
 })();

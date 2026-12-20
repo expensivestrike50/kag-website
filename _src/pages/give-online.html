@@ -45,7 +45,6 @@
     <form class="go-card" data-give-form>
       <input type="hidden" name="frequency" value="One-Time">
       <input type="hidden" name="amount" value="100">
-      <input type="hidden" name="fund" value="General Ministry Fund">
 
       <div class="go-freq" data-choice data-field="frequency" role="group" aria-label="Gift frequency">
         <button type="button" class="is-active" data-choice-item data-value="One-Time" aria-pressed="true">One-Time</button>
@@ -70,25 +69,17 @@
       </div>
 
       <div class="go-block">
-        <p class="go-label" id="go-fund-label">Designate Your Gift</p>
-        <div class="go-funds" data-choice data-field="fund" role="group" aria-labelledby="go-fund-label">
-          <button type="button" class="go-fund is-active" data-choice-item data-value="General Ministry Fund" data-key="general" aria-pressed="true">
-            <span class="go-fund__radio" aria-hidden="true"><img class="on" src="assets/img/pages/give-online/radio-on.svg" alt="" width="20" height="20"><img class="off" src="assets/img/pages/give-online/radio-off.svg" alt="" width="20" height="20"></span>
-            <span class="go-fund__text"><strong>General Ministry Fund</strong><span>Where it’s needed most</span></span>
-          </button>
-          <button type="button" class="go-fund" data-choice-item data-value="Media &amp; Broadcast" data-key="media" aria-pressed="false">
-            <span class="go-fund__radio" aria-hidden="true"><img class="on" src="assets/img/pages/give-online/radio-on.svg" alt="" width="20" height="20"><img class="off" src="assets/img/pages/give-online/radio-off.svg" alt="" width="20" height="20"></span>
-            <span class="go-fund__text"><strong>Media &amp; Broadcast</strong><span>Reach more lives through our daily podcast</span></span>
-          </button>
-          <button type="button" class="go-fund" data-choice-item data-value="Outreach &amp; Community" data-key="outreach" aria-pressed="false">
-            <span class="go-fund__radio" aria-hidden="true"><img class="on" src="assets/img/pages/give-online/radio-on.svg" alt="" width="20" height="20"><img class="off" src="assets/img/pages/give-online/radio-off.svg" alt="" width="20" height="20"></span>
-            <span class="go-fund__text"><strong>Outreach &amp; Community</strong><span>Support local missions and welfare</span></span>
-          </button>
-          <button type="button" class="go-fund" data-choice-item data-value="Building Fund" data-key="building" aria-pressed="false">
-            <span class="go-fund__radio" aria-hidden="true"><img class="on" src="assets/img/pages/give-online/radio-on.svg" alt="" width="20" height="20"><img class="off" src="assets/img/pages/give-online/radio-off.svg" alt="" width="20" height="20"></span>
-            <span class="go-fund__text"><strong>Building Fund</strong><span>Help us build and expand our facilities</span></span>
-          </button>
+        <label class="go-label" id="go-fund-label" for="go-fund">Designate Your Gift</label>
+        <div class="go-select">
+          <select name="fund" id="go-fund" aria-labelledby="go-fund-label" data-fund-select>
+            <option value="General Ministry Fund" data-key="general" data-note="Where it’s needed most">General Ministry Fund</option>
+            <option value="Media &amp; Broadcast" data-key="media" data-note="Reach more lives through our daily podcast">Media &amp; Broadcast</option>
+            <option value="Outreach &amp; Community" data-key="outreach" data-note="Support local missions and welfare">Outreach &amp; Community</option>
+            <option value="Building Fund" data-key="building" data-note="Help us build and expand our facilities">Building Fund</option>
+          </select>
+          <svg class="go-select__chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </div>
+        <p class="go-fund-note" data-fund-note>Where it’s needed most</p>
       </div>
 
       <div class="go-block">

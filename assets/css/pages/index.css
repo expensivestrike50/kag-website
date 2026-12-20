@@ -136,6 +136,7 @@
 .hm-fd__sub { font-size: calc(19.267 * var(--u)); font-weight: 700; line-height: 1.18; }
 .hm-fd__note { font-size: calc(12.042 * var(--u)); font-weight: 700; letter-spacing: calc(1.445 * var(--u)); color: rgba(255,255,255,.85); }
 
+.hm-flyer--serve .hm-flyer__photo { object-position: 50% 100%; }
 .hm-flyer--serve .hm-flyer__layer { background: linear-gradient(180deg, rgba(11,7,18,0) 0%, rgba(26,11,51,.35) 35%, rgba(42,17,80,.85) 60%, #2A1150 100%); }
 .hm-flyer--serve .hm-flyer__copy { left: calc(33.717 * var(--u)); top: calc(199.89 * var(--u)); gap: calc(7.225 * var(--u)); align-items: flex-start; }
 .hm-fs__title { font-size: calc(43.35 * var(--u)); letter-spacing: calc(-0.4335 * var(--u)); margin-bottom: calc(9.633 * var(--u)); }

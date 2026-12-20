@@ -6,6 +6,7 @@ metadata comment:
 
     <!--meta {"title": "Give", "css": "give", "layout": "default", "description": "..."} -->
 
+private: true  -> no Coming Soon overlay, no main.js, noindex (admin pages).
 layout: "default" wraps the content with the shared header, menu overlay and
 footer; "bare" only adds <head> and scripts (used by the Attend Online player).
 
@@ -52,6 +53,8 @@ def build() -> None:
                  .replace("{{description}}", meta.get("description", "Kingdom Alignment Church. Carrying Heaven's Presence. Establishing Kingdom Order."))
                  .replace("{{page_css}}", page_css)
                  .replace("assets/css/base.css", f"assets/css/base.css?v={VER}"))
+        if meta.get("private"):  # admin pages: keep out of search engines
+            h = h.replace("</head>", '  <meta name="robots" content="noindex, nofollow">\n</head>')
         body_class = meta.get("bodyClass", "")
         if meta.get("layout", "default") == "bare":
             body = content
@@ -59,9 +62,9 @@ def build() -> None:
             body = header + '\n<main id="main">\n' + content.strip() + "\n</main>\n" + footer
         classes = f"page-{slug} {body_class}".strip()
         html = (f'<!DOCTYPE html>\n<html lang="en">\n{h}\n<body class="{classes}">\n'
-                + (read(PARTS / "coming-soon.html") + "\n" if COMING_SOON else "")
+                + (read(PARTS / "coming-soon.html") + "\n" if COMING_SOON and not meta.get("private") else "")
                 + body
-                + f'\n<script src="assets/js/main.js?v={VER}" defer></script>\n'
+                + ("" if meta.get("private") else f'\n<script src="assets/js/main.js?v={VER}" defer></script>\n')
                 + "".join(f'<script src="assets/js/{s}?v={VER}" defer></script>\n' for s in meta.get("scripts", []))
                 + "</body>\n</html>\n")
         (ROOT / f"{slug}.html").write_text(html, encoding="utf-8")

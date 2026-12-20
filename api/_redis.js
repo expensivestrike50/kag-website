@@ -28,9 +28,3 @@ export async function rateLimit(key, limit, seconds) {
 }
 
 export const clientIp = (request) => (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "anon";
-
-/* Admin calls (the CMS) send:  Authorization: Bearer <ADMIN_TOKEN> */
-export const isAdmin = (request) => {
-  const t = env("ADMIN_TOKEN");
-  return Boolean(t) && request.headers.get("authorization") === `Bearer ${t}`;
-};

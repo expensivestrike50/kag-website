@@ -1,7 +1,8 @@
 /* GET /api/live  -> { config } : live settings saved by the CMS (null if none; the page then uses content/live.json).
    PUT /api/live  (Authorization: Bearer ADMIN_TOKEN) body = settings object -> saves them. This is what the CMS will call. */
 import { json } from "./_lib.js";
-import { redis, hasRedis, isAdmin } from "./_redis.js";
+import { redis, hasRedis } from "./_redis.js";
+import { isAdmin } from "./_admin.js";
 
 const KEY = "kac:live";
 

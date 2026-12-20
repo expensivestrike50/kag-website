@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Kingdom Alignment Church</title>
+  <meta name="description" content="Kingdom Alignment Church website admin.">
+  <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/img/shared/kac-icon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/shared/kac-icon-32.png?v=3">
+  <link rel="apple-touch-icon" href="assets/img/shared/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797752222">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797752222">
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body class="page-admin">
+<div class="adm" data-adm>
+
+  <!-- Sign in -->
+  <section class="adm-login" data-adm-login hidden>
+    <form class="adm-login__card" data-adm-login-form>
+      <img src="assets/img/shared/kac-icon.svg" alt="" width="56" height="56">
+      <h1>Website Admin</h1>
+      <p>Sign in to manage the live service, notes, schedule, chat and inbox.</p>
+      <label class="adm-field"><span>Admin password</span><input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="adm-btn adm-btn--dark" type="submit">Sign In</button>
+      <p class="adm-error" data-adm-login-error hidden></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div class="adm-app" data-adm-app hidden>
+    <aside class="adm-side">
+      <a class="adm-brand" href="index.html" target="_blank" rel="noopener"><img src="assets/img/shared/kac-icon.svg" alt="" width="32" height="32"><span>KAC Admin</span></a>
+      <nav class="adm-nav" aria-label="Admin sections">
+        <button type="button" data-adm-nav="live" class="is-active">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg>Live Service</button>
+        <button type="button" data-adm-nav="notes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Message Notes</button>
+        <button type="button" data-adm-nav="schedule">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Schedule</button>
+        <button type="button" data-adm-nav="chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Live Chat</button>
+        <button type="button" data-adm-nav="inbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/></svg>Inbox <span class="adm-badge" data-adm-inbox-count hidden></span></button>
+      </nav>
+      <div class="adm-side__foot">
+        <a class="adm-link" href="attend-online.html" target="_blank" rel="noopener">Open live page</a>
+        <button class="adm-link" type="button" data-adm-logout>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="adm-main">
+      <div class="adm-warn" data-adm-storage-warn hidden>Storage is not connected, so changes can’t be saved. Connect Upstash for Redis in Vercel.</div>
+
+      <!-- LIVE -->
+      <section class="adm-sec" data-adm-sec="live">
+        <header class="adm-head">
+          <div><p class="adm-eyebrow">Live Service</p><h1>Go Live</h1></div>
+          <span class="adm-status" data-adm-status>Off air</span>
+        </header>
+
+        <div class="adm-card">
+          <h2>Status</h2>
+          <div class="adm-seg" role="radiogroup" aria-label="Status">
+            <label><input type="radio" name="status" value="offline" data-cfg="status"><span>Off air</span></label>
+            <label><input type="radio" name="status" value="live" data-cfg="status"><span><i class="adm-dot"></i>Live</span></label>
+          </div>
+          <p class="adm-hint">When Live, the YouTube video plays on the website. Viewers switch over within about 45 seconds.</p>
+        </div>
+
+        <div class="adm-card">
+          <h2>YouTube Stream</h2>
+          <label class="adm-field"><span>YouTube link</span><input type="url" data-cfg="youtube" placeholder="https://www.youtube.com/live/…  or  https://youtu.be/…"></label>
+          <div class="adm-yt" data-adm-yt hidden>
+            <img data-adm-yt-thumb alt="">
+            <div><p class="adm-yt__ok">Video found</p><p class="adm-hint">ID <code data-adm-yt-id></code> · <a data-adm-yt-open target="_blank" rel="noopener">Open on YouTube</a></p></div>
+          </div>
+          <p class="adm-error" data-adm-yt-bad hidden>That doesn’t look like a YouTube video link.</p>
+          <p class="adm-hint">On YouTube Studio, open your stream and copy its share link. Each new link starts a fresh chat.</p>
+        </div>
+
+        <div class="adm-card">
+          <h2>On the Player</h2>
+          <div class="adm-grid2">
+            <label class="adm-field"><span>Service title</span><input type="text" data-cfg="title" maxlength="80" placeholder="Sunday Service"></label>
+            <label class="adm-field"><span>Location line</span><input type="text" data-cfg="location" maxlength="80" placeholder="Live from Accra"></label>
+            <label class="adm-field"><span>Small heading (off air)</span><input type="text" data-cfg="eyebrow" maxlength="60" placeholder="PROPHETIC WORSHIP"></label>
+            <label class="adm-field"><span>Big heading (off air)</span><input type="text" data-cfg="headline" maxlength="80" placeholder="Carrying Heaven’s Presence."></label>
+          </div>
+          <label class="adm-field"><span>“Watch the Latest Message” link (off air)</span><input type="url" data-cfg="replay" placeholder="https://youtube.com/@bpkaofficial"></label>
+        </div>
+      </section>
+
+      <!-- NOTES -->
+      <section class="adm-sec" data-adm-sec="notes" hidden>
+        <header class="adm-head"><div><p class="adm-eyebrow">Notes Tab</p><h1>Message Notes</h1></div></header>
+        <div class="adm-card">
+          <div class="adm-grid2">
+            <label class="adm-field"><span>Message title</span><input type="text" data-cfg="notes.title" maxlength="100" placeholder="Seek First the Kingdom"></label>
+            <label class="adm-field"><span>Speaker</span><input type="text" data-cfg="notes.speaker" maxlength="60" placeholder="B.P.K.A"></label>
+          </div>
+          <label class="adm-field"><span>Scripture</span><input type="text" data-cfg="notes.scripture" maxlength="100" placeholder="Matthew 6:33"></label>
+        </div>
+        <div class="adm-card">
+          <h2>Key Points</h2>
+          <p class="adm-hint">Add points as the Word goes forth and press Save & Publish. Viewers see them within about 45 seconds.</p>
+          <ol class="adm-points" data-adm-points></ol>
+          <form class="adm-add" data-adm-point-form>
+            <input type="text" name="point" maxlength="400" placeholder="Type a key point and press Enter">
+            <button class="adm-btn" type="submit">Add Point</button>
+          </form>
+          <button class="adm-link" type="button" data-adm-clear-notes>Clear all notes</button>
+        </div>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section class="adm-sec" data-adm-sec="schedule" hidden>
+        <header class="adm-head"><div><p class="adm-eyebrow">Schedule Tab</p><h1>Schedule</h1></div></header>
+        <div class="adm-card">
+          <h2>Regular Times <small>GMT (Accra time)</small></h2>
+          <div class="adm-rows" data-adm-recurring></div>
+          <button class="adm-btn" type="button" data-adm-add-recurring>Add Regular Time</button>
+        </div>
+        <div class="adm-card">
+          <h2>Special Events <small>GMT (Accra time)</small></h2>
+          <div class="adm-rows" data-adm-events></div>
+          <button class="adm-btn" type="button" data-adm-add-event>Add Event</button>
+          <p class="adm-hint">Past events drop off the website by themselves.</p>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="adm-sec" data-adm-sec="chat" hidden>
+        <header class="adm-head">
+          <div><p class="adm-eyebrow">Moderation</p><h1>Live Chat</h1></div>
+          <span class="adm-hint" data-adm-room></span>
+        </header>
+        <div class="adm-card adm-chat">
+          <ul class="adm-chat__list" data-adm-chat-list></ul>
+          <form class="adm-add" data-adm-chat-form>
+            <input type="text" name="text" maxlength="300" placeholder="Message the chat as Host">
+            <button class="adm-btn adm-btn--dark" type="submit">Send as Host</button>
+          </form>
+          <p class="adm-hint">Your messages show with a Host badge. Deleting a message removes it for everyone within a few seconds.</p>
+        </div>
+      </section>
+
+      <!-- INBOX -->
+      <section class="adm-sec" data-adm-sec="inbox" hidden>
+        <header class="adm-head">
+          <div><p class="adm-eyebrow">From the Website</p><h1>Inbox</h1></div>
+          <div class="adm-head__actions">
+            <button class="adm-btn" type="button" data-adm-inbox-refresh>Refresh</button>
+            <button class="adm-btn" type="button" data-adm-inbox-export>Export CSV</button>
+          </div>
+        </header>
+        <div class="adm-chips" data-adm-filters></div>
+        <div class="adm-inbox" data-adm-inbox></div>
+      </section>
+
+      <!-- Save bar -->
+      <div class="adm-save" data-adm-save>
+        <p data-adm-save-text>All changes published.</p>
+        <button class="adm-btn adm-btn--dark" type="button" data-adm-publish disabled>Save &amp; Publish</button>
+      </div>
+    </main>
+  </div>
+  <div class="adm-toast" data-adm-toast role="status" hidden></div>
+</div>
+<script src="assets/js/admin.js?v=1797752222" defer></script>
+</body>
+</html>

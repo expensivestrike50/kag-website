@@ -107,3 +107,18 @@ Open pages check for new settings every 45 seconds, so they switch to the live v
 | `GET/POST /api/live/chat?room=` | Live chat. Room = the YouTube video id while live, `lobby` otherwise, so each broadcast starts a fresh chat. Name required, links blocked, 5 messages per 10s per person. |
 | `POST /api/live/presence` | Viewer count ("12 watching") |
 | `POST /api/forms` | `prayer-request` and `testimony` are saved to `kac:submissions` (for the CMS) and emailed when Resend is set up |
+
+## Admin (CMS): /admin
+
+Sign in at **/admin** with the `ADMIN_TOKEN` password (12 hour session, 5 tries per 15 minutes).
+
+| Section | What it does |
+|---|---|
+| Live Service | Off air / Live switch, YouTube link (with preview), player text, replay link |
+| Message Notes | Title, speaker, scripture and key points (add, edit, reorder, delete) |
+| Schedule | Regular times (days + time in GMT) and special events |
+| Live Chat | See the current chat, delete messages, reply as Host |
+| Inbox | Prayer requests, testimonies and every website form; filter, delete, export CSV |
+
+Live Service, Notes and Schedule are saved together with **Save & Publish** (PUT /api/live). Viewers pick changes up within about 45 seconds.
+Admin endpoints: `/api/admin/login`, `/api/admin/logout`, `/api/admin/session`, `/api/admin/submissions`. Changing `ADMIN_TOKEN` in Vercel signs everyone out.

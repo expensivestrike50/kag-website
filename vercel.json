@@ -1,7 +1,43 @@
 {
   "redirects": [
-    { "source": "/attend-online-pray.html", "destination": "/attend-online.html#pray", "permanent": true },
-    { "source": "/attend-online-schedule.html", "destination": "/attend-online.html#schedule", "permanent": true },
-    { "source": "/live", "destination": "/attend-online.html", "permanent": false }
+    {
+      "source": "/attend-online-pray.html",
+      "destination": "/attend-online.html#pray",
+      "permanent": true
+    },
+    {
+      "source": "/attend-online-schedule.html",
+      "destination": "/attend-online.html#schedule",
+      "permanent": true
+    },
+    {
+      "source": "/live",
+      "destination": "/attend-online.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
   ]
 }

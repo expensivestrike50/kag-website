@@ -229,6 +229,7 @@
     seen.add(m.id);
     const li = document.createElement("li");
     li.className = "ao-msg";
+    li.dataset.id = m.id;
     const initial = (m.name || "?").trim().charAt(0).toUpperCase();
     li.innerHTML = `<span class="ao-avatar${m.host ? " ao-avatar--host" : ""}" aria-hidden="true"></span><div class="ao-msg__body"><div class="ao-msg__head"><span class="ao-msg__name"></span></div></div>`;
     li.querySelector(".ao-avatar").textContent = initial;
@@ -266,6 +267,7 @@
       else {
         chatOk = true; setNote("");
         const before = list.children.length;
+        (d.deleted || []).forEach((id) => { seen.add(id); list.querySelector(`[data-id="${CSS.escape(id)}"]`)?.remove(); });
         (d.messages || []).forEach(addMessage);
         if (force || list.children.length !== before) scrollChat(force);
       }
@@ -389,6 +391,7 @@
       const fields = {};
       new FormData(form).forEach((v, k) => { fields[k] = v; });
       if (fields.name) store.set("kac_chat_name", myName() || String(fields.name).slice(0, 40));
+      if (fields.anonymous) delete fields.name; // asked to stay anonymous: don't send the name at all
       fields.source = cfg && cfg.status === "live" ? `Live: ${cfg.title || "service"}` : "Watch Live page";
       const r = window.KACForms ? await window.KACForms.send(form.dataset.aoForm, fields) : { ok: false, error: "Please try again." };
       btn.disabled = false; btn.textContent = label;

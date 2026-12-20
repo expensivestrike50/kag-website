@@ -506,3 +506,42 @@ body.page-admin { background: var(--cream); color: var(--ink); }
 .adm-live__send textarea { min-height: 44px; }
 .adm-live__prev, .adm-live__chathead { flex-shrink: 0; }
 .adm-live__chat.adm-chat__list { flex: 1 0 180px; }
+
+/* ---------- Notes, Schedule, Chat: same three pane layout ---------- */
+.adm-mail__head .adm-hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-live__bhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.adm-live__bhead + .adm-hint { margin-top: -8px; }
+.adm-btn.adm-btn--sm { height: 34px; padding: 0 14px; border-radius: 8px; font-size: 13px; }
+.adm-live__pad { display: flex; flex-direction: column; gap: 14px; padding: 16px; }
+.adm-live__dark { flex: 1; margin: 16px; padding: 22px; border-radius: 12px; background: var(--ink); color: var(--white); overflow-y: auto; }
+.adm-live__tips { padding: 16px; border-radius: 10px; background: var(--cream); }
+.adm-live__tips h2 { margin-bottom: 10px; font-size: 15px; font-weight: 700; }
+.adm-mail--chat { grid-template-columns: 272px minmax(0, 1fr) minmax(320px, 380px); }
+.adm-live__chat--main.adm-chat__list { flex: 1 1 auto; min-height: 0; padding: 12px; }
+.adm-mail--live .adm-quick button { border-radius: 8px; }
+.adm-mail--live .adm-points li, .adm-mail--live .adm-row { border-radius: 8px; }
+@media (max-width: 1300px) { .adm-mail--chat { grid-template-columns: 220px minmax(0, 1fr) minmax(280px, 320px); } }
+@media (max-width: 1100px) {
+  .adm-mail--chat { grid-template-columns: minmax(0, 1fr); }
+  .adm-live__chat--main.adm-chat__list { max-height: 460px; min-height: 240px; }
+  .adm-live__dark { margin: 12px 16px 16px; }
+}
+.adm-mail--chat { height: calc(100vh - 81px - 48px); }
+@media (min-width: 1101px) {
+  .adm-mail--live .adm-row { grid-template-columns: auto 140px minmax(0, 1fr) 36px; }
+  .adm-mail--live .adm-row > [data-k="name"] { grid-column: 1 / 4; }
+  .adm-mail--live .adm-row > [data-del] { grid-column: 4; grid-row: 1; }
+  .adm-mail--live .adm-row > [data-k="where"] { grid-column: 3 / 5; }
+  .adm-mail--live .adm-row--event { grid-template-columns: 230px minmax(0, 1fr) 36px; }
+  .adm-mail--live .adm-row--event > [data-k="name"] { grid-column: 1 / 3; }
+  .adm-mail--live .adm-row--event > [data-del] { grid-column: 3; }
+  .adm-mail--live .adm-row--event > [data-k="where"] { grid-column: 2 / 4; }
+}
+@media (max-width: 1100px) {
+  .adm-mail--chat { height: auto; }
+  .adm-mail--live .adm-row, .adm-mail--live .adm-row--event { grid-template-columns: minmax(0, 1fr) 36px; }
+  .adm-mail--live .adm-row > * { grid-column: 1 / -1; }
+  .adm-mail--live .adm-row > [data-k="name"] { grid-column: 1; }
+  .adm-mail--live .adm-row > [data-del] { grid-column: 2; grid-row: 1; justify-self: center; }
+  .adm-mail--live .adm-days { flex-wrap: wrap; }
+}

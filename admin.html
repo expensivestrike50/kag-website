@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=1797784192">
-  <link rel="stylesheet" href="assets/css/components.css?v=1797784192">
-  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797784192">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797784397">
+  <link rel="stylesheet" href="assets/css/components.css?v=1797784397">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797784397">
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="page-admin">
@@ -67,11 +67,11 @@
         <div class="adm-mail adm-mail--live">
           <aside class="adm-mail__side" aria-label="Live settings">
             <div class="adm-mail__acct"><img src="assets/img/shared/kac-emblem.svg" alt="" width="28" height="20"><span>Kingdom Alignment Church</span></div>
-            <nav class="adm-mail__folders" data-live-nav>
-              <button type="button" class="is-active" data-live-jump="status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>Status</span><em data-adm-status>Off air</em></button>
-              <button type="button" data-live-jump="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>YouTube Stream</span></button>
-              <button type="button" data-live-jump="player"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg><span>On the Player</span></button>
-              <button type="button" data-live-jump="offair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Off Air Screen</span></button>
+            <nav class="adm-mail__folders" >
+              <button type="button" class="is-active" data-jump="live-status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>Status</span><em data-adm-status>Off air</em></button>
+              <button type="button" data-jump="live-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>YouTube Stream</span></button>
+              <button type="button" data-jump="live-player"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg><span>On the Player</span></button>
+              <button type="button" data-jump="live-offair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Off Air Screen</span></button>
               <hr>
               <button type="button" data-adm-goto="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Live Chat</span></button>
               <button type="button" data-adm-goto="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Message Notes</span></button>
@@ -90,7 +90,7 @@
                 <label><input type="radio" name="status" value="live" data-cfg="status"><span><i class="adm-dot"></i>Live</span></label>
               </div>
             </header>
-            <div class="adm-live__scroll" data-live-scroll>
+            <div class="adm-live__scroll" data-scroll>
               <div class="adm-live__block" id="live-status">
                 <h2>Status</h2>
                 <p class="adm-hint">Switch to Live, then press Save &amp; Publish. Every live box on the website follows these settings, and viewers switch over within about 45 seconds.</p>
@@ -150,84 +150,109 @@
       </section>
 
       <!-- NOTES -->
-      <section class="adm-sec" data-adm-sec="notes" hidden>
-        <header class="adm-hero">
-          <span class="adm-pattern adm-pattern--tr" aria-hidden="true"></span>
-          <div><p class="adm-eyebrow">Notes Tab</p><h1>Message <span class="adm-accent">Notes</span></h1><p class="adm-lead">Add key points as the Word goes forth. Viewers see them in the Notes tab after you publish.</p></div>
-        </header>
-        <div class="adm-grid">
-          <div class="adm-col adm-col--7">
-            <div class="adm-card">
-              <div class="adm-card__head"><h2>Message</h2></div>
-              <div class="adm-grid2">
-                <label class="adm-field"><span>Message title</span><input type="text" data-cfg="notes.title" maxlength="100" placeholder="Seek First the Kingdom"></label>
-                <label class="adm-field"><span>Speaker</span><input type="text" data-cfg="notes.speaker" maxlength="60" placeholder="B.P.K.A"></label>
+      <section class="adm-sec adm-sec--mail" data-adm-sec="notes" hidden>
+        <div class="adm-mail adm-mail--live">
+          <aside class="adm-mail__side" aria-label="Message Notes">
+            <div class="adm-mail__acct"><img src="assets/img/shared/kac-emblem.svg" alt="" width="28" height="20"><span>Kingdom Alignment Church</span></div>
+            <nav class="adm-mail__folders">
+              <button type="button" data-jump="notes-message" class="is-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg><span>Message</span></button><button type="button" data-jump="notes-points"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Key Points</span><em data-adm-points-count></em></button>
+              <hr>
+              <button type="button" data-adm-goto="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>Live Service</span></button><button type="button" data-adm-goto="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Schedule</span></button><button type="button" data-adm-goto="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Live Chat</span></button>
+            </nav>
+            <div class="adm-mail__tools"><button class="adm-btn" type="button" data-adm-clear-notes>Clear All Notes</button></div>
+          </aside>
+
+          <div class="adm-mail__list adm-live__form">
+            <header class="adm-mail__head"><h1>Message Notes</h1><span class="adm-hint">Viewers see these in the Notes tab.</span></header>
+            <div class="adm-live__scroll" data-scroll>
+              <div class="adm-live__block" id="notes-message">
+                <h2>Message</h2>
+                <p class="adm-hint">Add key points as the Word goes forth, then press Save &amp; Publish.</p>
+                <div class="adm-grid2">
+                  <label class="adm-field"><span>Message title</span><input type="text" data-cfg="notes.title" maxlength="100" placeholder="Seek First the Kingdom"></label>
+                  <label class="adm-field"><span>Speaker</span><input type="text" data-cfg="notes.speaker" maxlength="60" placeholder="B.P.K.A"></label>
+                </div>
+                <label class="adm-field"><span>Scripture</span><input type="text" data-cfg="notes.scripture" maxlength="100" placeholder="Matthew 6:33"></label>
               </div>
-              <label class="adm-field"><span>Scripture</span><input type="text" data-cfg="notes.scripture" maxlength="100" placeholder="Matthew 6:33"></label>
-            </div>
-            <div class="adm-card">
-              <div class="adm-card__head"><h2>Key Points</h2><button class="adm-link" type="button" data-adm-clear-notes>Clear all notes</button></div>
-              <ol class="adm-points" data-adm-points></ol>
-              <form class="adm-add" data-adm-point-form>
-                <input type="text" name="point" maxlength="400" placeholder="Type a key point and press Enter">
-                <button class="adm-btn adm-btn--dark" type="submit">Add Point</button>
-              </form>
+              <div class="adm-live__block" id="notes-points">
+                <h2>Key Points</h2>
+                <ol class="adm-points" data-adm-points></ol>
+                <form class="adm-add" data-adm-point-form>
+                  <input type="text" name="point" maxlength="400" placeholder="Type a key point and press Enter">
+                  <button class="adm-btn adm-btn--dark" type="submit">Add Point</button>
+                </form>
+              </div>
             </div>
           </div>
-          <aside class="adm-col adm-col--5 adm-sticky">
-            <div class="adm-card adm-card--dark">
-              <div class="adm-card__head"><h2>Notes Preview</h2></div>
-              <div class="adm-notes-prev" data-adm-notes-preview></div>
-            </div>
-          </aside>
+          <div class="adm-mail__read adm-live__side">
+            <div class="adm-mail__bar"><span class="adm-live__label">Notes Preview</span><span class="adm-mail__grow"></span><a class="adm-ico" href="attend-online.html#notes" target="_blank" rel="noopener" title="Open the Notes tab" aria-label="Open the Notes tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+            <div class="adm-live__dark"><div class="adm-notes-prev" data-adm-notes-preview></div></div>
+          </div>
         </div>
       </section>
 
       <!-- SCHEDULE -->
-      <section class="adm-sec" data-adm-sec="schedule" hidden>
-        <header class="adm-hero">
-          <span class="adm-pattern adm-pattern--tr" aria-hidden="true"></span>
-          <div><p class="adm-eyebrow">Schedule Tab</p><h1>Service <span class="adm-accent">Schedule</span></h1><p class="adm-lead">Regular times repeat every week. Special events show once and drop off after they pass. All times are GMT (Accra time).</p></div>
-        </header>
-        <div class="adm-grid">
-          <div class="adm-col adm-col--8">
-            <div class="adm-card">
-              <div class="adm-card__head"><h2>Regular Times</h2><button class="adm-btn" type="button" data-adm-add-recurring>Add Regular Time</button></div>
-              <div class="adm-rows" data-adm-recurring></div>
-            </div>
-            <div class="adm-card">
-              <div class="adm-card__head"><h2>Special Events</h2><button class="adm-btn" type="button" data-adm-add-event>Add Event</button></div>
-              <div class="adm-rows" data-adm-events></div>
+      <section class="adm-sec adm-sec--mail" data-adm-sec="schedule" hidden>
+        <div class="adm-mail adm-mail--live">
+          <aside class="adm-mail__side" aria-label="Schedule">
+            <div class="adm-mail__acct"><img src="assets/img/shared/kac-emblem.svg" alt="" width="28" height="20"><span>Kingdom Alignment Church</span></div>
+            <nav class="adm-mail__folders">
+              <button type="button" data-jump="sched-regular" class="is-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span>Regular Times</span></button><button type="button" data-jump="sched-events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span>Special Events</span></button>
+              <hr>
+              <button type="button" data-adm-goto="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>Live Service</span></button><button type="button" data-adm-goto="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Message Notes</span></button><button type="button" data-adm-goto="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Live Chat</span></button>
+            </nav>
+            <div class="adm-mail__tools"><a class="adm-btn" href="attend-online.html" target="_blank" rel="noopener">View Live Page</a></div>
+          </aside>
+
+          <div class="adm-mail__list adm-live__form">
+            <header class="adm-mail__head"><h1>Service Schedule</h1><span class="adm-hint">All times GMT (Accra)</span></header>
+            <div class="adm-live__scroll" data-scroll>
+              <div class="adm-live__block" id="sched-regular">
+                <div class="adm-live__bhead"><h2>Regular Times</h2><button class="adm-btn adm-btn--sm" type="button" data-adm-add-recurring>Add Regular Time</button></div>
+                <p class="adm-hint">These repeat every week.</p>
+                <div class="adm-rows" data-adm-recurring></div>
+              </div>
+              <div class="adm-live__block" id="sched-events">
+                <div class="adm-live__bhead"><h2>Special Events</h2><button class="adm-btn adm-btn--sm" type="button" data-adm-add-event>Add Event</button></div>
+                <p class="adm-hint">These show once and drop off after they pass.</p>
+                <div class="adm-rows" data-adm-events></div>
+              </div>
             </div>
           </div>
-          <aside class="adm-col adm-col--4 adm-sticky">
-            <div class="adm-card">
-              <div class="adm-card__head"><h2>Coming Up</h2><p class="adm-hint">The next services, as the website will show them.</p></div>
+          <div class="adm-mail__read adm-live__side">
+            <div class="adm-mail__bar"><span class="adm-live__label">Coming Up</span><span class="adm-mail__grow"></span><a class="adm-ico" href="attend-online.html#schedule" target="_blank" rel="noopener" title="Open the Schedule tab" aria-label="Open the Schedule tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+            <div class="adm-live__pad">
+              <p class="adm-hint">The next services, as the website will show them.</p>
               <ul class="adm-upcoming" data-adm-upcoming></ul>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
 
       <!-- CHAT -->
-      <section class="adm-sec" data-adm-sec="chat" hidden>
-        <header class="adm-hero">
-          <span class="adm-pattern adm-pattern--tr" aria-hidden="true"></span>
-          <div><p class="adm-eyebrow">Moderation</p><h1>Live <span class="adm-accent">Chat</span></h1><p class="adm-lead" data-adm-room></p></div>
-        </header>
-        <div class="adm-grid">
-          <div class="adm-col adm-col--8">
-            <div class="adm-card adm-chat">
-              <ul class="adm-chat__list" data-adm-chat-list></ul>
-              <form class="adm-add" data-adm-chat-form>
-                <input type="text" name="text" maxlength="300" placeholder="Message the chat as Host">
-                <button class="adm-btn adm-btn--dark" type="submit">Send as Host</button>
-              </form>
-            </div>
+      <section class="adm-sec adm-sec--mail" data-adm-sec="chat" hidden>
+        <div class="adm-mail adm-mail--live adm-mail--chat">
+          <aside class="adm-mail__side" aria-label="Live Chat">
+            <div class="adm-mail__acct"><img src="assets/img/shared/kac-emblem.svg" alt="" width="28" height="20"><span>Kingdom Alignment Church</span></div>
+            <nav class="adm-mail__folders">
+              <button type="button" data-jump="chat-main" class="is-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Messages</span></button><button type="button" data-jump="chat-quick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><span>Quick Messages</span></button>
+              <hr>
+              <button type="button" data-adm-goto="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>Live Service</span></button><button type="button" data-adm-goto="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Message Notes</span></button><button type="button" data-adm-goto="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Schedule</span></button>
+            </nav>
+            <div class="adm-mail__tools"><a class="adm-btn" href="attend-online.html" target="_blank" rel="noopener">View Live Page</a></div>
+          </aside>
+
+          <div class="adm-mail__list adm-live__form" id="chat-main">
+            <header class="adm-mail__head"><h1>Live Chat</h1><span class="adm-hint adm-live__room" data-adm-room></span></header>
+            <ul class="adm-chat__list adm-live__chat adm-live__chat--main" data-adm-chat-list></ul>
+            <form class="adm-mail__reply adm-live__send" data-adm-chat-form>
+              <textarea name="text" rows="2" maxlength="300" placeholder="Message the chat as Host..."></textarea>
+              <div class="adm-mail__reply-row"><span class="adm-hint">Enter sends. Shift and Enter adds a new line.</span><button class="adm-btn adm-btn--dark" type="submit">Send as Host</button></div>
+            </form>
           </div>
-          <aside class="adm-col adm-col--4 adm-sticky">
-            <div class="adm-card">
-              <div class="adm-card__head"><h2>Quick Messages</h2><p class="adm-hint">Tap to send as Host.</p></div>
+          <div class="adm-mail__read adm-live__side" id="chat-quick">
+            <div class="adm-mail__bar"><span class="adm-live__label">Quick Messages</span><span class="adm-mail__grow"></span><span class="adm-hint">Tap to send</span></div>
+            <div class="adm-live__pad">
               <div class="adm-quick" data-adm-quick>
                 <button type="button">Welcome, family! Tell us where you are watching from. 🙌</button>
                 <button type="button">Need prayer? Tap the Pray tab and our team will stand with you.</button>
@@ -235,16 +260,16 @@
                 <button type="button">Give online: kingdomalignmentchurch.com/give-online.html</button>
                 <button type="button">Thank you for worshipping with us. God bless you!</button>
               </div>
+              <div class="adm-live__tips">
+                <h2>Moderating</h2>
+                <ul class="adm-dots">
+                  <li>Messages from Host show a purple Host badge.</li>
+                  <li>Deleting a message removes it for everyone within a few seconds.</li>
+                  <li>Viewers can’t post links. Only Hosts can.</li>
+                </ul>
+              </div>
             </div>
-            <div class="adm-card adm-card--cream">
-              <h2>Moderating</h2>
-              <ul class="adm-dots">
-                <li>Messages from Host show a purple Host badge.</li>
-                <li>Deleting a message removes it for everyone within a few seconds.</li>
-                <li>Viewers can’t post links. Only Hosts can.</li>
-              </ul>
-            </div>
-          </aside>
+          </div>
         </div>
       </section>
 
@@ -346,7 +371,7 @@
 
   <div class="adm-toast" data-adm-toast role="status" hidden></div>
 </div>
-<script src="assets/js/admin.js?v=1797784192" defer></script>
-<script src="assets/js/admin-editor.js?v=1797784192" defer></script>
+<script src="assets/js/admin.js?v=1797784397" defer></script>
+<script src="assets/js/admin-editor.js?v=1797784397" defer></script>
 </body>
 </html>

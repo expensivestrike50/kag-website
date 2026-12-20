@@ -81,13 +81,13 @@
   $$("[data-adm-nav]").forEach((b) => b.addEventListener("click", () => go(b.dataset.admNav)));
   $$("[data-adm-goto]").forEach((b) => b.addEventListener("click", () => go(b.dataset.admGoto)));
 
-  /* Live: side list jumps to each block; Enter sends a chat message. */
-  const liveScroll = $("[data-live-scroll]");
-  $$("[data-live-jump]").forEach((b) => b.addEventListener("click", () => {
-    const el = $(`#live-${b.dataset.liveJump}`);
-    if (liveScroll && el) liveScroll.scrollTo({ top: el.offsetTop - liveScroll.offsetTop - 8, behavior: "smooth" });
-    if (window.innerWidth <= 1100 && el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    $$("[data-live-jump]").forEach((i) => i.classList.toggle("is-active", i === b));
+  /* Side lists jump to each block in the middle column; Enter sends a chat message. */
+  $$("[data-jump]").forEach((b) => b.addEventListener("click", () => {
+    const el = document.getElementById(b.dataset.jump);
+    const box = b.closest(".adm-mail").querySelector("[data-scroll]");
+    if (el && box && box.contains(el) && window.innerWidth > 1100) box.scrollTo({ top: el.offsetTop - box.offsetTop - 8, behavior: "smooth" });
+    else if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    $$("[data-jump]", b.parentElement).forEach((i) => i.classList.toggle("is-active", i === b));
   }));
   $$("[data-adm-chat-form] textarea").forEach((t) => t.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); t.form.requestSubmit(); }
@@ -279,6 +279,7 @@
         <button class="adm-icon" type="button" data-move="1" data-i="${i}" aria-label="Move down" ${i === pts.length - 1 ? "disabled" : ""}>${ICON.down}</button>
         <button class="adm-icon adm-icon--danger" type="button" data-del="${i}" aria-label="Delete point">${ICON.del}</button>
       </li>`).join("") || '<li class="adm-hint adm-points__empty" style="background:none;padding:0">No points yet.</li>';
+    const pc = $("[data-adm-points-count]"); if (pc) pc.textContent = pts.length || "";
   }
   pointsEl.addEventListener("input", (e) => {
     if (e.target.matches("textarea")) { cfg.notes.points[e.target.dataset.i] = e.target.value; updatePreviews(); markDirty(); }
@@ -377,7 +378,9 @@
     clearTimeout(chatTimer);
     if (section !== "chat" && section !== "live") return;
     const room = chatRoom();
-    $("[data-adm-room]").textContent = room === "lobby"
+    const roomEl = $("[data-adm-room]");
+    roomEl.textContent = room === "lobby" ? "Lobby chat · off air" : "Chat for the live stream";
+    roomEl.title = room === "lobby"
       ? "You are off air, so this is the lobby chat. When you go live, each stream gets its own fresh chat."
       : `Showing the chat for the stream that is live now (video ${room}).`;
     let html;

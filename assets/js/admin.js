@@ -71,7 +71,7 @@
     section = name;
     $$("[data-adm-nav]").forEach((b) => b.classList.toggle("is-active", b.dataset.admNav === name));
     $$("[data-adm-sec]").forEach((s) => { s.hidden = s.dataset.admSec !== name; });
-    $("[data-adm-save]").hidden = !["live", "notes", "schedule"].includes(name);
+    $("[data-adm-save]").hidden = true;
     history.replaceState(null, "", `#${name}`);
     if (name === "chat" || name === "live") pollChat();
     if (name === "inbox") loadInbox();
@@ -245,10 +245,13 @@
     const d = dirty();
     saveBar.classList.toggle("is-dirty", d);
     publishBtn.disabled = !d;
+    $$("[data-adm-publish-head]").forEach((b) => { b.disabled = !d || publishing; b.classList.toggle("is-dirty", d); b.title = d ? "You have unpublished changes" : "No changes to publish"; });
     const st = $("[data-adm-save-text]"); st.textContent = d ? "You have unpublished changes." : ""; st.hidden = !d;
   }
   window.addEventListener("beforeunload", (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
 
+  let publishing = false;
+  $$("[data-adm-publish-head]").forEach((b) => b.addEventListener("click", () => publishBtn.click()));
   publishBtn.addEventListener("click", async () => {
     if (cfg.status === "live" && !streamOf(cfg)) {
       toast(`Add a valid ${KACStream.SOURCES[cfg.source || "youtube"].name} link before going live.`, true);
@@ -260,17 +263,22 @@
     out.recurring = (out.recurring || []).filter((r) => r.name && r.time);
     out.events = (out.events || []).filter((e) => e.name && e.start);
     publishBtn.disabled = true;
+    publishing = true;
+    $$("[data-adm-publish-head]").forEach((b) => { b.disabled = true; b.textContent = "Publishing…"; });
     try {
       await api("/api/live", { method: "PUT", body: JSON.stringify(out) });
+      publishing = false;
       cfg = out;
       savedJson = JSON.stringify(cfg);
       fillForm();
       navLive();
       toast(cfg.status === "live" ? "Published. The website is now LIVE." : "Published.");
     } catch (ex) {
+      publishing = false;
       toast(ex.message, true);
       markDirty();
     }
+    $$("[data-adm-publish-head]").forEach((b) => { b.textContent = "Save & Publish"; });
   });
 
   /* ---------------- Notes ---------------- */

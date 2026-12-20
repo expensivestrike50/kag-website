@@ -550,3 +550,11 @@ body.page-admin { background: var(--cream); color: var(--ink); }
 .adm-src-note { margin-top: -4px; padding: 12px 14px; border-radius: 8px; background: var(--cream); color: var(--grey); font-size: 13.5px; line-height: 1.55; }
 .adm-src-ok { font-size: 14px; font-weight: 600; color: #1F7A3E; }
 .adm-src-ok a { color: inherit; text-decoration: underline; }
+/* Save & Publish in the section headers (replaces the floating bar) */
+.adm-mail__head .adm-live__seg { margin-left: auto; }
+.adm-mail__head .adm-mail__grow.adm-hint { text-align: right; }
+.adm-pub { flex-shrink: 0; }
+.adm-pub:disabled { background: #E4E0DA; border-color: #E4E0DA; color: var(--grey-2); opacity: 1; cursor: default; }
+.adm-pub.is-dirty:not(:disabled)::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold, #FFCA2D); }
+.adm-main:has(.adm-sec--mail:not([hidden])) .adm-mail--live { height: calc(100vh - 81px - 48px); }
+@media (max-width: 600px) { .adm-mail__head .adm-mail__grow.adm-hint { display: none; } }

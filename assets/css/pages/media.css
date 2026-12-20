@@ -4,17 +4,17 @@
 /* ---------- Search ---------- */
 .msearch { background: var(--cream); padding: 16px var(--gutter); display: flex; justify-content: center; }
 .msearch__form {
-  display: flex; align-items: center; width: 100%; max-width: 702px; height: 74px; padding-right: 9px;
+  display: flex; align-items: center; width: 100%; max-width: 560px; height: 56px; padding-right: 7px;
   border: 1px solid #C6C6C6; border-radius: 100px; overflow: hidden; background: transparent;
   box-shadow: 0 6px 16px -4px rgba(16, 24, 40, .1);
 }
 .msearch__field { position: relative; flex: 1 1 auto; align-self: stretch; display: flex; align-items: center; margin: 1px 0 1px 1px; background: var(--white); border-radius: 100px 0 0 100px; }
-.msearch__field img { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; }
-.msearch__field input { width: 100%; height: 100%; border: 0; outline: none; background: transparent; padding: 0 32px 0 64px; font-size: 24px; font-weight: 600; color: var(--ink); }
+.msearch__field img { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; }
+.msearch__field input { width: 100%; height: 100%; border: 0; outline: none; background: transparent; padding: 0 20px 0 52px; font-size: 17px; font-weight: 600; color: var(--ink); }
 .msearch__field input::placeholder { color: #9F9FA0; }
 .msearch__field input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .msearch__form:focus-within { border-color: var(--purple); }
-.msearch__btn { flex: 0 0 auto; height: 56px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 18px; font-weight: 600; }
+.msearch__btn { flex: 0 0 auto; height: 42px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 15px; font-weight: 600; }
 .msearch__btn:hover { background: #000; }
 
 /* ---------- Hero: Gather With Us + Message Series ---------- */
@@ -142,10 +142,10 @@
   .mshape--yellow-dot, .mshape--pink-circle, .mshape--purple-blob, .mshape--orange-ring { display: none; }
 }
 @media (max-width: 760px) {
-  .msearch__form { height: 60px; padding-right: 6px; }
-  .msearch__field img { left: 18px; width: 20px; height: 20px; }
-  .msearch__field input { font-size: 17px; padding: 0 12px 0 48px; }
-  .msearch__btn { height: 48px; padding: 0 18px; font-size: 16px; }
+  .msearch__form { height: 50px; padding-right: 5px; }
+  .msearch__field img { left: 16px; width: 18px; height: 18px; }
+  .msearch__field input { font-size: 16px; padding: 0 10px 0 44px; }
+  .msearch__btn { height: 40px; padding: 0 16px; font-size: 15px; }
   .mhero__row { padding-inline: var(--gutter); }
   .mseries__grid { gap: 10px; }
   .mseries__chip { padding: 9px 14px; }

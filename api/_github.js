@@ -14,7 +14,7 @@ async function gh(path, { method = "GET", body, raw } = {}) {
   const res = await fetch(`${API()}/repos/${REPO()}${path}`, {
     method,
     headers: {
-      authorization: `Bearer ${env("GITHUB_TOKEN")}`,
+      authorization: `Bearer ${String(env("GITHUB_TOKEN")).trim().replace(/^["']|["']$/g, "")}`,
       accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json",
       "x-github-api-version": "2022-11-28",
       "user-agent": "kac-website-admin",
@@ -25,7 +25,7 @@ async function gh(path, { method = "GET", body, raw } = {}) {
   if (res.status === 404 && method === "GET") return null;
   if (!res.ok) {
     const d = await res.json().catch(() => ({}));
-    const msg = res.status === 401 || res.status === 403 ? "GitHub refused the request. Check GITHUB_TOKEN in Vercel." : d.message || `GitHub error ${res.status}`;
+    const msg = res.status === 401 || res.status === 403 ? `GitHub refused the request (${res.status}${d.message ? ": " + d.message : ""}). Check GITHUB_TOKEN in Vercel.` : d.message || `GitHub error ${res.status}`;
     throw Object.assign(new Error(msg), { status: 502 });
   }
   return raw ? res.text() : res.json();

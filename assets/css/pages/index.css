@@ -41,7 +41,7 @@
 .hm-chat__online img { width: 7px; height: 7px; }
 .hm-chat__msgs { display: flex; flex-direction: column; gap: 14px; padding: 16px 18px; }
 .hm-msg { display: flex; gap: 10px; align-items: flex-start; }
-.hm-msg > img { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; }
+.hm-msg > img { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; object-fit: cover; }
 .hm-msg > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
 .hm-msg__meta { display: flex; align-items: center; gap: 6px; line-height: normal; }
 .hm-msg__meta strong { font-size: 13px; font-weight: 700; color: #121212; }

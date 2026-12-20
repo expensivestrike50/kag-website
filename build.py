@@ -10,6 +10,10 @@ private: true  -> no Coming Soon overlay, no main.js, noindex (admin pages).
 layout: "default" wraps the content with the shared header, menu overlay and
 footer; "bare" only adds <head> and scripts (used by the Attend Online player).
 
+Pages can also be edited and published from the admin (Components tab): it commits
+the page source and the built page to GitHub (api/_sitebuild.js mirrors this build),
+so run `git pull` before editing locally.
+
 Run:  python3 build.py      -> writes <slug>.html files at the site root.
 """
 import json
@@ -52,7 +56,8 @@ def build() -> None:
         h = (head.replace("{{title}}", full_title)
                  .replace("{{description}}", meta.get("description", "Kingdom Alignment Church. Carrying Heaven's Presence. Establishing Kingdom Order."))
                  .replace("{{page_css}}", page_css)
-                 .replace("assets/css/base.css", f"assets/css/base.css?v={VER}"))
+                 .replace("assets/css/base.css", f"assets/css/base.css?v={VER}")
+                 .replace("assets/css/components.css", f"assets/css/components.css?v={VER}"))
         if meta.get("private"):  # admin pages: keep out of search engines
             h = h.replace("</head>", '  <meta name="robots" content="noindex, nofollow">\n</head>')
         body_class = meta.get("bodyClass", "")

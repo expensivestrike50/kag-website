@@ -75,6 +75,7 @@
     history.replaceState(null, "", `#${name}`);
     if (name === "chat" || name === "live") pollChat();
     if (name === "inbox") loadInbox();
+    document.dispatchEvent(new CustomEvent("adm:section", { detail: name }));
     window.scrollTo(0, 0);
   }
   $$("[data-adm-nav]").forEach((b) => b.addEventListener("click", () => go(b.dataset.admNav)));
@@ -507,6 +508,8 @@
     a.click();
   });
 
+  window.KACAdmin = { api, toast, go, esc };
+
   /* ---------------- Start ---------------- */
   async function start() {
     let s;
@@ -517,6 +520,7 @@
       if (!s.configured) { $("[data-adm-login-error]").textContent = "ADMIN_TOKEN is not set in Vercel yet."; $("[data-adm-login-error]").hidden = false; }
       return;
     }
+    window.KACAdmin.session = s;
     loginEl.hidden = true; appEl.hidden = false;
     $("[data-adm-storage-warn]").hidden = s.storage;
     await loadConfig();

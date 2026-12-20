@@ -122,3 +122,13 @@ Sign in at **/admin** with the `ADMIN_TOKEN` password (12 hour session, 5 tries 
 
 Live Service, Notes and Schedule are saved together with **Save & Publish** (PUT /api/live). Viewers pick changes up within about 45 seconds.
 Admin endpoints: `/api/admin/login`, `/api/admin/logout`, `/api/admin/session`, `/api/admin/submissions`. Changing `ADMIN_TOKEN` in Vercel signs everyone out.
+
+## Website editor: /admin > Components
+
+Staff edit pages without code: click text to type, click pictures to replace them, change section background, width and spacing, add ready-made components (hero, banner, cards, steps, video, FAQ, call to action and more), create new pages from templates, restore earlier versions, and publish.
+
+**How publishing works:** `PUT /api/admin/pages` commits the page source (`_src/pages/<slug>.html`) and the built page (`<slug>.html`, made by `api/_sitebuild.js`, which mirrors `build.py`) to GitHub in one commit. Vercel deploys it in about a minute. Uploaded pictures are saved to `assets/img/uploads/`. Every publish is a commit, so the full history is in git.
+
+**Setup:** add `GITHUB_TOKEN` in Vercel: a fine-grained GitHub token limited to this repository with **Contents: Read and write**. Optional: `GITHUB_REPO` (default `expensivestrike50/kag-website`), `GITHUB_BRANCH` (default `main`).
+
+**For developers:** the editor commits to `main`, so always `git pull` before editing locally. Component styles live in `assets/css/components.css` (`kc-*` classes). The admin and Watch Live pages can’t be edited in the editor. Only pages made in the editor can be deleted there.

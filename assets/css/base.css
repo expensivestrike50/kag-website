@@ -327,3 +327,13 @@ html.hm-fs-lock, html.hm-fs-lock body { overflow: hidden; }
 /* Form send error (main.js) */
 .form-error { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #FDECEC; color: #8A1C1C; font-size: 14px; font-weight: 600; }
 .form-error[hidden] { display: none; }
+
+/* Live boxes when the CMS says we're live (assets/js/live-card.js) */
+.hm-live-card__video--live { background: #000; }
+.hm-live-card__video--live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hm-live-card__sound { position: absolute; right: 12px; bottom: 56px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.35); cursor: pointer; }
+.hm-live-card__dot { display: inline-block; margin-right: 6px; padding: 2px 7px; border-radius: 4px; background: var(--live); color: #fff; font-size: 11px; font-weight: 700; vertical-align: 1px; }
+.hm-live-card.is-live .hm-side__msgs { filter: none; user-select: auto; pointer-events: auto; justify-content: flex-end; }
+.hm-cmsg__av { flex-shrink: 0; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 999px; background: #2E2E2E; color: #fff; font-size: 9px; font-weight: 700; }
+.hm-cmsg__av.is-host { background: var(--purple); }
+.hm-side__empty { margin-top: auto; padding-bottom: 8px; font-size: 13px; color: #A8A3B5; }

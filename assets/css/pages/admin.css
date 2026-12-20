@@ -42,7 +42,7 @@ body.page-admin { background: var(--cream); color: var(--ink); }
 .adm-top { position: sticky; top: 0; z-index: 40; background: var(--white); border-bottom: 1px solid rgba(18,18,18,.06); }
 .adm-top__inner { display: flex; align-items: center; gap: 40px; height: 81px; padding-inline: var(--pad); }
 .adm-top__logo { flex-shrink: 0; }
-.adm-top__tag { padding: 3px 9px; border-radius: 999px; background: var(--lilac-tint); color: var(--purple-deep); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.adm-top__tag { padding: 3px 9px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .adm-nav { display: flex; align-items: stretch; gap: 28px; height: 100%; }
 .adm-nav button { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--grey-3); font-size: 14px; font-weight: 600; line-height: 24px; text-transform: uppercase; white-space: nowrap; transition: color .15s; }
 .adm-nav button:hover, .adm-nav button.is-active { color: var(--ink); }

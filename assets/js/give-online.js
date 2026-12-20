@@ -50,21 +50,52 @@
   other.addEventListener("input", () => other.setCustomValidity(""));
 
   // Give button: open the payment method pop-up (Paystack or direct MoMo), passing the choices along.
-  // Gift details for Paystack (read by give.js when "Pay through Paystack" is chosen).
-  if (window.KACPay) window.KACPay.giftDetails = () => ({
-    amount: Number(form.elements.amount.value),
-    fund: form.elements.fund.value,
-    frequency: form.elements.frequency.value,
-    name: form.elements.name.value.trim(),
-    email: form.elements.email.value.trim(),
-  });
+  // Give button: start the payment on the backend, then open Paystack's checkout window on this page.
+  const errBox = form.querySelector("[data-give-error]");
+  const submitBtn = form.querySelector("[data-give-label]");
+  const showError = (text) => { errBox.textContent = text; errBox.hidden = !text; };
+  let paystackJs;
+  const loadPaystack = () => paystackJs || (paystackJs = new Promise((resolve, reject) => {
+    if (window.PaystackPop) return resolve();
+    const s = document.createElement("script");
+    s.src = "https://js.paystack.co/v2/inline.js";
+    s.onload = resolve;
+    s.onerror = () => { paystackJs = null; reject(new Error("load")); };
+    document.head.append(s);
+  }));
+  loadPaystack().catch(() => {}); // warm up so the window opens quickly
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    showError("");
     if (!form.reportValidity()) return;
     const v = form.elements;
-    const about = `${v.fund.value}${v.frequency.value === "Monthly Partner" ? " (monthly Kingdom Partner)" : ""}`;
-    if (window.KACPay) window.KACPay.open({ amount: v.amount.value, about });
+    const label = submitBtn.textContent;
+    const done = () => { submitBtn.disabled = false; submitBtn.textContent = label; };
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Connecting to Paystack…";
+
+    const res = await fetch("/api/give/initialize", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ amount: Number(v.amount.value), fund: v.fund.value, frequency: v.frequency.value, name: v.name.value.trim(), email: v.email.value.trim() }),
+    }).catch(() => null);
+    if (!res) { done(); return showError("No connection. Please check your internet and try again."); }
+    if ([404, 405, 501].includes(res.status)) { done(); return showError("Online giving is being set up. Please give with MoMo for now."); }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.access_code) { done(); return showError(data.error || "We couldn't start the payment. Please try again."); }
+
+    try {
+      await loadPaystack();
+      done();
+      new window.PaystackPop().resumeTransaction(data.access_code, {
+        onSuccess: (t) => { location.href = `thank-you.html?gift=1&reference=${encodeURIComponent((t && t.reference) || data.reference)}`; },
+        onCancel: () => showError("Payment cancelled. You can try again whenever you are ready."),
+        onError: () => { location.href = data.authorization_url; },
+      });
+    } catch {
+      location.href = data.authorization_url; // Paystack's window couldn't load: use Paystack's checkout page instead.
+    }
   });
 
   // "Sent a gift? Tell us what it's for" under Other ways to give: open the MoMo form directly.

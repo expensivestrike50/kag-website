@@ -1,69 +1,32 @@
-/* Payment page: "Choose your payment method" pop-up (Paystack through the backend) and the MoMo note form. */
+/* Payment page: MoMo gift note pop-up ("Sent a gift? Tell us what it's for").
+   KACPay.open({ amount, about }) opens it with those details filled in. */
 (function () {
   var dlg = document.querySelector('[data-pay]');
   if (!dlg) return;
+  var form = dlg.querySelector('[data-momo-form]');
   var views = dlg.querySelectorAll('[data-pay-view]');
   function show(name) {
     views.forEach(function (v) { v.hidden = v.getAttribute('data-pay-view') !== name; });
-    var first = dlg.querySelector('[data-pay-view="' + name + '"] input, [data-pay-view="' + name + '"] .pay__opt');
-    if (first) first.focus();
-  }
-  var msgEl = dlg.querySelector('[data-pay-msg]');
-  function msg(text) { if (msgEl) { msgEl.textContent = text; msgEl.hidden = !text; } }
-  function open(e) {
-    if (e && e.preventDefault) e.preventDefault();
-    show('choose');
-    msg(''); 
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    dlg.querySelector('.pay__box').focus();
-    document.documentElement.classList.add('pay-lock');
   }
   function close() {
     if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
   }
-  /* Open from other scripts, optionally filling the MoMo form: KACPay.open({ amount, about }) */
   window.KACPay = {
     open: function (fill) {
-      var f = dlg.querySelector('[data-momo-form]');
-      if (fill && f) {
-        if (fill.amount) f.elements.amount.value = fill.amount;
-        if (fill.about && !f.elements.about.value) f.elements.about.value = fill.about;
+      if (fill) {
+        if (fill.amount) form.elements.amount.value = fill.amount;
+        if (fill.about && !form.elements.about.value) form.elements.about.value = fill.about;
       }
-      open();
-      if (fill && fill.view) show(fill.view);
+      show('momo');
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      dlg.querySelector('.pay__box').focus();
+      document.documentElement.classList.add('pay-lock');
     }
   };
-  /* Pay through Paystack: the page supplies the gift details (KACPay.giftDetails), the backend starts the payment. */
-  function startPaystack(btn) {
-    var gift = window.KACPay.giftDetails ? window.KACPay.giftDetails() : null;
-    if (!gift) return close();
-    var cta = btn.querySelector('.pay__cta');
-    btn.disabled = true;
-    if (cta) cta.textContent = 'Connecting…';
-    msg('');
-    fetch('/api/give/initialize', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(gift) })
-      .then(function (res) {
-        if ([404, 405, 501].indexOf(res.status) > -1) return { error: 'Paystack checkout is being set up. Please give with MoMo for now.' };
-        return res.json().catch(function () { return {}; });
-      })
-      .catch(function () { return { error: 'No connection. Please check your internet and try again.' }; })
-      .then(function (data) {
-        if (data && data.authorization_url) { window.location.href = data.authorization_url; return; }
-        btn.disabled = false;
-        if (cta) cta.textContent = 'Continue';
-        msg((data && data.error) || 'We couldn’t start the payment. Please try again.');
-      });
-  }
   dlg.addEventListener('close', function () { document.documentElement.classList.remove('pay-lock'); });
-  document.querySelectorAll('[data-pay-open]').forEach(function (b) { b.addEventListener('click', open); });
   dlg.addEventListener('click', function (e) {
-    if (e.target === dlg || e.target.closest('[data-pay-close]')) return close();
-    var ps = e.target.closest('[data-paystack]');
-    if (ps) return startPaystack(ps);
-    var go = e.target.closest('[data-pay-go]');
-    if (go) show(go.getAttribute('data-pay-go'));
+    if (e.target === dlg || e.target.closest('[data-pay-close]')) close();
   });
-  var form = dlg.querySelector('[data-momo-form]');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = new FormData(form);

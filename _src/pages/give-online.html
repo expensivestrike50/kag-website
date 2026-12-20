@@ -100,6 +100,7 @@
       </div>
 
       <button type="submit" class="go-submit" data-give-label>Give GHS 100</button>
+      <p class="form-error" data-give-error role="alert" hidden></p>
       <p class="go-secure"><img src="assets/img/pages/give-online/icon-lock.svg" alt="" width="16" height="16">Secure and encrypted. Your information is always safe.</p>
     </form>
   </div>
@@ -143,31 +144,12 @@
   </div>
 </section>
 
-<!-- Give Online pop-up. Fill in the real details here:
-     PAYSTACK: handled by the backend (api/give/initialize.js); keys live in Vercel environment variables.
-     MOMO: put the number and account name in [data-momo-number] / [data-momo-name]. -->
+<!-- MoMo gift note pop-up (opened from "Sent a gift? Tell us what it’s for"). Paystack opens its own checkout window. -->
 <dialog class="pay" data-pay aria-labelledby="pay-title">
   <div class="pay__box" tabindex="-1">
     <button class="pay__close" type="button" data-pay-close aria-label="Close">&times;</button>
-    <div class="pay__view" data-pay-view="choose">
-      <div class="pay__body">
-        <h2 class="pay__title pay__title--choose" id="pay-title">Choose your payment method</h2>
-        <button class="pay__opt" type="button" data-paystack>
-          <span class="pay__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
-          <span class="pay__txt">
-            <strong>Pay through Paystack</strong>
-            <span>Give securely online in a few taps.</span>
-            <span class="pay__tags"><span>Visa</span><span>Mastercard</span><span>Mobile Money</span><span>Bank</span></span>
-          </span>
-          <span class="pay__cta">Continue</span>
-        </button>
-        <p class="pay__soon" data-pay-msg role="status" hidden></p>
-        <p class="pay__secure"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Secure giving to Kingdom Alignment Church. Questions? <a href="mailto:give@kingdombearer.com">give@kingdombearer.com</a></p>
-      </div>
-    </div>
-    <form class="pay__view" data-pay-view="momo" data-momo-form hidden>
-      <button class="pay__back" type="button" data-pay-go="choose">Back</button>
-      <h2 class="pay__title">Pay directly with MoMo</h2>
+    <form class="pay__view" data-pay-view="momo" data-momo-form>
+            <h2 class="pay__title" id="pay-title">Pay directly with MoMo</h2>
       <div class="pay__momo">
         <div class="pay__momo-name"><span class="pay__lbl">Account name</span><strong data-momo-name>Kingdom Alignment Church</strong></div>
         <div><span class="pay__lbl">MoMo number</span><strong class="pay__num" data-momo-number>059 350 9337</strong></div>

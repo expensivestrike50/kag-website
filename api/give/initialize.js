@@ -53,9 +53,10 @@ export async function POST(request) {
     };
     if (frequency === "Monthly Partner") body.plan = await monthlyPlan(pesewas);
     const res = await paystack("/transaction/initialize", { method: "POST", body });
-    return json({ authorization_url: res.data.authorization_url, reference: res.data.reference });
+    return json({ authorization_url: res.data.authorization_url, access_code: res.data.access_code, reference: res.data.reference });
   } catch (err) {
     console.error("give/initialize", err.message);
-    return json({ error: err.status === 503 ? "Online giving is being set up. Please give with MoMo for now." : "We couldn't start the payment. Please try again." }, err.status || 500);
+    const reason = err.status === 503 ? "" : ` (Paystack: ${err.message})`;
+    return json({ error: err.status === 503 ? "Online giving is being set up. Please give with MoMo for now." : `We couldn't start the payment.${reason}` }, err.status || 500);
   }
 }

@@ -187,3 +187,4 @@ html.pay-lock { overflow: hidden; }
   .pay__title { font-size: 23px; }
   .pay__momo { grid-template-columns: 1fr; }
 }
+.pay__momo-name { grid-column: 1 / -1; }

@@ -99,4 +99,25 @@
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("is-visible")));
+
+  /* ---- Service-time buttons: clickable only while the online service is on (times in GMT) ---- */
+  const liveBtns = document.querySelectorAll("[data-live-btn]");
+  if (liveBtns.length) {
+    const mins = (hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + (m || 0); };
+    const refresh = () => {
+      const now = new Date();
+      const t = now.getUTCHours() * 60 + now.getUTCMinutes();
+      liveBtns.forEach((btn) => {
+        const start = mins(btn.dataset.liveStart || "17:00");
+        const end = mins(btn.dataset.liveEnd || "19:00");
+        const on = start <= end ? t >= start && t < end : t >= start || t < end;
+        if (on) { btn.setAttribute("href", btn.dataset.href); btn.removeAttribute("aria-disabled"); }
+        else { btn.removeAttribute("href"); btn.setAttribute("aria-disabled", "true"); }
+        const note = btn.parentElement.querySelector("[data-live-note]");
+        if (note) note.hidden = on;
+      });
+    };
+    refresh();
+    setInterval(refresh, 30000);
+  }
 })();

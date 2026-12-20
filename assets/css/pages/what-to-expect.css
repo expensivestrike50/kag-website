@@ -113,3 +113,8 @@
   .wte-acc summary { font-size: 17px; }
   .wte-accra .sq-pattern, .wte-online .sq-pattern, .wte-place .sq-pattern, .wte-faq .sq-pattern { display: none; }
 }
+
+/* Attend Online: inactive outside service time */
+.wte-btn[aria-disabled="true"] { border-color: #BDB7AE; color: #9A948B; background: transparent; cursor: not-allowed; pointer-events: none; }
+.wte-live-note { margin-top: 10px; font-size: 14px; color: #6B6B6B; }
+.wte-live-note[hidden] { display: none; }

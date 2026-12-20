@@ -565,3 +565,5 @@ body.page-admin { background: var(--cream); color: var(--ink); }
 .adm-bgpick__btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .adm-btn--ghost { border-color: var(--line); }
 @media (max-width: 600px) { .adm-bgpick { flex-direction: column; align-items: flex-start; } .adm-bgpick img { width: 100%; } }
+.adm-mail__seg.adm-live__seg { border-radius: 999px; }
+.adm-live__seg span { border-radius: 999px; padding: 5px 18px; }

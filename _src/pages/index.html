@@ -301,7 +301,7 @@
 
     <div class="hm-events__grid">
       <!-- Live service -->
-      <div class="hm-live-card">
+      <div class="hm-live-card" data-fs-card>
         <div class="hm-live-card__bar">
           <a class="hm-live-logo" href="attend-online.html" aria-label="Kingdom Alignment Church Online">
             <span><strong>Kingdom Alignment Church</strong></span>
@@ -325,6 +325,11 @@
             </a>
             <div class="hm-live-card__titlebar">
               <p>No live event right now</p>
+              <button class="hm-live-card__fs" type="button" data-fs-toggle aria-pressed="false">
+                <svg class="hm-fs-icon hm-fs-icon--open" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="hm-fs-icon hm-fs-icon--close" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 1v4H1M15 5h-4V1M11 15v-4h4M1 11h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-fs-label>Full screen</span>
+              </button>
             </div>
           </div>
           <aside class="hm-side" aria-label="Live chat preview">

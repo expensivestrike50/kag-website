@@ -460,3 +460,27 @@ a.hm-card:hover .hm-card__img { transform: scale(1.04); }
 
 /* No live event: chat previews blurred, frame kept */
 .hm-side__msgs { filter: blur(4px); user-select: none; pointer-events: none; }
+
+/* Gather With Us: full-screen view of the online church frame */
+.hm-live-card__fs { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: transparent; color: #fff; font: 600 13px/1 Figtree, system-ui, sans-serif; cursor: pointer; }
+.hm-live-card__fs:hover { background: rgba(255,255,255,.12); }
+.hm-live-card__fs:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hm-fs-icon--close { display: none; }
+.hm-live-card.is-full .hm-fs-icon--open { display: none; }
+.hm-live-card.is-full .hm-fs-icon--close { display: block; }
+.hm-live-card.is-full { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; width: 100%; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; }
+.hm-live-card.is-full .hm-live-card__main { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 360px; }
+.hm-live-card.is-full .hm-live-card__player { min-height: 0; }
+.hm-live-card.is-full .hm-live-card__video { flex: 1; aspect-ratio: auto; min-height: 0; }
+.hm-live-card.is-full .hm-side { height: auto; min-height: 0; }
+.hm-live-card.is-full .hm-live-card__off-title { font-size: clamp(28px, 4cqw, 56px); }
+.hm-live-card.is-full .hm-live-card__off-text { font-size: clamp(14px, 1.6cqw, 19px); }
+html.hm-fs-lock, html.hm-fs-lock body { overflow: hidden; }
+.hm-fs-host { z-index: 9000 !important; }
+@media (max-width: 900px) {
+  .hm-live-card.is-full .hm-live-card__main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 42%; }
+}
+@media (max-width: 760px) {
+  .hm-live-card__fs span { display: none; }
+  .hm-live-card__fs { padding: 0; width: 36px; height: 36px; justify-content: center; }
+}

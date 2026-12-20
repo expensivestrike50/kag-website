@@ -29,6 +29,7 @@
         if (fill.about && !f.elements.about.value) f.elements.about.value = fill.about;
       }
       open();
+      if (fill && fill.view) show(fill.view);
     }
   };
   dlg.addEventListener('close', function () { document.documentElement.classList.remove('pay-lock'); });

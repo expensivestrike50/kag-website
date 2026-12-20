@@ -58,6 +58,12 @@
     if (window.KACPay) window.KACPay.open({ amount: v.amount.value, about });
   });
 
+  // "Sent a gift? Tell us what it's for" under Other ways to give: open the MoMo form directly.
+  document.querySelectorAll("[data-open-momo]").forEach((b) => b.addEventListener("click", () => {
+    const v = form.elements;
+    if (window.KACPay) window.KACPay.open({ amount: v.amount.value, about: v.fund.value, view: "momo" });
+  }));
+
   // Preselect a fund from ?fund=building|outreach|media|discipleship|general (links from give.html).
   const key = new URLSearchParams(location.search).get("fund");
   const fundBtn = key && form.querySelector(`.go-fund[data-key="${CSS.escape(key)}"]`);

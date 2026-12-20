@@ -44,26 +44,15 @@
   showTab(location.hash.slice(1) || "chat");
   window.addEventListener("hashchange", () => showTab(location.hash.slice(1) || "chat"));
 
-  /* ---------------- YouTube ---------------- */
-  function youtubeId(link) {
-    if (!link) return "";
-    if (/^[\w-]{11}$/.test(link)) return link;
-    try {
-      const u = new URL(link);
-      if (u.hostname.endsWith("youtu.be")) return u.pathname.slice(1, 12);
-      if (u.searchParams.get("v")) return u.searchParams.get("v").slice(0, 11);
-      const m = u.pathname.match(/\/(?:live|embed|shorts|v)\/([\w-]{11})/);
-      return m ? m[1] : "";
-    } catch { return ""; }
-  }
-
+  /* ---------------- Player (sources in live-source.js) ---------------- */
   const video = $("[data-ao-video]");
   const player = $("[data-ao-player]");
   const unmute = $("[data-ao-unmute]");
   let playingId = "";
 
   const badges = $(".ao-badges");
-  function setLive(on, id) {
+  let stream = null;
+  function setLive(on, s) {
     video.classList.toggle("is-live", on);
     if (on) $(".ao-titlebar__text").prepend(badges);
     else video.insertBefore(badges, $(".ao-caption", video));
@@ -72,22 +61,19 @@
     $("[data-ao-offline]").hidden = on;
     player.hidden = !on;
     if (!on) {
-      player.innerHTML = ""; playingId = ""; unmute.hidden = true;
+      player.innerHTML = ""; playingId = ""; stream = null; unmute.hidden = true;
       $("[data-ao-watching]").hidden = true;
       return;
     }
-    if (id === playingId) return;
-    playingId = id;
-    const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-    player.innerHTML = `<iframe src="${src}" title="Live service video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    unmute.hidden = false;
+    const key = `${s.source}:${s.src || s.url}`;
+    if (key === playingId) return;
+    playingId = key; stream = s;
+    player.innerHTML = KACStream.html(s);
+    KACStream.mount(player);
+    unmute.hidden = !KACStream.canUnmute(s);
   }
   unmute.addEventListener("click", () => {
-    const f = $("iframe", player);
-    if (f) {
-      ["unMute", "playVideo"].forEach((func) => f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*"));
-      f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [100] }), "*");
-    }
+    KACStream.unmute(player, stream);
     unmute.hidden = true;
   });
 
@@ -106,16 +92,18 @@
 
   function apply(c) {
     cfg = c;
-    const id = youtubeId(c.youtube);
-    const live = c.status === "live" && Boolean(id);
-    const newRoom = live ? id.replace(/[^\w-]/g, "") : "lobby";
+    const s = KACStream.resolve(c);
+    const live = c.status === "live" && Boolean(s);
+    const newRoom = live ? s.room.replace(/[^\w-]/g, "") : "lobby";
     if (c.eyebrow) $("[data-ao-eyebrow]").textContent = c.eyebrow;
     if (c.headline) $("[data-ao-headline]").textContent = c.headline;
     if (c.title) $("[data-ao-title]").textContent = [c.title, c.location].filter(Boolean).join(" · ");
     const yt = $("[data-ao-yt]");
-    yt.href = live ? `https://www.youtube.com/watch?v=${id}` : c.replay || "https://youtube.com/@bpkaofficial";
+    yt.href = live ? s.url : c.replay || "https://youtube.com/@bpkaofficial";
+    yt.hidden = live && !s.action;
+    yt.lastChild.textContent = live && s.action ? s.action : "Watch on YouTube";
     if (c.replay) $("[data-ao-replay]").href = c.replay;
-    setLive(live, id);
+    setLive(live, s);
     document.title = `${live ? "LIVE: " : ""}${c.title || "Watch Live"} | Kingdom Alignment Church`;
     renderNotes(c.notes || {});
     renderSchedule();

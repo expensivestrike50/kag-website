@@ -150,7 +150,7 @@
       let c = null;
       try { const r = await fetch("/api/live"); if (r.ok) c = (await r.json()).config; } catch { /* static host */ }
       if (!c) { try { c = await (await fetch("content/live.json", { cache: "no-store" })).json(); } catch { c = {}; } }
-      const live = c.status === "live" && String(c.youtube || "").trim() !== "";
+      const live = c.status === "live" && String(c[c.source || "youtube"] || "").trim() !== "";
       eventLinks.forEach((a) => {
         let dot = a.querySelector(".live-dot");
         if (live && !dot) {

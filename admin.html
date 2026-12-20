@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=1797784506">
-  <link rel="stylesheet" href="assets/css/components.css?v=1797784506">
-  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797784506">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797784727">
+  <link rel="stylesheet" href="assets/css/components.css?v=1797784727">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797784727">
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="page-admin">
@@ -69,7 +69,7 @@
             <div class="adm-mail__acct"><img src="assets/img/shared/kac-emblem.svg" alt="" width="28" height="20"><span>Kingdom Alignment Church</span></div>
             <nav class="adm-mail__folders" >
               <button type="button" class="is-active" data-jump="live-status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>Status</span><em data-adm-status>Off air</em></button>
-              <button type="button" data-jump="live-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>YouTube Stream</span></button>
+              <button type="button" data-jump="live-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>Stream Source</span></button>
               <button type="button" data-jump="live-player"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg><span>On the Player</span></button>
               <button type="button" data-jump="live-offair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Off Air Screen</span></button>
               <hr>
@@ -96,14 +96,29 @@
                 <p class="adm-hint">Switch to Live, then press Save &amp; Publish. Every live box on the website follows these settings, and viewers switch over within about 45 seconds.</p>
               </div>
               <div class="adm-live__block" id="live-youtube">
-                <h2>YouTube Stream</h2>
-                <p class="adm-hint">In YouTube Studio, open your stream and copy its share link. Each new link starts a fresh chat.</p>
-                <label class="adm-field"><span>YouTube link</span><input type="url" data-cfg="youtube" placeholder="https://www.youtube.com/live/…  or  https://youtu.be/…"></label>
+                <h2>Stream Source</h2>
+                <p class="adm-hint">Choose where the service is streaming, then paste its link. Each new link starts a fresh chat.</p>
+                <label class="adm-field"><span>Source</span>
+                  <select data-cfg="source">
+                    <option value="youtube">YouTube</option>
+                    <option value="facebook">Facebook</option>
+                    <option value="camera">Camera source</option>
+                    <option value="zoom">Zoom</option>
+                    <option value="forceaudio">ForceAudio</option>
+                  </select>
+                </label>
+                <label class="adm-field" data-src-field="youtube"><span>YouTube link</span><input type="url" data-cfg="youtube" placeholder="https://www.youtube.com/live/…  or  https://youtu.be/…"></label>
+                <label class="adm-field" data-src-field="facebook" hidden><span>Facebook live video link</span><input type="url" data-cfg="facebook" placeholder="https://www.facebook.com/…/videos/…"></label>
+                <label class="adm-field" data-src-field="camera" hidden><span>Camera stream link</span><input type="url" data-cfg="camera" placeholder="https://…/live.m3u8"></label>
+                <label class="adm-field" data-src-field="zoom" hidden><span>Zoom meeting or webinar link</span><input type="url" data-cfg="zoom" placeholder="https://us02web.zoom.us/j/…"></label>
+                <label class="adm-field" data-src-field="forceaudio" hidden><span>ForceAudio live room link</span><input type="url" data-cfg="forceaudio" placeholder="https://useforceaudio.com/…"></label>
+                <p class="adm-src-note" data-src-note></p>
                 <div class="adm-yt" data-adm-yt hidden>
                   <img data-adm-yt-thumb alt="">
                   <div><p class="adm-yt__ok">Video found</p><p class="adm-hint">ID <code data-adm-yt-id></code> · <a data-adm-yt-open target="_blank" rel="noopener">Open on YouTube</a></p></div>
                 </div>
-                <p class="adm-error" data-adm-yt-bad hidden>That doesn’t look like a YouTube video link.</p>
+                <p class="adm-src-ok" data-src-ok hidden>Link looks good. <a data-src-open target="_blank" rel="noopener">Open it</a> to check it is the right stream.</p>
+                <p class="adm-error" data-adm-yt-bad hidden></p>
               </div>
               <div class="adm-live__block" id="live-player">
                 <h2>On the Player</h2>
@@ -371,7 +386,8 @@
 
   <div class="adm-toast" data-adm-toast role="status" hidden></div>
 </div>
-<script src="assets/js/admin.js?v=1797784506" defer></script>
-<script src="assets/js/admin-editor.js?v=1797784506" defer></script>
+<script src="assets/js/live-source.js?v=1797784727" defer></script>
+<script src="assets/js/admin.js?v=1797784727" defer></script>
+<script src="assets/js/admin-editor.js?v=1797784727" defer></script>
 </body>
 </html>

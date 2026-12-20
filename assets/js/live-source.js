@@ -1,0 +1,109 @@
+/* Live stream sources, shared by the Watch Live page, the live boxes, the menu dot and the admin.
+   The CMS saves cfg.source (youtube | facebook | camera | zoom | forceaudio) and a link for each:
+   cfg.youtube, cfg.facebook, cfg.camera, cfg.zoom, cfg.forceaudio.
+   KACStream.resolve(cfg) -> null, or { source, name, kind: "iframe" | "video" | "link", src, url, room, action, thumb }
+   KACStream.html(stream) -> the player markup; KACStream.mount(container) starts a camera stream (HLS) after it is inserted. */
+(function () {
+  "use strict";
+  const SOURCES = {
+    youtube: { name: "YouTube", action: "Watch on YouTube" },
+    facebook: { name: "Facebook", action: "Watch on Facebook" },
+    camera: { name: "Camera", action: "" },
+    zoom: { name: "Zoom", action: "Join on Zoom" },
+    forceaudio: { name: "ForceAudio", action: "Listen on ForceAudio" },
+  };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function youtubeId(link) {
+    link = String(link || "").trim();
+    if (!link) return "";
+    if (/^[\w-]{11}$/.test(link)) return link;
+    try {
+      const u = new URL(link);
+      if (u.hostname.endsWith("youtu.be")) return u.pathname.slice(1, 12);
+      if (u.searchParams.get("v")) return u.searchParams.get("v").slice(0, 11);
+      const m = u.pathname.match(/\/(?:live|embed|shorts|v)\/([\w-]{11})/);
+      return m ? m[1] : "";
+    } catch { return ""; }
+  }
+  function httpUrl(link) {
+    try { const u = new URL(String(link || "").trim()); return /^https?:$/.test(u.protocol) ? u : null; } catch { return null; }
+  }
+  const host = (u, ...names) => names.some((n) => u.hostname === n || u.hostname.endsWith(`.${n}`));
+  // Short stable id for a link, so each stream gets its own chat room.
+  function hash(s) { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return h.toString(36); }
+
+  /* Checks one source's link. Returns { ok, error } for the admin form. */
+  function check(source, link) {
+    link = String(link || "").trim();
+    if (!link) return { ok: false, error: "" };
+    if (source === "youtube") return youtubeId(link) ? { ok: true } : { ok: false, error: "That doesn’t look like a YouTube video link." };
+    const u = httpUrl(link);
+    if (!u) return { ok: false, error: "Paste a full link that starts with https://" };
+    if (source === "facebook" && !host(u, "facebook.com", "fb.watch")) return { ok: false, error: "That doesn’t look like a Facebook video link." };
+    if (source === "zoom" && !host(u, "zoom.us", "zoom.com")) return { ok: false, error: "That doesn’t look like a Zoom meeting or webinar link." };
+    if (source === "camera" && u.protocol !== "https:") return { ok: false, error: "The camera stream link must start with https://" };
+    return { ok: true };
+  }
+
+  function resolve(cfg) {
+    cfg = cfg || {};
+    const source = SOURCES[cfg.source] ? cfg.source : "youtube";
+    const link = String(cfg[source] || "").trim();
+    if (!check(source, link).ok) return null;
+    const meta = SOURCES[source];
+    const base = { source, name: meta.name, action: meta.action, url: link };
+    if (source === "youtube") {
+      const id = youtubeId(link);
+      return { ...base, kind: "iframe", room: id, url: `https://www.youtube.com/watch?v=${id}`, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` };
+    }
+    const room = `${source.slice(0, 2)}-${hash(link)}`;
+    if (source === "facebook") return { ...base, kind: "iframe", room, src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&show_text=false&autoplay=true&mute=true&allowfullscreen=true` };
+    if (source === "camera") return { ...base, kind: "video", room, src: link };
+    return { ...base, kind: "link", room };
+  }
+
+  /* Player markup. Zoom and ForceAudio can't be played inside the website, so viewers get a button that opens them. */
+  function html(s) {
+    if (!s) return "";
+    if (s.kind === "iframe") return `<iframe src="${esc(s.src)}" title="Live service video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    if (s.kind === "video") return `<video data-kac-stream="${esc(s.src)}" autoplay muted playsinline controls></video>`;
+    return `<div class="kac-stream-link"><p>We are live on ${esc(s.name)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.action)}</a></div>`;
+  }
+
+  let hlsLoad;
+  function mount(root) {
+    const v = root && root.querySelector("video[data-kac-stream]");
+    if (!v) return;
+    const src = v.dataset.kacStream;
+    const isHls = /\.m3u8(\?|$)/i.test(src);
+    if (!isHls || v.canPlayType("application/vnd.apple.mpegurl")) { v.src = src; v.play().catch(() => {}); return; }
+    hlsLoad ||= new Promise((ok, fail) => {
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js";
+      sc.onload = () => ok(window.Hls); sc.onerror = fail;
+      document.head.appendChild(sc);
+    });
+    hlsLoad.then((Hls) => {
+      if (!Hls || !Hls.isSupported()) { v.src = src; return; }
+      const h = new Hls(); h.loadSource(src); h.attachMedia(v);
+      h.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
+    }).catch(() => { v.src = src; });
+  }
+
+  /* Turn the sound on after a viewer taps (players start muted so they can autoplay). */
+  function unmute(root, s) {
+    if (!root || !s) return;
+    const v = root.querySelector("video");
+    if (v) { v.muted = false; v.play().catch(() => {}); return; }
+    const f = root.querySelector("iframe");
+    if (f && s.source === "youtube") {
+      ["unMute", "playVideo"].forEach((func) => f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*"));
+      f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [100] }), "*");
+    }
+  }
+  const canUnmute = (s) => Boolean(s) && (s.source === "youtube" || s.kind === "video");
+
+  window.KACStream = { SOURCES, resolve, check, html, mount, unmute, canUnmute, youtubeId };
+})();

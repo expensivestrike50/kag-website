@@ -9,18 +9,6 @@
   const DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  function youtubeId(link) {
-    link = String(link || "").trim();
-    if (/^[\w-]{11}$/.test(link)) return link;
-    try {
-      const u = new URL(link);
-      if (u.hostname.endsWith("youtu.be")) return u.pathname.slice(1, 12);
-      if (u.searchParams.get("v")) return u.searchParams.get("v").slice(0, 11);
-      const m = u.pathname.match(/\/(?:live|embed|shorts|v)\/([\w-]{11})/);
-      return m ? m[1] : "";
-    } catch { return ""; }
-  }
-
   function nextService(cfg, now = new Date()) {
     const soon = new Date(now - 30 * 60 * 1000); // a service that began < 30 min ago shows "Starting Now"
     const out = [];
@@ -60,8 +48,9 @@
 
   let room = "";
   function apply(cfg) {
-    const id = youtubeId(cfg.youtube);
-    const live = cfg.status === "live" && Boolean(id);
+    const st = window.KACStream ? KACStream.resolve(cfg) : null;
+    const live = cfg.status === "live" && Boolean(st);
+    const id = live ? `${st.source}:${st.src || st.url}` : "";
     const label = [cfg.title, cfg.location].filter(Boolean).join(" · ");
     cards.forEach((card) => {
       const titleP = card.querySelector(".hm-live-card__titlebar p");
@@ -70,14 +59,11 @@
         if (card._liveId !== id) {
           const box = document.createElement("div");
           box.className = "hm-live-card__video hm-live-card__video--live";
-          box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="Live service video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
-            <button class="hm-live-card__sound" type="button">Tap for sound</button>`;
-          box.querySelector("button").addEventListener("click", (e) => {
-            const w = box.querySelector("iframe").contentWindow;
-            ["unMute", "playVideo"].forEach((func) => w.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*"));
-            e.currentTarget.remove();
-          });
+          box.innerHTML = KACStream.html(st) + (KACStream.canUnmute(st) ? '<button class="hm-live-card__sound" type="button">Tap for sound</button>' : "");
+          const btn = box.querySelector(".hm-live-card__sound");
+          if (btn) btn.addEventListener("click", (e) => { KACStream.unmute(box, st); e.currentTarget.remove(); });
           card.querySelector(".hm-live-card__video").replaceWith(box);
+          KACStream.mount(box);
           card._liveId = id;
         }
         if (titleP) titleP.innerHTML = `<span class="hm-live-card__dot">LIVE</span> ${esc(label || "We are live")}`;
@@ -90,7 +76,7 @@
         tick();
       }
     });
-    const newRoom = live ? id : "";
+    const newRoom = live ? st.room : "";
     if (newRoom !== room) { room = newRoom; pollChat(); }
   }
 

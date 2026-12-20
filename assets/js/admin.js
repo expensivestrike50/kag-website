@@ -96,23 +96,13 @@
   /* ---------------- Live settings ---------------- */
   let cfg = {};
   let savedJson = "";
-  const DEFAULTS = { status: "offline", youtube: "", title: "", location: "", eyebrow: "", headline: "", replay: "", notes: { title: "", speaker: "", scripture: "", points: [] }, recurring: [], events: [] };
+  const DEFAULTS = { status: "offline", source: "youtube", youtube: "", facebook: "", camera: "", zoom: "", forceaudio: "", title: "", location: "", eyebrow: "", headline: "", replay: "", notes: { title: "", speaker: "", scripture: "", points: [] }, recurring: [], events: [] };
 
   const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), cfg);
   const set = (path, v) => { const ks = path.split("."); const last = ks.pop(); ks.reduce((o, k) => (o[k] ||= {}), cfg)[last] = v; };
 
-  function youtubeId(link) {
-    link = String(link || "").trim();
-    if (!link) return "";
-    if (/^[\w-]{11}$/.test(link)) return link;
-    try {
-      const u = new URL(link);
-      if (u.hostname.endsWith("youtu.be")) return u.pathname.slice(1, 12);
-      if (u.searchParams.get("v")) return u.searchParams.get("v").slice(0, 11);
-      const m = u.pathname.match(/\/(?:live|embed|shorts|v)\/([\w-]{11})/);
-      return m ? m[1] : "";
-    } catch { return ""; }
-  }
+  const youtubeId = (l) => KACStream.youtubeId(l);
+  const streamOf = (c) => KACStream.resolve(c);
 
   async function loadConfig() {
     let c = null;
@@ -125,7 +115,7 @@
   }
   function navLive() {
     const c = savedCfg();
-    const live = c.status === "live" && Boolean(youtubeId(c.youtube));
+    const live = c.status === "live" && Boolean(streamOf(c));
     $("[data-adm-nav-live]").hidden = !live;
     $$("[data-adm-end-live]").forEach((b) => { b.hidden = !live; });
   }
@@ -164,7 +154,7 @@
   $$("[data-cfg]").forEach((el) => {
     el.addEventListener(el.type === "radio" ? "change" : "input", () => {
       set(el.dataset.cfg, el.type === "radio" ? el.value : el.value);
-      if (el.dataset.cfg === "youtube") updateYt();
+      if (["source", "youtube", "facebook", "camera", "zoom", "forceaudio"].includes(el.dataset.cfg)) updateYt();
       if (el.dataset.cfg === "status") updateStatus();
       updatePreviews();
       markDirty();
@@ -178,26 +168,41 @@
     pill.classList.toggle("is-live", live);
   }
 
+  const SRC_NOTES = {
+    youtube: "In YouTube Studio, open your stream and copy its share link.",
+    facebook: "Open the live video on Facebook, click Share, then Copy link. The video must be public so everyone can watch it on the website.",
+    camera: "The playback link from your camera or streaming encoder, usually ending in .m3u8 (HLS) or .mp4. It plays inside the website.",
+    zoom: "Zoom can’t play inside the website. Viewers see a Join on Zoom button that opens your meeting or webinar. The live chat still works on the website.",
+    forceaudio: "ForceAudio can’t play inside the website. Viewers see a Listen on ForceAudio button that opens your live room. The live chat still works on the website.",
+  };
   function updateYt() {
-    const id = youtubeId(cfg.youtube);
+    const src = KACStream.SOURCES[cfg.source] ? cfg.source : "youtube";
+    $$("[data-src-field]").forEach((f) => { f.hidden = f.dataset.srcField !== src; });
+    $("[data-src-note]").textContent = SRC_NOTES[src];
+    const link = String(cfg[src] || "").trim();
+    const chk = KACStream.check(src, link);
+    const bad = $("[data-adm-yt-bad]");
+    bad.textContent = chk.error || ""; bad.hidden = chk.ok || !link;
+    const id = src === "youtube" && chk.ok ? youtubeId(link) : "";
     $("[data-adm-yt]").hidden = !id;
-    $("[data-adm-yt-bad]").hidden = Boolean(id) || !String(cfg.youtube || "").trim();
     if (id) {
       $("[data-adm-yt-thumb]").src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
       $("[data-adm-yt-id]").textContent = id;
       $("[data-adm-yt-open]").href = `https://www.youtube.com/watch?v=${id}`;
     }
+    $("[data-src-ok]").hidden = !(chk.ok && src !== "youtube");
+    if (chk.ok && src !== "youtube") $("[data-src-open]").href = link;
   }
 
   /* Live previews: what viewers see, notes tab, coming up */
   function updatePreviews() {
-    const id = youtubeId(cfg.youtube);
+    const st = streamOf(cfg);
     const live = cfg.status === "live";
     const box = $("[data-adm-preview]");
     box.classList.toggle("is-live", live);
     box.classList.toggle("is-off", !live);
-    $("[data-adm-preview-img]").src = live && id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "assets/img/pages/attend-online/stage.jpg";
-    $("[data-adm-preview-badge]").textContent = live ? "Live" : "Off Air";
+    $("[data-adm-preview-img]").src = live && st && st.thumb ? st.thumb : "assets/img/pages/attend-online/stage.jpg";
+    $("[data-adm-preview-badge]").textContent = live ? (st ? `Live · ${st.name}` : "Live") : "Off Air";
     $("[data-adm-preview-off]").hidden = live;
     $("[data-adm-preview-eyebrow]").textContent = cfg.eyebrow || "Prophetic Worship";
     $("[data-adm-preview-headline]").textContent = cfg.headline || "Carrying Heaven’s Presence.";
@@ -245,8 +250,8 @@
   window.addEventListener("beforeunload", (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
 
   publishBtn.addEventListener("click", async () => {
-    if (cfg.status === "live" && !youtubeId(cfg.youtube)) {
-      toast("Add a valid YouTube link before going live.", true);
+    if (cfg.status === "live" && !streamOf(cfg)) {
+      toast(`Add a valid ${KACStream.SOURCES[cfg.source || "youtube"].name} link before going live.`, true);
       go("live");
       return;
     }
@@ -370,7 +375,7 @@
   /* ---------------- Chat (full page + mini panel on Live Service) ---------------- */
   const chatLists = $$("[data-adm-chat-list]");
   const savedCfg = () => JSON.parse(savedJson || "{}");
-  const chatRoom = () => { const c = savedCfg(); const id = youtubeId(c.youtube); return c.status === "live" && id ? id : "lobby"; };
+  const chatRoom = () => { const c = savedCfg(); const st = streamOf(c); return c.status === "live" && st ? st.room : "lobby"; };
   let chatTimer;
   const fmt = (t) => new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 

@@ -330,7 +330,7 @@ html.hm-fs-lock, html.hm-fs-lock body { overflow: hidden; }
 
 /* Live boxes when the CMS says we're live (assets/js/live-card.js) */
 .hm-live-card__video--live { background: #000; }
-.hm-live-card__video--live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hm-live-card__video--live iframe, .hm-live-card__video--live video, .hm-live-card__video--live .kac-stream-link { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .hm-live-card__sound { position: absolute; right: 12px; bottom: 56px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.35); cursor: pointer; }
 .hm-live-card__dot { display: inline-block; margin-right: 6px; padding: 2px 7px; border-radius: 4px; background: var(--live); color: #fff; font-size: 11px; font-weight: 700; vertical-align: 1px; }
 .hm-live-card.is-live .hm-side__msgs { filter: none; user-select: auto; pointer-events: auto; justify-content: flex-end; }
@@ -349,3 +349,11 @@ html.hm-fs-lock, html.hm-fs-lock body { overflow: hidden; }
 .hm-live-card.has-countdown .hm-live-card__off-title { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: clamp(30px, 7cqw, 56px); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
 .hm-cd__label { font-size: clamp(11px, 1.7cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lilac); text-shadow: none; }
 .hm-live-card.is-full.has-countdown .hm-live-card__off-title { font-size: clamp(40px, 6cqw, 88px); }
+
+/* Live stream that can't play inside the site (Zoom, ForceAudio): a button that opens it. */
+.kac-stream-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; background: radial-gradient(circle at 50% 30%, #3A1C5E 0%, #120A1C 70%); color: #fff; text-align: center; }
+.kac-stream-link p { margin: 0; font-size: clamp(18px, 2.2vw, 26px); font-weight: 800; }
+.kac-stream-link p::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: var(--live, #E5383B); vertical-align: 2px; animation: live-blink 1.2s ease-in-out infinite; }
+.kac-stream-link a { padding: 12px 26px; border-radius: 999px; background: #fff; color: #121212; font-size: 15px; font-weight: 700; text-decoration: none; }
+.kac-stream-link a:hover { background: #EEE8F6; }
+@media (prefers-reduced-motion: reduce) { .kac-stream-link p::before { animation: none; } }

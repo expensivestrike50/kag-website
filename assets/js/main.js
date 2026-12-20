@@ -136,7 +136,7 @@
       if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
       msg.hidden = true;
       const r = await window.KACForms.send(f.dataset.form || "contact-message", formFields(f));
-      if (r.ok) { location.href = f.dataset.thanks || "thank-you.html"; return; }
+      if (r.ok) { const to = new URL(f.dataset.thanks || "thank-you.html", location.href); if (f.dataset.form) to.searchParams.set("from", f.dataset.form); location.href = to.href; return; }
       if (btn) { btn.disabled = false; btn.textContent = label; }
       msg.textContent = r.error;
       msg.hidden = false;

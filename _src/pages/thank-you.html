@@ -2,16 +2,64 @@
 <section class="section bg-cream thanks">
   <div class="sq-pattern sq-pattern--tr" data-w="360" data-h="380" data-seed="5"></div>
   <div class="sq-pattern sq-pattern--bl" data-w="360" data-h="420" data-seed="9"></div>
-  <div class="container thanks__inner">
-    <span class="thanks__check" aria-hidden="true">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-    </span>
-    <p class="eyebrow">Thank you</p>
-    <h1 class="display" data-thanks-title>We Received It.<br><span class="accent">God Bless You!</span></h1>
-    <p class="lead thanks__text" data-thanks-text>Thank you for reaching out. A member of our team will get back to you within 24 to 48 hours. Until then, you are always welcome to worship with us online.</p>
-    <div class="thanks__actions">
-      <a class="btn btn--dark" href="index.html">Back to Home</a>
-      <a class="btn btn--outline" href="attend-online.html">Watch Online</a>
+  <div class="container thanks__grid">
+    <div class="thanks__main">
+      <span class="thanks__check" data-thanks-icon aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <p class="eyebrow" data-thanks-eyebrow>Thank you</p>
+      <h1 class="display" data-thanks-title>We Received It.<br><span class="accent">God Bless You!</span></h1>
+      <p class="lead thanks__text" data-thanks-text>Thank you for reaching out. A member of our team will get back to you within 24 to 48 hours. Until then, you are always welcome to worship with us online.</p>
+
+      <dl class="thanks__receipt" data-thanks-receipt hidden>
+        <div><dt>Amount</dt><dd data-r="amount"></dd></div>
+        <div><dt>Fund</dt><dd data-r="fund"></dd></div>
+        <div><dt>Type</dt><dd data-r="type"></dd></div>
+        <div><dt>Reference</dt><dd data-r="reference"></dd></div>
+      </dl>
+
+      <div class="thanks__actions">
+        <a class="btn btn--dark" href="index.html" data-thanks-primary>Back to Home</a>
+        <a class="btn btn--outline" href="attend-online.html">Watch Online</a>
+      </div>
+    </div>
+
+    <figure class="thanks__photo">
+      <img src="assets/img/pages/contact/prayer-bg.jpg" alt="Worshippers with hands raised under stage lights">
+      <figcaption>
+        <p class="thanks__verse">“The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you.”</p>
+        <p class="thanks__ref">Numbers 6:24, 25</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section bg-white thanks-next">
+  <div class="sq-pattern sq-pattern--br" data-w="340" data-h="360" data-seed="14" data-ink="#1E1A2A" data-hi=".11"></div>
+  <div class="container">
+    <div class="thanks-next__head">
+      <h2 class="thanks-next__title">While You Wait</h2>
+      <p class="body">Stay close to the family. Worship with us, listen to the latest sound and follow what God is doing at Kingdom Alignment Church.</p>
+    </div>
+    <div class="thanks-next__grid">
+      <a class="thanks-card" href="attend-online.html">
+        <img src="assets/img/pages/attend-online/stage.jpg" alt="Worship service on stage" loading="lazy">
+        <h3>Worship Online</h3>
+        <p>Join our services live every week and pray with our church family from anywhere.</p>
+        <span class="btn btn--outline btn--sm">Watch Live</span>
+      </a>
+      <a class="thanks-card" href="listen-now.html">
+        <img src="assets/img/pages/index/card-music.jpg" alt="It Is Your Love by B.P.K.A" loading="lazy">
+        <h3>Listen to B.P.K.A</h3>
+        <p>Play the latest worship songs and messages on Spotify, YouTube and ForceAudio.</p>
+        <span class="btn btn--outline btn--sm">Listen Now</span>
+      </a>
+      <a class="thanks-card" href="https://whatsapp.com/channel/0029Vb1Paq7I1rcrvSuHVp3s" target="_blank" rel="noopener">
+        <img src="assets/img/pages/index/flyer-group.jpg" alt="Church members praying together" loading="lazy">
+        <h3>Follow Our Channel</h3>
+        <p>Get service updates, prayer calls and fresh words straight to your WhatsApp.</p>
+        <span class="btn btn--outline btn--sm">Follow on WhatsApp</span>
+      </a>
     </div>
   </div>
 </section>

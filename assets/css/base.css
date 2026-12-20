@@ -344,3 +344,8 @@ html.hm-fs-lock, html.hm-fs-lock body { overflow: hidden; }
 @keyframes live-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @keyframes live-ring { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .live-dot, .live-dot::after { animation: none; } }
+
+/* Off-air countdown (live-card.js) */
+.hm-live-card.has-countdown .hm-live-card__off-title { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: clamp(30px, 7cqw, 56px); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.hm-cd__label { font-size: clamp(11px, 1.7cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lilac); text-shadow: none; }
+.hm-live-card.is-full.has-countdown .hm-live-card__off-title { font-size: clamp(40px, 6cqw, 88px); }

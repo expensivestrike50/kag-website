@@ -22,15 +22,16 @@
   }
 
   function nextService(cfg, now = new Date()) {
+    const soon = new Date(now - 30 * 60 * 1000); // a service that began < 30 min ago shows "Starting Now"
     const out = [];
     (cfg.recurring || []).forEach((r) => {
       const [h, m] = String(r.time || "0:0").split(":").map(Number);
-      for (let i = 0; i < 8; i++) {
+      for (let i = -1; i < 8; i++) {
         const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, h, m));
-        if ((r.days === "daily" || (Array.isArray(r.days) && r.days.includes(DAYS[d.getUTCDay()]))) && d > now) out.push({ name: r.name, start: d });
+        if ((r.days === "daily" || (Array.isArray(r.days) && r.days.includes(DAYS[d.getUTCDay()]))) && d > soon) out.push({ name: r.name, start: d });
       }
     });
-    (cfg.events || []).forEach((e) => { const d = new Date(e.start); if (!isNaN(d) && d > now) out.push({ name: e.name, start: d }); });
+    (cfg.events || []).forEach((e) => { const d = new Date(e.start); if (!isNaN(d) && d > soon) out.push({ name: e.name, start: d }); });
     return out.sort((a, b) => a.start - b.start)[0];
   }
   const when = (d) => {
@@ -83,9 +84,10 @@
       } else {
         if (card._liveId) { card.querySelector(".hm-live-card__video").replaceWith(card._off.video); card._liveId = ""; }
         const next = nextService(cfg);
-        const offText = card.querySelector(".hm-live-card__off-text");
-        if (offText) offText.textContent = next ? `Next live: ${next.name}, ${when(next.start)}.` : "There’s nothing streaming right now. Check back soon.";
+        card._next = next;
+        card.classList.toggle("has-countdown", Boolean(next));
         if (titleP) titleP.textContent = next ? `Next live: ${next.name}, ${when(next.start)}` : card._off.title;
+        tick();
       }
     });
     const newRoom = live ? id : "";
@@ -111,6 +113,33 @@
     } catch { /* try again */ }
     chatTimer = setTimeout(pollChat, document.hidden ? 20000 : 6000);
   }
+
+  /* Off-air countdown in place of "No Live Event" (only when something is scheduled). */
+  const pad = (n) => String(n).padStart(2, "0");
+  function tick() {
+    cards.forEach((card) => {
+      if (card._liveId) return;
+      const title = card.querySelector(".hm-live-card__off-title");
+      const text = card.querySelector(".hm-live-card__off-text");
+      if (!title || !text) return;
+      card._offTitle ??= title.textContent;
+      card._offText ??= text.textContent;
+      const next = card._next;
+      if (!next) { title.textContent = card._offTitle; text.textContent = card._offText; return; }
+      let s = Math.floor((next.start - Date.now()) / 1000);
+      if (s <= 0) {
+        title.textContent = "Starting Now";
+        text.textContent = `${next.name} is about to begin. Stay on this page.`;
+        return;
+      }
+      const d = Math.floor(s / 86400); s %= 86400;
+      const h = Math.floor(s / 3600); s %= 3600;
+      const m = Math.floor(s / 60); s %= 60;
+      title.innerHTML = `<span class="hm-cd__label">${esc(next.name)} starts in</span><span>${d ? `${d}d ` : ""}${pad(h)}:${pad(m)}:${pad(s)}</span>`;
+      text.textContent = when(next.start);
+    });
+  }
+  setInterval(tick, 1000);
 
   async function refresh() { apply(await loadConfig()); }
   refresh();

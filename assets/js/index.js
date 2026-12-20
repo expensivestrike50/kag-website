@@ -43,3 +43,19 @@
   window.addEventListener("load", update);
   update();
 })();
+
+/* Homepage hero: crossfade the live player photos */
+(function () {
+  "use strict";
+  const box = document.querySelector("[data-slides]");
+  if (!box) return;
+  const slides = Array.from(box.children);
+  if (slides.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    slides[i].classList.remove("is-on");
+    i = (i + 1) % slides.length;
+    slides[i].classList.add("is-on");
+  }, 5000);
+})();

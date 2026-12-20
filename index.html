@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=1797729354">
-  <link rel="stylesheet" href="assets/css/pages/index.css?v=1797729354">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797740115">
+  <link rel="stylesheet" href="assets/css/pages/index.css?v=1797740115">
 </head>
 <body class="page-index">
 <style>
@@ -174,15 +174,25 @@
   <img class="hm-hero__path" src="assets/img/pages/index/hero-dashed-path.svg" alt="" width="320" height="300">
   <div class="container hm-hero__inner">
     <div class="hm-hero__visual">
-      <a class="hm-player" href="attend-online.html" aria-label="No live event right now. Go to the online church">
+      <a class="hm-player" href="attend-online.html" aria-label="Watch the live service online">
         <span class="hm-player__shadow" aria-hidden="true"></span>
         <span class="hm-player__screen">
-          <img class="hm-player__img hm-player__img--photo" src="assets/img/pages/index/hero-worship.jpg" alt="A worshipper raising a hand toward the lit stage during the Sunday worship experience" width="1500" height="672">
-          <span class="hm-player__grad hm-player__grad--off" aria-hidden="true"></span>
-          <span class="hm-player__off">
-            <span class="hm-player__off-title">No Live Event</span>
-            <span class="hm-player__off-text">There’s nothing streaming right now. Check back soon.</span>
+          <span class="hm-player__slides" data-slides>
+            <img class="hm-player__img hm-player__img--photo is-on" src="assets/img/pages/index/hero-worship.jpg" alt="A worshipper raising a hand toward the lit stage during the Sunday worship experience" width="1500" height="672">
+            <img class="hm-player__img hm-player__img--photo" style="object-position: 50% 40%" src="assets/img/pages/index/gather-live-speaker.jpg" alt="A KAC minister preaching to the gathering with a microphone" width="1280" height="960" loading="lazy">
+            <img class="hm-player__img hm-player__img--photo" style="object-position: 50% 45%" src="assets/img/pages/index/card-about-kac.jpg" alt="Members of Kingdom Alignment Church gathered together" width="1280" height="960" loading="lazy">
+            <img class="hm-player__img hm-player__img--photo" style="object-position: 60% 50%" src="assets/img/pages/index/hero-speaker-2.jpg" alt="A KAC minister praying with a microphone during the service" width="1280" height="960" loading="lazy">
           </span>
+          <span class="hm-player__grad" aria-hidden="true"></span>
+          <span class="hm-player__top">
+            <span class="hm-live"><img src="assets/img/pages/index/icon-pulse.svg" alt="" width="7" height="7">LIVE</span>
+            <span class="hm-viewers"><img src="assets/img/pages/index/icon-eye.svg" alt="" width="14" height="14">1,248 watching</span>
+          </span>
+          <span class="hm-player__now">
+            <span class="hm-player__kicker">SUNDAY WORSHIP EXPERIENCE</span>
+            <span class="hm-player__title">There’s a Reason We Lift Our Hands</span>
+          </span>
+          <span class="hm-player__progress" aria-hidden="true"><span></span></span>
         </span>
       </a>
       <img class="hm-react hm-react--1" src="assets/img/pages/index/reaction-1.svg" alt="" width="26" height="26">
@@ -194,7 +204,7 @@
           <p class="hm-chat__title">Live chat</p>
           <p class="hm-chat__online"><img src="assets/img/pages/index/icon-online-dot.svg" alt="" width="7" height="7">Chatting now</p>
         </div>
-        <ul class="hm-chat__msgs" aria-hidden="true">
+        <ul class="hm-chat__msgs">
           <li class="hm-msg">
             <img src="assets/img/pages/index/avatar-daniel.png" alt="" width="30" height="30">
             <div><p class="hm-msg__meta"><strong>Daniel</strong><span class="hm-msg__host">Host</span><span class="hm-msg__time">3m</span></p>
@@ -623,7 +633,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=1797729354" defer></script>
-<script src="assets/js/index.js?v=1797729354" defer></script>
+<script src="assets/js/main.js?v=1797740115" defer></script>
+<script src="assets/js/index.js?v=1797740115" defer></script>
 </body>
 </html>

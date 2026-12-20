@@ -209,20 +209,28 @@
       </section>
 
       <!-- INBOX -->
-      <section class="adm-sec" data-adm-sec="inbox" hidden>
-        <header class="adm-hero">
-          <span class="adm-pattern adm-pattern--tr" aria-hidden="true"></span>
-          <div><p class="adm-eyebrow">From the Website</p><h1><span class="adm-accent">Inbox</span></h1><p class="adm-lead">Prayer requests, testimonies and every form sent from the website.</p></div>
-          <div class="adm-hero__actions">
-            <button class="adm-btn" type="button" data-adm-inbox-refresh>Refresh</button>
-            <button class="adm-btn adm-btn--dark" type="button" data-adm-inbox-export>Export CSV</button>
+      <section class="adm-sec adm-sec--mail" data-adm-sec="inbox" hidden>
+        <div class="adm-mail">
+          <aside class="adm-mail__side" aria-label="Folders">
+            <div class="adm-mail__acct"><img src="assets/img/shared/kac-emblem.svg" alt="" width="28" height="20"><span>Kingdom Alignment Church</span></div>
+            <nav class="adm-mail__folders" data-adm-folders></nav>
+            <div class="adm-mail__tools">
+              <button class="adm-btn" type="button" data-adm-inbox-refresh>Refresh</button>
+              <button class="adm-btn" type="button" data-adm-inbox-export>Export CSV</button>
+            </div>
+          </aside>
+          <div class="adm-mail__list">
+            <header class="adm-mail__head">
+              <h1 data-adm-folder-title>Inbox</h1>
+              <div class="adm-mail__seg" role="group" aria-label="Show" data-adm-readfilter>
+                <button type="button" data-rf="all" class="is-active">All mail</button>
+                <button type="button" data-rf="unread">Unread</button>
+              </div>
+            </header>
+            <label class="adm-mail__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search" aria-label="Search messages" data-adm-search></label>
+            <div class="adm-mail__items" data-adm-inbox></div>
           </div>
-        </header>
-        <div class="adm-stats" data-adm-stats></div>
-        <div class="adm-chips" data-adm-filters></div>
-        <div class="adm-grid adm-grid--inbox">
-          <div class="adm-col adm-col--5"><div class="adm-inbox" data-adm-inbox></div></div>
-          <div class="adm-col adm-col--7 adm-sticky"><div class="adm-card adm-detail" data-adm-detail></div></div>
+          <div class="adm-mail__read" data-adm-detail></div>
         </div>
       </section>
 

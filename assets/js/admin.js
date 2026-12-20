@@ -418,86 +418,191 @@
   /* ---------------- Inbox ---------------- */
   let items = [];
   let filter = "all";
-  const lastSeen = () => Number(localStorage.getItem("kac_admin_seen") || 0);
+  let readFilter = "all";
+  let query = "";
+  let current = "";
+  /* Read state lives in this browser: messages from before the first visit count as read. */
+  const baseline = () => Number(localStorage.getItem("kac_admin_seen") || 0);
+  if (!localStorage.getItem("kac_admin_seen")) localStorage.setItem("kac_admin_seen", String(Date.now()));
+  const readMap = () => { try { return JSON.parse(localStorage.getItem("kac_admin_read") || "{}"); } catch { return {}; } };
+  const setRead = (id, v) => {
+    const m = readMap(); m[id] = v ? 1 : 0;
+    const ids = Object.keys(m); if (ids.length > 3000) ids.slice(0, ids.length - 3000).forEach((k) => delete m[k]);
+    localStorage.setItem("kac_admin_read", JSON.stringify(m));
+  };
+  const isUnread = (x) => { const m = readMap(); return x.id in m ? m[x.id] === 0 : x.t > baseline(); };
+
+  const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const FICON = {
+    all: SVG('<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>'),
+    "prayer-request": SVG('<path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6.1 5 5 0 0 1 21.3 12c-2.3 4.6-9.3 9-9.3 9z"/>'),
+    testimony: SVG('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'),
+    "contact-message": SVG('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
+    "im-new": SVG('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>'),
+    serve: SVG('<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0"/>'),
+    "school-enroll": SVG('<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'),
+    newsletter: SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+    "momo-gift": SVG('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4.5 9 8 12 8zm0 0s1.5-5 4.5-3.5S15 8 12 8z"/>'),
+  };
+  const TICON = {
+    unread: SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+    trash: SVG('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+    reply: SVG('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/>'),
+    wa: SVG('<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-.8.8a4 4 0 0 1-2-2l.8-.8-1-2z"/>'),
+    page: SVG('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+  };
+  const PRIMARY = ["all", "prayer-request", "testimony", "contact-message"];
 
   async function loadInbox(quiet) {
     try {
       items = (await api("/api/admin/submissions")).items || [];
     } catch (ex) { if (!quiet) toast(ex.message, true); return; }
-    const unseen = items.filter((x) => x.t > lastSeen()).length;
+    updateBadge();
+    if (section === "inbox") renderInbox();
+  }
+  function updateBadge() {
+    const n = items.filter(isUnread).length;
     const badge = $("[data-adm-inbox-count]");
-    badge.textContent = unseen; badge.hidden = !unseen;
-    if (section === "inbox") {
-      renderInbox();
-      localStorage.setItem("kac_admin_seen", String(Date.now()));
-      badge.hidden = true;
-    }
+    badge.textContent = n; badge.hidden = !n;
   }
 
-  let current = "";
-  const whoOf = (x) => { const f = x.fields || {}; return f.Anonymous === "Yes" ? "Anonymous" : (f.Name || f["First Name"] || f.Email || "Someone"); };
+  const whoOf = (x) => { const f = x.fields || {}; return f.Anonymous === "Yes" ? "Anonymous" : (f.Name || [f["First Name"], f["Last Name"]].filter(Boolean).join(" ") || f["Full Name"] || f.Email || "Someone"); };
   const mainOf = (x) => { const f = x.fields || {}; return f.Request || f.Testimony || f.Message || f["What It Is For"] || Object.values(f).find((v) => String(v).length > 20) || ""; };
+  const subjectOf = (x) => { const f = x.fields || {}; return f.Subject || f.Category || f.Course || f.Team || FORMS[x.form] || x.form; };
+  const emailOf = (x) => (x.fields || {}).Email || "";
+  const phoneOf = (x) => { const f = x.fields || {}; return String(f.Phone || f["Phone / WhatsApp"] || f.WhatsApp || ""); };
+  const pageName = (p) => String(p || "").replace(/^\/+/, "").replace(/\.html.*$/, "").replace(/-/g, " ") || "website";
+  const initials = (n) => n === "Anonymous" || n === "Someone" ? "?" : n.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  function ago(t) {
+    const s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 60) return "just now";
+    const m = s / 60, h = m / 60, d = h / 24;
+    if (m < 60) return `${Math.floor(m)} min ago`;
+    if (h < 24) return `${Math.floor(h)} hour${Math.floor(h) > 1 ? "s" : ""} ago`;
+    if (d < 30) return `${Math.floor(d)} day${Math.floor(d) > 1 ? "s" : ""} ago`;
+    return new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+  const visible = () => {
+    const q = query.toLowerCase();
+    return items.filter((x) => (filter === "all" || x.form === filter)
+      && (readFilter === "all" || isUnread(x))
+      && (!q || [whoOf(x), subjectOf(x), ...Object.values(x.fields || {})].join(" ").toLowerCase().includes(q)));
+  };
+
+  function renderFolders() {
+    const counts = items.reduce((a, x) => ((a[x.form] = (a[x.form] || 0) + 1), a), {});
+    const unread = items.filter(isUnread).length;
+    const row = (k) => {
+      const n = k === "all" ? unread : counts[k] || 0;
+      const label = k === "all" ? "Inbox" : (FORMS[k] || k).replace(/(request|message)$/, "$1s").replace(/^Testimony$/, "Testimonies");
+      return `<button type="button" data-filter="${k}" class="${k === filter ? "is-active" : ""}">${FICON[k] || FICON.all}<span>${esc(label)}</span>${n ? `<em>${n}</em>` : ""}</button>`;
+    };
+    $("[data-adm-folders]").innerHTML = PRIMARY.map(row).join("") + '<hr>' + Object.keys(FORMS).filter((k) => !PRIMARY.includes(k)).map(row).join("");
+    $("[data-adm-folder-title]").textContent = filter === "all" ? "Inbox" : $(`[data-adm-folders] [data-filter="${filter}"] span`).textContent;
+  }
 
   function renderInbox() {
-    const counts = items.reduce((a, x) => ((a[x.form] = (a[x.form] || 0) + 1), a), {});
-    const seen = lastSeen();
-    const fresh = items.filter((x) => x.t > seen).length;
-    $("[data-adm-stats]").innerHTML = [
-      ["All Messages", items.length, true], ["New Since Last Visit", fresh],
-      ["Prayer Requests", counts["prayer-request"] || 0], ["Testimonies", counts.testimony || 0],
-    ].map(([l, n, dark]) => `<div class="adm-stat${dark ? " adm-stat--dark" : ""}"><p>${l}</p><strong>${n}</strong></div>`).join("");
-    const forms = Object.keys(FORMS).filter((f) => counts[f]);
-    $("[data-adm-filters]").innerHTML = [["all", `All (${items.length})`], ...forms.map((f) => [f, `${FORMS[f]} (${counts[f]})`])]
-      .map(([k, l]) => `<button type="button" data-filter="${k}" class="${k === filter ? "is-active" : ""}">${esc(l)}</button>`).join("");
-    const shown = items.filter((x) => filter === "all" || x.form === filter);
-    if (!shown.some((x) => x.id === current)) current = shown[0]?.id || "";
-    $("[data-adm-inbox]").innerHTML = shown.map((x) => `<button type="button" class="adm-item${x.id === current ? " is-active" : ""}" data-open="${esc(x.id)}">
-        <span class="adm-item__top"><span class="adm-tag adm-tag--${esc(x.form)}">${esc(FORMS[x.form] || x.form)}</span><span class="adm-item__who">${esc(whoOf(x))}</span>${x.t > seen ? '<span class="adm-badge">New</span>' : ""}</span>
-        <time class="adm-item__time">${fmt(x.t)}</time>
-        <span class="adm-item__preview">${esc(mainOf(x))}</span>
-      </button>`).join("") || '<p class="adm-empty">Nothing here yet. Prayer requests, testimonies and form messages from the website will appear here.</p>';
+    renderFolders();
+    const shown = visible();
+    if (!shown.some((x) => x.id === current)) current = window.innerWidth > 1100 ? shown[0]?.id || "" : "";
+    $("[data-adm-inbox]").innerHTML = shown.map((x) => {
+      const pg = pageName(x.page);
+      return `<button type="button" class="adm-mitem${x.id === current ? " is-active" : ""}" data-open="${esc(x.id)}">
+        <span class="adm-mitem__top"><strong>${esc(whoOf(x))}</strong>${isUnread(x) ? '<i class="adm-mitem__dot" aria-label="Unread"></i>' : ""}<time>${ago(x.t)}</time></span>
+        <span class="adm-mitem__subj">${esc(subjectOf(x))}</span>
+        <span class="adm-mitem__prev">${esc(mainOf(x))}</span>
+        <span class="adm-mitem__tags"><b>${esc(FORMS[x.form] || x.form)}</b>${pg && pg.toLowerCase() !== String(FORMS[x.form] || "").toLowerCase() ? `<span>${esc(pg)}</span>` : ""}</span>
+      </button>`;
+    }).join("") || `<p class="adm-mail__empty">${items.length ? "No messages match." : "Nothing here yet. Prayer requests, testimonies and form messages from the website will appear here."}</p>`;
     renderDetail();
   }
 
   function renderDetail() {
     const box = $("[data-adm-detail]");
     const x = items.find((i) => i.id === current);
-    if (!x) { box.innerHTML = '<p class="adm-empty">Select a message to read it.</p>'; return; }
+    box.classList.toggle("is-open", !!x);
+    if (!x) { box.innerHTML = '<div class="adm-mail__none"><p>Select a message to read it.</p></div>'; return; }
     const f = x.fields || {};
-    const main = mainOf(x);
-    box.innerHTML = `<div class="adm-detail__head">
-        <div><span class="adm-tag adm-tag--${esc(x.form)}">${esc(FORMS[x.form] || x.form)}</span><h2>${esc(whoOf(x))}</h2></div>
-        <time class="adm-hint">${new Date(x.t).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}</time>
+    const main = mainOf(x), who = whoOf(x), email = emailOf(x), phone = phoneOf(x).replace(/\D/g, "");
+    const extra = Object.entries(f).filter(([k, v]) => v !== main && !["Name", "First Name", "Last Name", "Full Name", "Email", "Subject"].includes(k));
+    const both = email && phone;
+    box.innerHTML = `<div class="adm-mail__bar">
+        <button type="button" class="adm-mail__back" data-mail-back aria-label="Back to messages">${SVG('<path d="m15 18-6-6 6-6"/>')}</button>
+        <button type="button" class="adm-ico" data-mail-unread title="Mark as unread" aria-label="Mark as unread">${TICON.unread}</button>
+        <button type="button" class="adm-ico" data-del-item="${esc(x.id)}" title="Delete" aria-label="Delete">${TICON.trash}</button>
+        <span class="adm-mail__sep"></span>
+        ${x.page ? `<a class="adm-ico" href="${esc(x.page)}" target="_blank" rel="noopener" title="Open the page it was sent from" aria-label="Open the page it was sent from">${TICON.page}</a>` : ""}
+        <span class="adm-mail__grow"></span>
+        ${email ? `<a class="adm-ico" href="mailto:${esc(email)}?subject=${encodeURIComponent("Re: " + subjectOf(x))}" title="Reply by email" aria-label="Reply by email">${TICON.reply}</a>` : ""}
+        ${phone ? `<a class="adm-ico" href="https://wa.me/${phone}" target="_blank" rel="noopener" title="Message on WhatsApp" aria-label="Message on WhatsApp">${TICON.wa}</a>` : ""}
       </div>
-      ${main ? `<div class="adm-detail__main">${esc(main)}</div>` : ""}
-      <dl>${Object.entries(f).filter(([, v]) => v !== main).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}<dt>Sent from</dt><dd>${esc(x.page || "")}</dd></dl>
-      <div class="adm-detail__actions">${f.Email ? `<a class="adm-btn adm-btn--dark" href="mailto:${esc(f.Email)}">Reply by Email</a>` : ""}${f.Phone || f["Phone / WhatsApp"] ? `<a class="adm-btn" href="https://wa.me/${esc(String(f.Phone || f["Phone / WhatsApp"]).replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<button class="adm-btn adm-btn--danger" type="button" data-del-item="${esc(x.id)}">Delete</button></div>`;
+      <div class="adm-mail__meta">
+        <span class="adm-mail__av" aria-hidden="true">${esc(initials(who))}</span>
+        <div><strong>${esc(who)}</strong><span>${esc(subjectOf(x))}</span>${email ? `<span><b>Reply-To:</b> ${esc(email)}</span>` : phone ? `<span><b>Phone:</b> ${esc(phoneOf(x))}</span>` : ""}</div>
+        <time>${new Date(x.t).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</time>
+      </div>
+      <div class="adm-mail__body">
+        ${main ? `<p class="adm-mail__text">${esc(main)}</p>` : ""}
+        <dl>${extra.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}<dt>Form</dt><dd>${esc(FORMS[x.form] || x.form)}</dd><dt>Sent from</dt><dd>${esc(x.page || "")}</dd></dl>
+      </div>
+      ${email || phone ? `<form class="adm-mail__reply" data-mail-reply>
+        <textarea name="text" rows="3" placeholder="Reply ${esc(who === "Anonymous" ? "" : who.split(" ")[0])}..."></textarea>
+        <div class="adm-mail__reply-row">
+          ${both ? `<label class="adm-switch"><input type="checkbox" name="wa"><span></span>Send on WhatsApp</label>` : `<span class="adm-hint">Opens ${email ? "your email app" : "WhatsApp"} with your reply.</span>`}
+          <button class="adm-btn adm-btn--dark" type="submit">Send</button>
+        </div>
+      </form>` : `<p class="adm-mail__noreply">No email or phone number was given, so this can’t be answered directly.</p>`}`;
   }
 
-  $("[data-adm-filters]").addEventListener("click", (e) => {
+  $("[data-adm-folders]").addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter]"); if (!b) return;
-    filter = b.dataset.filter; renderInbox();
+    filter = b.dataset.filter; current = ""; renderInbox();
   });
+  $("[data-adm-readfilter]").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rf]"); if (!b) return;
+    readFilter = b.dataset.rf;
+    $$("[data-rf]").forEach((i) => i.classList.toggle("is-active", i === b));
+    renderInbox();
+  });
+  $("[data-adm-search]").addEventListener("input", (e) => { query = e.target.value.trim(); renderInbox(); });
   $("[data-adm-inbox]").addEventListener("click", (e) => {
     const b = e.target.closest("[data-open]"); if (!b) return;
     current = b.dataset.open;
-    $$(".adm-item", e.currentTarget).forEach((i) => i.classList.toggle("is-active", i === b));
-    renderDetail();
-    if (window.innerWidth <= 1100) $("[data-adm-detail]").scrollIntoView({ behavior: "smooth", block: "start" });
+    setRead(current, true); updateBadge();
+    renderInbox();
+    if (window.innerWidth <= 1100) window.scrollTo(0, 0);
   });
   $("[data-adm-detail]").addEventListener("click", async (e) => {
+    if (e.target.closest("[data-mail-back]")) { current = ""; renderInbox(); return; }
+    if (e.target.closest("[data-mail-unread]")) {
+      setRead(current, false); updateBadge();
+      const keep = current; current = ""; renderFolders();
+      $$(".adm-mitem").forEach((i) => { if (i.dataset.open === keep) { i.classList.remove("is-active"); if (!i.querySelector(".adm-mitem__dot")) i.querySelector("strong").insertAdjacentHTML("afterend", '<i class="adm-mitem__dot" aria-label="Unread"></i>'); } });
+      renderDetail(); toast("Marked as unread.");
+      return;
+    }
     const b = e.target.closest("[data-del-item]"); if (!b) return;
-    if (!confirm("Delete this submission? This cannot be undone.")) return;
+    if (!confirm("Delete this message? This cannot be undone.")) return;
     try {
       await api(`/api/admin/submissions?id=${encodeURIComponent(b.dataset.delItem)}`, { method: "DELETE" });
       items = items.filter((x) => x.id !== b.dataset.delItem);
       current = "";
-      renderInbox(); toast("Deleted.");
+      updateBadge(); renderInbox(); toast("Deleted.");
     } catch (ex) { toast(ex.message, true); }
   });
-  $("[data-adm-inbox-refresh]").addEventListener("click", () => loadInbox());
+  $("[data-adm-detail]").addEventListener("submit", (e) => {
+    const form = e.target.closest("[data-mail-reply]"); if (!form) return;
+    e.preventDefault();
+    const x = items.find((i) => i.id === current); if (!x) return;
+    const text = form.text.value.trim();
+    const email = emailOf(x), phone = phoneOf(x).replace(/\D/g, "");
+    const useWa = phone && (!email || (form.wa && form.wa.checked));
+    if (useWa) window.open(`https://wa.me/${phone}${text ? `?text=${encodeURIComponent(text)}` : ""}`, "_blank", "noopener");
+    else location.href = `mailto:${email}?subject=${encodeURIComponent("Re: " + subjectOf(x))}${text ? `&body=${encodeURIComponent(text)}` : ""}`;
+  });
+  $("[data-adm-inbox-refresh]").addEventListener("click", () => loadInbox().then(() => toast("Inbox updated.")));
   $("[data-adm-inbox-export]").addEventListener("click", () => {
-    const shown = items.filter((x) => filter === "all" || x.form === filter);
+    const shown = visible();
     const keys = [...new Set(shown.flatMap((x) => Object.keys(x.fields || {})))];
     const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const rows = [["Date", "Form", "Page", ...keys].map(cell).join(",")]

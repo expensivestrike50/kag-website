@@ -221,6 +221,7 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 }
 
 /* Cream header on these pages */
+.page-index .site-header,
 .page-media .site-header,
 .page-locations .site-header,
 .page-give .site-header,
@@ -228,3 +229,5 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 .page-events .site-header,
 .page-who-we-are .site-header,
 .page-worship-and-word .site-header { background: var(--cream); }
+.page-index .site-nav a { color: var(--ink); }
+.page-index .site-nav a:hover { opacity: .7; }

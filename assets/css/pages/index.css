@@ -202,6 +202,7 @@
 .hm-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 a.hm-card:hover .hm-card__img { transform: scale(1.04); }
 .hm-card--store .hm-card__img { object-position: 50% 39.7%; }
+.hm-card--about .hm-card__img { object-position: 51% 50%; }
 .hm-card--music .hm-card__img { object-position: 50% 3%; transform: scale(1.031); }
 .hm-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
 .hm-card__shade--deep { background: linear-gradient(180deg, rgba(13,5,26,.15) 0%, rgba(13,5,26,.35) 45%, rgba(13,5,26,.8) 100%); }

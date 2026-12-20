@@ -460,3 +460,6 @@ a.hm-card:hover .hm-card__img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) {
   .hm-react, .hm-live img, .hm-live-card__live img { animation: none; }
 }
+
+/* No live event: chat previews blurred, frame kept */
+.hm-chat__msgs, .hm-side__msgs { filter: blur(4px); user-select: none; pointer-events: none; }

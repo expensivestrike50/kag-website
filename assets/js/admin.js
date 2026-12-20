@@ -73,11 +73,12 @@
     $$("[data-adm-sec]").forEach((s) => { s.hidden = s.dataset.admSec !== name; });
     $("[data-adm-save]").hidden = !["live", "notes", "schedule"].includes(name);
     history.replaceState(null, "", `#${name}`);
-    if (name === "chat") pollChat();
+    if (name === "chat" || name === "live") pollChat();
     if (name === "inbox") loadInbox();
     window.scrollTo(0, 0);
   }
   $$("[data-adm-nav]").forEach((b) => b.addEventListener("click", () => go(b.dataset.admNav)));
+  $$("[data-adm-goto]").forEach((b) => b.addEventListener("click", () => go(b.dataset.admGoto)));
 
   /* ---------------- Live settings ---------------- */
   let cfg = {};
@@ -107,7 +108,9 @@
     cfg = { ...structuredClone(DEFAULTS), ...c, notes: { ...DEFAULTS.notes, ...(c.notes || {}) } };
     savedJson = JSON.stringify(cfg);
     fillForm();
+    navLive();
   }
+  function navLive() { $("[data-adm-nav-live]").hidden = !(cfg.status === "live" && youtubeId(cfg.youtube)); }
 
   function fillForm() {
     $$("[data-cfg]").forEach((el) => {
@@ -119,6 +122,7 @@
     renderSchedule();
     updateStatus();
     updateYt();
+    updatePreviews();
     markDirty();
   }
 
@@ -127,6 +131,7 @@
       set(el.dataset.cfg, el.type === "radio" ? el.value : el.value);
       if (el.dataset.cfg === "youtube") updateYt();
       if (el.dataset.cfg === "status") updateStatus();
+      updatePreviews();
       markDirty();
     });
   });
@@ -147,6 +152,50 @@
       $("[data-adm-yt-id]").textContent = id;
       $("[data-adm-yt-open]").href = `https://www.youtube.com/watch?v=${id}`;
     }
+  }
+
+  /* Live previews: what viewers see, notes tab, coming up */
+  function updatePreviews() {
+    const id = youtubeId(cfg.youtube);
+    const live = cfg.status === "live";
+    const box = $("[data-adm-preview]");
+    box.classList.toggle("is-live", live);
+    box.classList.toggle("is-off", !live);
+    $("[data-adm-preview-img]").src = live && id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "assets/img/pages/attend-online/stage.jpg";
+    $("[data-adm-preview-badge]").textContent = live ? "Live" : "Off Air";
+    $("[data-adm-preview-off]").hidden = live;
+    $("[data-adm-preview-eyebrow]").textContent = cfg.eyebrow || "Prophetic Worship";
+    $("[data-adm-preview-headline]").textContent = cfg.headline || "Carrying Heaven’s Presence.";
+    $("[data-adm-preview-title]").textContent = [cfg.title || "Sunday Service", cfg.location].filter(Boolean).join(" · ");
+    const n = cfg.notes || {};
+    const pts = (n.points || []).map((x) => x.trim()).filter(Boolean);
+    $("[data-adm-notes-preview]").innerHTML = (n.title || pts.length)
+      ? `<h3>${esc(n.title || "Today’s Message")}</h3><p class="adm-notes-prev__meta">${esc([n.speaker, n.scripture].filter(Boolean).join(" · "))}</p>
+         ${pts.length ? `<ol>${pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : '<p class="adm-notes-prev__empty" style="margin-top:18px">Key points will appear here.</p>'}`
+      : '<p class="adm-notes-prev__empty">No notes yet. Viewers see “Notes will appear here during the service”.</p>';
+    renderUpcoming();
+  }
+
+  function renderUpcoming() {
+    const now = new Date();
+    const out = [];
+    (cfg.recurring || []).forEach((r) => {
+      if (!r.name || !r.time) return;
+      const [h, m] = String(r.time).split(":").map(Number);
+      for (let i = 0; i < 8; i++) {
+        const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, h, m));
+        const day = DAYS[d.getUTCDay()][0];
+        if ((r.days === "daily" || (Array.isArray(r.days) && r.days.includes(day))) && d > now) out.push({ name: r.name, where: r.where, start: d });
+      }
+    });
+    (cfg.events || []).forEach((e) => { const d = new Date(e.start); if (e.name && !isNaN(d) && d > now) out.push({ name: e.name, where: e.where, start: d, special: true }); });
+    out.sort((a, b) => a.start - b.start);
+    const opt = { timeZone: "UTC" };
+    $("[data-adm-upcoming]").innerHTML = out.slice(0, 7).map((x) => `<li>
+        <span class="adm-chip"><b>${x.start.toLocaleDateString("en-GB", { ...opt, month: "short" })}</b><strong>${x.start.getUTCDate()}</strong></span>
+        <div><p>${esc(x.name)}${x.special ? ' <span class="adm-tag" style="display:inline;margin-left:4px">Special</span>' : ""}</p>
+        <span>${x.start.toLocaleDateString("en-GB", { ...opt, weekday: "long" })}, ${x.start.toLocaleTimeString("en-GB", { ...opt, hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase()} GMT${x.where ? ` · ${esc(x.where)}` : ""}</span></div>
+      </li>`).join("") || '<li class="adm-hint">Nothing scheduled. The live boxes will show “No Live Event”.</li>';
   }
 
   const saveBar = $("[data-adm-save]");
@@ -176,6 +225,7 @@
       cfg = out;
       savedJson = JSON.stringify(cfg);
       fillForm();
+      navLive();
       toast(cfg.status === "live" ? "Published. The website is now LIVE." : "Published.");
     } catch (ex) {
       toast(ex.message, true);
@@ -193,10 +243,10 @@
         <button class="adm-icon" type="button" data-move="-1" data-i="${i}" aria-label="Move up" ${i === 0 ? "disabled" : ""}>${ICON.up}</button>
         <button class="adm-icon" type="button" data-move="1" data-i="${i}" aria-label="Move down" ${i === pts.length - 1 ? "disabled" : ""}>${ICON.down}</button>
         <button class="adm-icon adm-icon--danger" type="button" data-del="${i}" aria-label="Delete point">${ICON.del}</button>
-      </li>`).join("") || '<li class="adm-hint" style="background:none;padding:0">No points yet.</li>';
+      </li>`).join("") || '<li class="adm-hint adm-points__empty" style="background:none;padding:0">No points yet.</li>';
   }
   pointsEl.addEventListener("input", (e) => {
-    if (e.target.matches("textarea")) { cfg.notes.points[e.target.dataset.i] = e.target.value; markDirty(); }
+    if (e.target.matches("textarea")) { cfg.notes.points[e.target.dataset.i] = e.target.value; updatePreviews(); markDirty(); }
   });
   pointsEl.addEventListener("click", (e) => {
     const b = e.target.closest("button");
@@ -205,7 +255,7 @@
     const i = Number(b.dataset.i ?? b.dataset.del);
     if (b.dataset.del !== undefined) pts.splice(i, 1);
     else { const j = i + Number(b.dataset.move); [pts[i], pts[j]] = [pts[j], pts[i]]; }
-    renderPoints(); markDirty();
+    renderPoints(); updatePreviews(); markDirty();
   });
   $("[data-adm-point-form]").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -213,7 +263,7 @@
     if (!v) return;
     cfg.notes.points.push(v);
     e.target.reset();
-    renderPoints(); markDirty();
+    renderPoints(); updatePreviews(); markDirty();
   });
   $("[data-adm-clear-notes]").addEventListener("click", () => {
     if (!confirm("Clear the message title, scripture and all key points?")) return;
@@ -254,33 +304,35 @@
       const days = $$("[data-day]", row).filter((c) => c.checked).map((c) => c.dataset.day);
       r.days = days.length === 7 ? "daily" : days;
     }
+    renderUpcoming();
     markDirty();
   });
   evEl.addEventListener("input", (e) => {
     const row = e.target.closest(".adm-row"); if (!row || !e.target.dataset.k) return;
     const ev = cfg.events[row.dataset.i];
     ev[e.target.dataset.k] = e.target.dataset.k === "start" ? (e.target.value ? `${e.target.value}:00Z` : "") : e.target.value;
+    renderUpcoming();
     markDirty();
   });
   [recEl, evEl].forEach((box) => box.addEventListener("click", (e) => {
     if (!e.target.closest("[data-del]")) return;
     const list = box === recEl ? cfg.recurring : cfg.events;
     list.splice(e.target.closest(".adm-row").dataset.i, 1);
-    renderSchedule(); markDirty();
+    renderSchedule(); updatePreviews(); markDirty();
   }));
   $("[data-adm-add-recurring]").addEventListener("click", () => {
     (cfg.recurring ||= []).push({ name: "", days: ["sun"], time: "10:00", where: "" });
-    renderSchedule(); markDirty();
+    renderSchedule(); updatePreviews(); markDirty();
     $$("input[data-k=name]", recEl).pop().focus();
   });
   $("[data-adm-add-event]").addEventListener("click", () => {
     (cfg.events ||= []).push({ name: "", start: "", where: "" });
-    renderSchedule(); markDirty();
+    renderSchedule(); updatePreviews(); markDirty();
     $$("input[data-k=name]", evEl).pop().focus();
   });
 
-  /* ---------------- Chat ---------------- */
-  const chatList = $("[data-adm-chat-list]");
+  /* ---------------- Chat (full page + mini panel on Live Service) ---------------- */
+  const chatLists = $$("[data-adm-chat-list]");
   const savedCfg = () => JSON.parse(savedJson || "{}");
   const chatRoom = () => { const c = savedCfg(); const id = youtubeId(c.youtube); return c.status === "live" && id ? id : "lobby"; };
   let chatTimer;
@@ -288,44 +340,56 @@
 
   async function pollChat() {
     clearTimeout(chatTimer);
-    if (section !== "chat") return;
+    if (section !== "chat" && section !== "live") return;
     const room = chatRoom();
-    $("[data-adm-room]").textContent = room === "lobby" ? "Off air chat (lobby)" : `Chat for video ${room}`;
+    $("[data-adm-room]").textContent = room === "lobby"
+      ? "You are off air, so this is the lobby chat. When you go live, each stream gets its own fresh chat."
+      : `Showing the chat for the stream that is live now (video ${room}).`;
+    let html;
     try {
       const d = await api(`/api/live/chat?room=${encodeURIComponent(room)}&t=${Date.now()}`);
-      const near = chatList.scrollHeight - chatList.scrollTop - chatList.clientHeight < 80;
       const gone = new Set(d.deleted || []);
       const msgs = (d.messages || []).filter((m) => !gone.has(m.id));
-      chatList.innerHTML = msgs.map((m) => `<li>
+      html = msgs.map((m) => `<li>
           <span class="adm-chat__av ${m.host ? "is-host" : ""}">${esc((m.name || "?").charAt(0).toUpperCase())}</span>
           <div class="adm-chat__body"><strong>${esc(m.name)}</strong>${m.host ? '<span class="adm-tag">Host</span> ' : ""}<time>${fmt(m.t)}</time>
             <p>${m.type === "join" ? "<em>joined</em>" : esc(m.text)}</p></div>
           <button class="adm-icon adm-icon--danger" type="button" data-del-msg="${esc(m.id)}" aria-label="Delete message">${ICON.del}</button>
         </li>`).join("") || '<li class="adm-chat__empty">No messages yet.</li>';
-      if (near) chatList.scrollTop = chatList.scrollHeight;
     } catch (ex) {
-      chatList.innerHTML = `<li class="adm-chat__empty">${esc(ex.message)}</li>`;
+      html = `<li class="adm-chat__empty">${esc(ex.message)}</li>`;
     }
+    chatLists.forEach((list) => {
+      const near = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+      list.innerHTML = html;
+      if (near) list.scrollTop = list.scrollHeight;
+    });
     chatTimer = setTimeout(pollChat, 3000);
   }
-  chatList.addEventListener("click", async (e) => {
+  chatLists.forEach((list) => list.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-del-msg]");
     if (!b) return;
     try {
       await api(`/api/live/chat?room=${encodeURIComponent(chatRoom())}&id=${encodeURIComponent(b.dataset.delMsg)}`, { method: "DELETE" });
-      b.closest("li").remove();
+      $$(`[data-del-msg="${CSS.escape(b.dataset.delMsg)}"]`).forEach((x) => x.closest("li").remove());
       toast("Message deleted.");
     } catch (ex) { toast(ex.message, true); }
-  });
-  $("[data-adm-chat-form]").addEventListener("submit", async (e) => {
+  }));
+  async function sendHost(text) {
+    await api("/api/live/chat", { method: "POST", body: JSON.stringify({ room: chatRoom(), text }) });
+    pollChat();
+  }
+  $$("[data-adm-chat-form]").forEach((form) => form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const text = e.target.text.value.trim();
+    const text = form.text.value.trim();
     if (!text) return;
-    try {
-      await api("/api/live/chat", { method: "POST", body: JSON.stringify({ room: chatRoom(), text }) });
-      e.target.reset();
-      pollChat();
-    } catch (ex) { toast(ex.message, true); }
+    try { await sendHost(text); form.reset(); } catch (ex) { toast(ex.message, true); }
+  }));
+  $("[data-adm-quick]").addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    b.disabled = true;
+    try { await sendHost(b.textContent.trim()); toast("Sent to the chat."); } catch (ex) { toast(ex.message, true); }
+    b.disabled = false;
   });
 
   /* ---------------- Inbox ---------------- */
@@ -347,42 +411,64 @@
     }
   }
 
+  let current = "";
+  const whoOf = (x) => { const f = x.fields || {}; return f.Anonymous === "Yes" ? "Anonymous" : (f.Name || f["First Name"] || f.Email || "Someone"); };
+  const mainOf = (x) => { const f = x.fields || {}; return f.Request || f.Testimony || f.Message || f["What It Is For"] || Object.values(f).find((v) => String(v).length > 20) || ""; };
+
   function renderInbox() {
     const counts = items.reduce((a, x) => ((a[x.form] = (a[x.form] || 0) + 1), a), {});
+    const seen = lastSeen();
+    const fresh = items.filter((x) => x.t > seen).length;
+    $("[data-adm-stats]").innerHTML = [
+      ["All Messages", items.length, true], ["New Since Last Visit", fresh],
+      ["Prayer Requests", counts["prayer-request"] || 0], ["Testimonies", counts.testimony || 0],
+    ].map(([l, n, dark]) => `<div class="adm-stat${dark ? " adm-stat--dark" : ""}"><p>${l}</p><strong>${n}</strong></div>`).join("");
     const forms = Object.keys(FORMS).filter((f) => counts[f]);
     $("[data-adm-filters]").innerHTML = [["all", `All (${items.length})`], ...forms.map((f) => [f, `${FORMS[f]} (${counts[f]})`])]
       .map(([k, l]) => `<button type="button" data-filter="${k}" class="${k === filter ? "is-active" : ""}">${esc(l)}</button>`).join("");
     const shown = items.filter((x) => filter === "all" || x.form === filter);
-    const seen = lastSeen();
-    $("[data-adm-inbox]").innerHTML = shown.map((x) => {
-      const f = x.fields || {};
-      const who = f.Name || f["First Name"] || f.Email || "Someone";
-      const main = f.Request || f.Testimony || f.Message || f["What It Is For"] || Object.values(f).find((v) => String(v).length > 20) || "";
-      const anon = f.Anonymous === "Yes";
-      return `<details class="adm-item">
-        <summary>
-          <span class="adm-tag adm-tag--${esc(x.form)}">${esc(FORMS[x.form] || x.form)}</span>
-          <span class="adm-item__who">${esc(anon ? "Anonymous" : who)}${x.t > seen ? ' <span class="adm-badge">New</span>' : ""}</span>
-          <span class="adm-item__preview">${esc(main)}</span>
-          <time class="adm-item__time">${fmt(x.t)}</time>
-        </summary>
-        <div class="adm-item__body">
-          <dl>${Object.entries(f).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}<dt>Page</dt><dd>${esc(x.page || "")}</dd></dl>
-          <div class="adm-item__actions">${f.Email ? `<a class="adm-link" href="mailto:${esc(f.Email)}">Reply by email</a>` : ""}<button class="adm-link" type="button" data-del-item="${esc(x.id)}">Delete</button></div>
-        </div>
-      </details>`;
-    }).join("") || '<p class="adm-empty">Nothing here yet. Prayer requests, testimonies and form messages from the website will appear here.</p>';
+    if (!shown.some((x) => x.id === current)) current = shown[0]?.id || "";
+    $("[data-adm-inbox]").innerHTML = shown.map((x) => `<button type="button" class="adm-item${x.id === current ? " is-active" : ""}" data-open="${esc(x.id)}">
+        <span class="adm-item__top"><span class="adm-tag adm-tag--${esc(x.form)}">${esc(FORMS[x.form] || x.form)}</span><span class="adm-item__who">${esc(whoOf(x))}</span>${x.t > seen ? '<span class="adm-badge">New</span>' : ""}</span>
+        <time class="adm-item__time">${fmt(x.t)}</time>
+        <span class="adm-item__preview">${esc(mainOf(x))}</span>
+      </button>`).join("") || '<p class="adm-empty">Nothing here yet. Prayer requests, testimonies and form messages from the website will appear here.</p>';
+    renderDetail();
   }
+
+  function renderDetail() {
+    const box = $("[data-adm-detail]");
+    const x = items.find((i) => i.id === current);
+    if (!x) { box.innerHTML = '<p class="adm-empty">Select a message to read it.</p>'; return; }
+    const f = x.fields || {};
+    const main = mainOf(x);
+    box.innerHTML = `<div class="adm-detail__head">
+        <div><span class="adm-tag adm-tag--${esc(x.form)}">${esc(FORMS[x.form] || x.form)}</span><h2>${esc(whoOf(x))}</h2></div>
+        <time class="adm-hint">${new Date(x.t).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}</time>
+      </div>
+      ${main ? `<div class="adm-detail__main">${esc(main)}</div>` : ""}
+      <dl>${Object.entries(f).filter(([, v]) => v !== main).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}<dt>Sent from</dt><dd>${esc(x.page || "")}</dd></dl>
+      <div class="adm-detail__actions">${f.Email ? `<a class="adm-btn adm-btn--dark" href="mailto:${esc(f.Email)}">Reply by Email</a>` : ""}${f.Phone || f["Phone / WhatsApp"] ? `<a class="adm-btn" href="https://wa.me/${esc(String(f.Phone || f["Phone / WhatsApp"]).replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<button class="adm-btn adm-btn--danger" type="button" data-del-item="${esc(x.id)}">Delete</button></div>`;
+  }
+
   $("[data-adm-filters]").addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter]"); if (!b) return;
     filter = b.dataset.filter; renderInbox();
   });
-  $("[data-adm-inbox]").addEventListener("click", async (e) => {
+  $("[data-adm-inbox]").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open]"); if (!b) return;
+    current = b.dataset.open;
+    $$(".adm-item", e.currentTarget).forEach((i) => i.classList.toggle("is-active", i === b));
+    renderDetail();
+    if (window.innerWidth <= 1100) $("[data-adm-detail]").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("[data-adm-detail]").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-del-item]"); if (!b) return;
     if (!confirm("Delete this submission? This cannot be undone.")) return;
     try {
       await api(`/api/admin/submissions?id=${encodeURIComponent(b.dataset.delItem)}`, { method: "DELETE" });
       items = items.filter((x) => x.id !== b.dataset.delItem);
+      current = "";
       renderInbox(); toast("Deleted.");
     } catch (ex) { toast(ex.message, true); }
   });

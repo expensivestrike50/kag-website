@@ -90,7 +90,7 @@
       return;
     }
     el.pages.innerHTML = pages.map((p) => `<article class="ke-page">
-        <div class="ke-page__top"><span class="ke-page__icon" aria-hidden="true">${p.slug === "index" ? "⌂" : esc(p.title.charAt(0))}</span>${p.cms ? '<span class="adm-tag">Made in editor</span>' : ""}${p.locked ? '<span class="adm-tag adm-tag--testimony">App page</span>' : ""}</div>
+        <div class="ke-page__top"><span class="ke-page__icon" aria-hidden="true">${p.slug === "index" ? "⌂" : esc(p.title.charAt(0))}</span>${p.cms ? '<span class="adm-tag">Made in editor</span>' : ""}${p.locked ? '<span class="adm-tag adm-tag--app">App page</span>' : ""}</div>
         <h3>${esc(p.slug === "index" ? "Home" : p.title)}</h3>
         <p class="adm-hint">/${esc(p.slug)}.html</p>
         <div class="ke-page__actions">${p.locked ? '<span class="adm-hint">Edited in Live Service</span>' : `<button class="adm-btn adm-btn--dark" type="button" data-ke-edit="${esc(p.slug)}">Edit Page</button>`}<a class="adm-link" href="${esc(p.slug)}.html" target="_blank" rel="noopener">View</a></div>

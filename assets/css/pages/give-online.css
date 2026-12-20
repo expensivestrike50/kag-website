@@ -41,7 +41,6 @@
 .go-funds { display: flex; flex-direction: column; gap: 8px; }
 .go-fund { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border: 1px solid #E2DCD3; border-radius: 12px; background: var(--white); text-align: left; transition: background-color .15s, border-color .15s; }
 .go-fund:hover { border-color: #BDB6AC; }
-.go-fund.is-active { padding: 13.5px 15.5px; border: 1.5px solid #121212; background: var(--cream); }
 .go-fund__radio { flex: 0 0 20px; width: 20px; height: 20px; }
 .go-fund__radio .on { display: none; }
 .go-fund.is-active .go-fund__radio .on { display: block; }

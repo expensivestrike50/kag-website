@@ -20,8 +20,10 @@
 
   /* ---- Current page in nav ---- */
   const here = location.pathname.split("/").pop() || "index.html";
+  /* Sub-pages that belong under a main menu item */
+  const parent = { "give-online.html": "give.html" }[here] || here;
   document.querySelectorAll(".site-nav a").forEach((a) => {
-    if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
+    if (a.getAttribute("href") === parent) a.setAttribute("aria-current", "page");
   });
 
   /* ---- Square-grid corner pattern ----

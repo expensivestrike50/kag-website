@@ -201,8 +201,10 @@ body.page-admin { background: var(--cream); color: var(--ink); }
 .adm-detail .adm-empty { margin: auto 0; border: 0; }
 
 /* Save bar + toast */
-.adm-save { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: flex-end; gap: 20px; padding: 14px var(--pad); background: rgba(255, 255, 255, .95); border-top: 1px solid rgba(18,18,18,.06); backdrop-filter: blur(8px); }
-.adm-save p { font-size: 15px; font-weight: 600; color: var(--grey-2); }
+.adm-save { position: fixed; left: 50%; bottom: 14px; z-index: 30; display: flex; align-items: center; gap: 14px; padding: 5px 5px 5px 18px; border: 1px solid rgba(18,18,18,.1); border-radius: 999px; background: rgba(255, 255, 255, .96); box-shadow: 0 8px 28px rgba(0,0,0,.12); backdrop-filter: blur(8px); transform: translateX(-50%); white-space: nowrap; }
+.adm-save[hidden] { display: none; }
+.adm-save p { font-size: 13px; font-weight: 600; color: var(--grey-2); }
+.adm-save .adm-btn--lg { height: 34px; padding: 0 16px; font-size: 13px; }
 .adm-save.is-dirty p { color: var(--ink); }
 .adm-save.is-dirty p::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 999px; background: var(--gold); vertical-align: 1px; }
 .adm-toast { position: fixed; left: 50%; bottom: 96px; z-index: 50; transform: translateX(-50%); padding: 12px 22px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 14px; font-weight: 600; box-shadow: var(--shadow-float); }
@@ -234,8 +236,6 @@ body.page-admin { background: var(--cream); color: var(--ink); }
   .adm-seg span { padding: 14px 16px; }
   .adm-detail dl { grid-template-columns: 1fr; gap: 4px; }
   .adm-detail dd { margin-bottom: 8px; }
-  .adm-save { justify-content: space-between; }
-  .adm-save .adm-btn--lg { padding: 12px 22px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .adm-nav__live, .adm-seg .adm-dot { animation: none !important; } }
 .adm-card__head > p.adm-hint { flex-basis: 100%; margin-top: -2px; }
@@ -466,7 +466,7 @@ body.page-admin { background: var(--cream); color: var(--ink); }
 @media (max-width: 600px) { .adm-mail__head { height: auto; padding: 12px 16px; flex-wrap: wrap; } .adm-mail__acct { display: none; } }
 
 /* ---------- Live Service: same three pane layout as the inbox ---------- */
-.adm-mail--live { grid-template-columns: 272px minmax(0, 1fr) minmax(340px, 420px); height: calc(100vh - 81px - 48px - 72px); }
+.adm-mail--live { grid-template-columns: 272px minmax(0, 1fr) minmax(340px, 420px); height: calc(100vh - 81px - 48px - 52px); }
 .adm-mail--live .adm-mail__folders em { padding: 1px 8px; border-radius: 999px; background: #EDEAE5; color: var(--grey-2); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .adm-mail--live .adm-mail__folders em.is-live { background: var(--live); color: var(--white); }
 .adm-mail--live .adm-mail__folders button.is-active em { background: rgba(255,255,255,.16); color: var(--white); }

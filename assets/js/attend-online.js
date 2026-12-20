@@ -103,6 +103,13 @@
     yt.hidden = live && !s.action;
     yt.lastChild.textContent = live && s.action ? s.action : "Watch on YouTube";
     if (c.replay) $("[data-ao-replay]").href = c.replay;
+    if (c.replayText) $("[data-ao-replay]").textContent = c.replayText;
+    if (c.offBadge) $("[data-ao-offair]").textContent = c.offBadge;
+    if (c.offLabel) $(".ao-offline__label").firstChild.textContent = `${c.offLabel.trim()} `;
+    if (c.meta) $(".ao-titlebar__meta").textContent = c.meta;
+    const poster = $(".ao-video__img");
+    poster.dataset.src ||= poster.getAttribute("src");
+    poster.src = c.offImage || poster.dataset.src;
     setLive(live, s);
     document.title = `${live ? "LIVE: " : ""}${c.title || "Watch Live"} | Kingdom Alignment Church`;
     renderNotes(c.notes || {});

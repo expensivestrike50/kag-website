@@ -53,6 +53,12 @@
     const id = live ? `${st.source}:${st.src || st.url}` : "";
     const label = [cfg.title, cfg.location].filter(Boolean).join(" · ");
     cards.forEach((card) => {
+      const ph = card._off.video.querySelector(".hm-live-card__photo");
+      if (!ph) return;
+      ph.dataset.src ||= ph.getAttribute("src");
+      ph.src = cfg.offImage || ph.dataset.src;
+    });
+    cards.forEach((card) => {
       const titleP = card.querySelector(".hm-live-card__titlebar p");
       card.classList.toggle("is-live", live);
       if (live) {

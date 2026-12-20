@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=1797785273">
-  <link rel="stylesheet" href="assets/css/components.css?v=1797785273">
-  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797785273">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797785418">
+  <link rel="stylesheet" href="assets/css/components.css?v=1797785418">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797785418">
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="page-admin">
@@ -126,12 +126,28 @@
               </div>
               <div class="adm-live__block" id="live-offair">
                 <h2>Off Air Screen</h2>
-                <p class="adm-hint">Shown on the player when nothing is streaming.</p>
+                <p class="adm-hint">What viewers see on the Watch Live page when nothing is streaming. The picture is also used in the live boxes on the homepage, Media and Events.</p>
+                <div class="adm-bgpick">
+                  <img data-adm-offimg-thumb src="assets/img/pages/attend-online/stage.jpg" alt="">
+                  <div>
+                    <strong>Background picture</strong>
+                    <p class="adm-hint" data-adm-offimg-note>Using the default stage picture.</p>
+                    <div class="adm-bgpick__btns">
+                      <button class="adm-btn adm-btn--sm" type="button" data-adm-offimg-pick>Upload Picture</button>
+                      <button class="adm-btn adm-btn--sm adm-btn--ghost" type="button" data-adm-offimg-reset hidden>Use Default</button>
+                    </div>
+                  </div>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-adm-offimg-file hidden>
+                </div>
                 <div class="adm-grid2">
                   <label class="adm-field"><span>Small heading</span><input type="text" data-cfg="eyebrow" maxlength="60" placeholder="PROPHETIC WORSHIP"></label>
                   <label class="adm-field"><span>Big heading</span><input type="text" data-cfg="headline" maxlength="80" placeholder="Carrying Heaven’s Presence."></label>
+                  <label class="adm-field"><span>Countdown label</span><input type="text" data-cfg="offLabel" maxlength="40" placeholder="Next live:"></label>
+                  <label class="adm-field"><span>Off air badge</span><input type="text" data-cfg="offBadge" maxlength="20" placeholder="Off air"></label>
+                  <label class="adm-field"><span>Button text</span><input type="text" data-cfg="replayText" maxlength="40" placeholder="Watch the Latest Message"></label>
+                  <label class="adm-field"><span>Button link</span><input type="url" data-cfg="replay" placeholder="https://youtube.com/@bpkaofficial"></label>
                 </div>
-                <label class="adm-field"><span>“Watch the Latest Message” link</span><input type="url" data-cfg="replay" placeholder="https://youtube.com/@bpkaofficial"></label>
+                <label class="adm-field"><span>Line under the player title</span><input type="text" data-cfg="meta" maxlength="120" placeholder="Kingdom Alignment Church · Sundays 10:00 AM GMT · Online daily 5:00 PM GMT"></label>
               </div>
             </div>
           </div>
@@ -383,8 +399,8 @@
 
   <div class="adm-toast" data-adm-toast role="status" hidden></div>
 </div>
-<script src="assets/js/live-source.js?v=1797785273" defer></script>
-<script src="assets/js/admin.js?v=1797785273" defer></script>
-<script src="assets/js/admin-editor.js?v=1797785273" defer></script>
+<script src="assets/js/live-source.js?v=1797785418" defer></script>
+<script src="assets/js/admin.js?v=1797785418" defer></script>
+<script src="assets/js/admin-editor.js?v=1797785418" defer></script>
 </body>
 </html>

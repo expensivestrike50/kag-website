@@ -96,7 +96,7 @@
   /* ---------------- Live settings ---------------- */
   let cfg = {};
   let savedJson = "";
-  const DEFAULTS = { status: "offline", source: "youtube", youtube: "", facebook: "", camera: "", zoom: "", forceaudio: "", title: "", location: "", eyebrow: "", headline: "", replay: "", notes: { title: "", speaker: "", scripture: "", points: [] }, recurring: [], events: [] };
+  const DEFAULTS = { status: "offline", source: "youtube", youtube: "", facebook: "", camera: "", zoom: "", forceaudio: "", offImage: "", offLabel: "", offBadge: "", replayText: "", meta: "", title: "", location: "", eyebrow: "", headline: "", replay: "", notes: { title: "", speaker: "", scripture: "", points: [] }, recurring: [], events: [] };
 
   const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), cfg);
   const set = (path, v) => { const ks = path.split("."); const last = ks.pop(); ks.reduce((o, k) => (o[k] ||= {}), cfg)[last] = v; };
@@ -201,8 +201,11 @@
     const box = $("[data-adm-preview]");
     box.classList.toggle("is-live", live);
     box.classList.toggle("is-off", !live);
-    $("[data-adm-preview-img]").src = live && st && st.thumb ? st.thumb : "assets/img/pages/attend-online/stage.jpg";
-    $("[data-adm-preview-badge]").textContent = live ? (st ? `Live · ${st.name}` : "Live") : "Off Air";
+    $("[data-adm-preview-img]").src = live && st && st.thumb ? st.thumb : (!live && cfg.offImage) || "assets/img/pages/attend-online/stage.jpg";
+    $("[data-adm-preview-badge]").textContent = live ? (st ? `Live · ${st.name}` : "Live") : cfg.offBadge || "Off Air";
+    $("[data-adm-offimg-thumb]").src = cfg.offImage || "assets/img/pages/attend-online/stage.jpg";
+    $("[data-adm-offimg-note]").textContent = cfg.offImage ? "Using your uploaded picture." : "Using the default stage picture.";
+    $("[data-adm-offimg-reset]").hidden = !cfg.offImage;
     $("[data-adm-preview-off]").hidden = live;
     $("[data-adm-preview-eyebrow]").textContent = cfg.eyebrow || "Prophetic Worship";
     $("[data-adm-preview-headline]").textContent = cfg.headline || "Carrying Heaven’s Presence.";
@@ -280,6 +283,42 @@
     }
     $$("[data-adm-publish-head]").forEach((b) => { b.textContent = "Save & Publish"; });
   });
+
+  /* Off air background picture: shrink it in the browser, store it, then save its link with the settings. */
+  const offFile = $("[data-adm-offimg-file]");
+  $("[data-adm-offimg-pick]").addEventListener("click", () => offFile.click());
+  $("[data-adm-offimg-reset]").addEventListener("click", () => { cfg.offImage = ""; updatePreviews(); markDirty(); });
+  offFile.addEventListener("change", async () => {
+    const file = offFile.files[0]; offFile.value = "";
+    if (!file) return;
+    const btn = $("[data-adm-offimg-pick]");
+    btn.disabled = true; btn.textContent = "Uploading…";
+    try {
+      const data = await shrinkImage(file, 1920, 0.82);
+      const { url } = await api("/api/live?img=1", { method: "PUT", body: JSON.stringify({ data }) });
+      cfg.offImage = url;
+      updatePreviews(); markDirty();
+      toast("Picture uploaded. Press Save & Publish to use it.");
+    } catch (ex) { toast(ex.message || "That picture could not be uploaded.", true); }
+    btn.disabled = false; btn.textContent = "Upload Picture";
+  });
+  function shrinkImage(file, max, q) {
+    return new Promise((ok, fail) => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(img.src);
+        let out = c.toDataURL("image/jpeg", q);
+        if (out.length > 880000) out = c.toDataURL("image/jpeg", 0.6);
+        ok(out);
+      };
+      img.onerror = () => fail(new Error("That file is not a picture we can use."));
+      img.src = URL.createObjectURL(file);
+    });
+  }
 
   /* ---------------- Notes ---------------- */
   const pointsEl = $("[data-adm-points]");

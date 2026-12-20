@@ -1,0 +1,23 @@
+{
+  "_help": "Live page settings. status: \"live\" plays the YouTube video; \"offline\" shows the next service. youtube: any YouTube link (watch, live, youtu.be, embed). Times are GMT (Accra). The CMS will edit these same fields.",
+  "status": "offline",
+  "youtube": "",
+  "title": "Sunday Service",
+  "location": "Live from Accra",
+  "eyebrow": "PROPHETIC WORSHIP",
+  "headline": "Carrying Heaven’s Presence.",
+  "replay": "https://youtube.com/@bpkaofficial",
+  "notes": {
+    "title": "",
+    "speaker": "B.P.K.A",
+    "scripture": "",
+    "points": []
+  },
+  "recurring": [
+    { "name": "Daily Live Podcast", "days": "daily", "time": "00:00" },
+    { "name": "Prayer Meeting", "days": "daily", "time": "06:00" },
+    { "name": "Online Service", "days": "daily", "time": "17:00" },
+    { "name": "Sunday Service", "days": ["sun"], "time": "10:00", "where": "In person in Accra and online" }
+  ],
+  "events": []
+}

@@ -59,7 +59,7 @@ width (the Figma frames are 1920 wide, content column 1232) and adapts cleanly t
 Homepage → index.html · Locations → locations.html · Worship & Word → worship-and-word.html · Give → give.html ·
 Who We Are → who-we-are.html · Media → media.html · Our Beliefs → our-beliefs.html · Shop → shop.html ·
 What to Expect → what-to-expect.html · About Missions / Missions → about-missions.html · Listen Now → listen-now.html ·
-Attend Online / Watch Online / Watch Live → attend-online.html (Pray tab → attend-online-pray.html, Schedule tab → attend-online-schedule.html) ·
+Attend Online / Watch Online / Watch Live → attend-online.html (tabs: #pray #schedule #notes #testify; settings in content/live.json or /api/live) ·
 Get Connected → get-connected.html · I’m New → im-new.html · Serve / Start Serving → serve.html · Give Online / Give Now → give-online.html ·
 Contact Us / Prayer request buttons → contact.html · Events / View All Events → events.html · Thank You → thank-you.html ·
 School of Alignment / Enroll → school-of-alignment.html · Menu → the shared header menu (no page).

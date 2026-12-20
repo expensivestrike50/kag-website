@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/attend-online-pray.html", "destination": "/attend-online.html#pray", "permanent": true },
+    { "source": "/attend-online-schedule.html", "destination": "/attend-online.html#schedule", "permanent": true },
+    { "source": "/live", "destination": "/attend-online.html", "permanent": false }
+  ]
+}

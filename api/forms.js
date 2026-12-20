@@ -1,7 +1,9 @@
 /* POST /api/forms
    Body: { form: "contact-message", page: "contact.html", fields: { name: value, ... } }
-   Emails the submission to FORMS_TO_EMAIL. */
+   Saves the submission (kac:submissions in Redis, for the CMS) and emails it to FORMS_TO_EMAIL.
+   Succeeds if either works. */
 import { json, env, sendEmail, fieldsTable, isEmail } from "./_lib.js";
+import { redis, hasRedis } from "./_redis.js";
 
 const FORMS = {
   "contact-message": "Contact message",
@@ -11,6 +13,7 @@ const FORMS = {
   "school-enroll": "School of Alignment enrollment",
   "newsletter": "Email updates sign-up",
   "momo-gift": "MoMo gift note",
+  "testimony": "Testimony",
 };
 
 const label = (k) => k.replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -35,6 +38,15 @@ export async function POST(request) {
   const title = FORMS[form];
   const page = String(input.page || "").slice(0, 80);
 
+  let saved = false;
+  if (hasRedis()) {
+    try {
+      const entry = JSON.stringify({ id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, t: Date.now(), form, page, fields: Object.fromEntries(rows) });
+      await redis([["LPUSH", "kac:submissions", entry], ["LTRIM", "kac:submissions", "0", "4999"]]);
+      saved = true;
+    } catch (err) { console.error("forms save", err.message); }
+  }
+
   try {
     const sent = await sendEmail({
       to: form === "momo-gift" ? env("GIVING_TO_EMAIL") || env("FORMS_TO_EMAIL") : env("FORMS_TO_EMAIL"),
@@ -42,10 +54,11 @@ export async function POST(request) {
       replyTo,
       html: `<p style="font-family:Arial,sans-serif;font-size:16px">New ${title.toLowerCase()} from the website${page ? ` (${page})` : ""}.</p>` + fieldsTable(rows),
     });
-    if (!sent) return json({ error: "Form delivery is not configured yet." }, 503);
+    if (!sent && !saved) return json({ error: "Form delivery is not configured yet." }, 503);
     return json({ ok: true });
   } catch (err) {
     console.error("forms", err.message);
+    if (saved) return json({ ok: true });
     return json({ error: "We couldn't send your message. Please try again." }, 502);
   }
 }

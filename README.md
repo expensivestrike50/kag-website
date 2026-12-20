@@ -79,3 +79,31 @@ The category chips on `media.html` filter the message thumbnails in the browser 
 - Use the same lowercase slug in `data-filter` and `data-category` (`destiny-purpose`, `holy-spirit`, …). Labels can be anything.
 - Keep `<p class="mseries__empty" data-filter-empty hidden>…</p>`; it shows when a category has no messages.
 - `media.html?category=prayer` opens with that category selected. Messages added to the page after it loads are filtered too.
+
+## Watch Live page (attend-online.html)
+
+One page with the video and five tabs: Chat, Pray, Schedule, Notes, Testify (`attend-online.html#pray` etc. open a tab; `/live` redirects here).
+
+**Going live.** The page reads its settings from `GET /api/live` (saved by the CMS) and falls back to `content/live.json`:
+
+| Field | What it does |
+|---|---|
+| `status` | `"live"` plays the YouTube video on the page; `"offline"` shows the next service with a countdown |
+| `youtube` | Any YouTube link (watch, live, youtu.be, embed) or the 11 character video id |
+| `title`, `location`, `eyebrow`, `headline` | Text on the player |
+| `replay` | "Watch the Latest Message" link while off air |
+| `notes` | `title`, `speaker`, `scripture`, `points` (list) for the Notes tab |
+| `recurring` | Regular times in GMT: `{ "name", "days": "daily" or ["sun","wed"], "time": "17:00", "where" }` |
+| `events` | One-off events: `{ "name", "start": "2026-12-31T22:00:00Z", "where" }` |
+
+Open pages check for new settings every 45 seconds, so they switch to the live video without a reload.
+
+**For the CMS:** `PUT /api/live` with header `Authorization: Bearer <ADMIN_TOKEN>` and the whole settings object saves it. Chat messages sent with the same header show a Host badge.
+
+**Storage (needed for chat, viewer count and saving prayer requests/testimonies).** In Vercel: Storage › Upstash for Redis › connect to this project. It adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Add `ADMIN_TOKEN` (a long random password) for the CMS.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET/POST /api/live/chat?room=` | Live chat. Room = the YouTube video id while live, `lobby` otherwise, so each broadcast starts a fresh chat. Name required, links blocked, 5 messages per 10s per person. |
+| `POST /api/live/presence` | Viewer count ("12 watching") |
+| `POST /api/forms` | `prayer-request` and `testimony` are saved to `kac:submissions` (for the CMS) and emailed when Resend is set up |

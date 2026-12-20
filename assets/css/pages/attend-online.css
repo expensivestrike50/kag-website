@@ -1,5 +1,6 @@
-/* Attend Online live player (attend-online, attend-online-pray, attend-online-schedule) */
+/* Watch Live player (attend-online.html): video + Chat / Pray / Schedule / Notes / Testify */
 body { background: #000; color: #fff; }
+.ao [hidden] { display: none !important; }
 
 .ao { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 560px; background: #000; }
 
@@ -103,11 +104,64 @@ a.ao-card:hover { background: #262626; }
 
 /* Tab bar */
 .ao-tabs { flex-shrink: 0; display: flex; align-items: flex-start; background: #0F0F0F; border-top: 1px solid rgba(255,255,255,.08); }
-.ao-tab { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0 12px; font-size: 11px; font-weight: 600; line-height: normal; color: #8C8798; white-space: nowrap; }
-.ao-tab img { width: 18px; height: 18px; }
-a.ao-tab:hover { color: #fff; }
-.ao-tab.is-active { color: #fff; border-top: 3px solid #fff; }
-.ao-tab[aria-disabled="true"] { cursor: default; }
+.ao-tab { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0 12px; border-top: 3px solid transparent; font: inherit; font-size: 11px; font-weight: 600; line-height: normal; color: #8C8798; white-space: nowrap; background: none; cursor: pointer; }
+.ao-tab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ao-tab:hover { color: #fff; }
+.ao-tab.is-active { color: #fff; border-top-color: #fff; }
+.ao-tab.is-active svg { stroke-width: 2.1; }
+.ao-tab:focus-visible { outline: 2px solid var(--lilac); outline-offset: -4px; }
+
+/* Off air / live states */
+.ao-offair { padding: 5px 10px; border-radius: 4px; background: rgba(0,0,0,.6); font-size: 12px; font-weight: 700; line-height: normal; letter-spacing: .04em; }
+.ao-offline { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 14px; }
+.ao-offline__label { font-size: 15px; color: #E8E6EE; }
+.ao-countdown { font-size: 34px; font-weight: 900; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.ao-pill--lg { margin-top: 10px; padding: 12px 22px; font-size: 14px; }
+.ao-video.is-live { padding: 0; background: #000; }
+.ao-video.is-live > .ao-video__img, .ao-video.is-live > .ao-caption { display: none; }
+.ao-video.is-live::after { display: none; }
+.ao-video > .ao-player { position: absolute; inset: 0; z-index: 2; background: #000; }
+.ao-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ao-video > .ao-unmute { position: absolute; z-index: 3; right: 16px; bottom: 64px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.35); cursor: pointer; }
+
+/* Chat extras */
+.ao-send { flex-shrink: 0; height: 40px; padding: 0 18px; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.ao-send:disabled { opacity: .6; cursor: default; }
+.ao-chat-note { flex-shrink: 0; padding: 10px 12px; border-radius: 10px; background: #2A1150; color: #EEE8F6; font-size: 13px; line-height: 1.45; }
+.ao-me { flex-shrink: 0; margin-top: -6px; font-size: 12px; color: #8C8798; }
+.ao-me strong { color: #E8E6EE; }
+.ao-me button { padding: 0; background: none; color: var(--lilac); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.ao-name { flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: #1F1F1F; }
+.ao-name__title { font-size: 14px; font-weight: 700; line-height: 1.4; }
+.ao-name__row { display: flex; gap: 8px; }
+.ao-name__row .ao-chatbar__field { padding-left: 14px; background: #2A2A2A; }
+.ao-name__cancel { align-self: flex-start; padding: 0; background: none; color: #8C8798; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.ao-heart.is-active { transform: scale(1.12); }
+
+/* Forms (Pray, Testify) */
+.ao-form { flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; padding: 18px 16px; border-radius: 14px; background: #1F1F1F; }
+.ao-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #E8E6EE; }
+.ao-field em { font-style: normal; font-weight: 500; color: #8C8798; }
+.ao-field input, .ao-field textarea { width: 100%; padding: 11px 14px; border: 1px solid #333; border-radius: 10px; background: #141414; color: #fff; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.5; resize: vertical; }
+.ao-field input:focus, .ao-field textarea:focus { outline: none; border-color: var(--lilac); }
+.ao-check { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.45; color: #CFCBD8; cursor: pointer; }
+.ao-check input { width: 16px; height: 16px; margin-top: 1px; accent-color: var(--purple); flex-shrink: 0; }
+.ao-submit { padding: 13px 20px; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.ao-submit:disabled { opacity: .6; }
+.ao-form__msg { padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; }
+.ao-form__msg.is-ok { background: rgba(205,176,242,.14); color: #EEE8F6; }
+.ao-form__msg.is-error { background: rgba(229,56,59,.15); color: #FFC9CA; }
+
+/* Schedule extras */
+.ao-sched__day { flex-shrink: 0; margin-top: 8px; font-size: 12px; font-weight: 700; color: #E8E6EE; }
+
+/* Notes */
+.ao-notes__meta { margin-top: -6px; font-size: 13px; font-weight: 600; color: var(--lilac); }
+.ao-notes__list { flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding: 0; margin: 4px 0 0; list-style: none; counter-reset: pt; }
+.ao-notes__list li { counter-increment: pt; position: relative; padding: 14px 14px 14px 52px; border-radius: 12px; background: #1F1F1F; font-size: 15px; line-height: 1.5; color: #F2F0F6; }
+.ao-notes__list li::before { content: counter(pt); position: absolute; left: 14px; top: 13px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--purple); font-size: 12px; font-weight: 700; }
+.ao-empty { flex-shrink: 0; padding: 16px; border: 1px dashed #333; border-radius: 12px; font-size: 14px; line-height: 1.55; color: #A8A3B5; }
+.ao-pill--outline { align-self: flex-start; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
@@ -137,11 +191,25 @@ a.ao-tab:hover { color: #fff; }
   .ao-yt { padding: 13px 20px; }
   .ao-panel { padding: 16px 16px 16px; }
   .ao-panel--chat { height: 480px; }
-  .ao-request { padding: 12px 12px; }
+  .ao-send { height: 44px; }
   .ao-chatbar__field, .ao-heart { height: 44px; }
   .ao-heart { width: 44px; }
 }
+@media (max-width: 1000px) {
+  .ao-video.is-live { aspect-ratio: 16 / 9; }
+  .ao-panel:not(.ao-panel--chat) { min-height: 480px; }
+}
+@media (max-width: 760px) {
+  .ao-countdown { font-size: 26px; }
+  .ao-video:not(.is-live) { aspect-ratio: auto; min-height: 340px; gap: 40px; }
+  .ao-offline__label { font-size: 13px; }
+  .ao-pill--lg { padding: 10px 16px; font-size: 13px; margin-top: 4px; }
+  .ao-video > .ao-unmute { right: 10px; bottom: 52px; padding: 8px 12px; font-size: 12px; }
+}
 @media (max-width: 400px) {
-  .ao-request { font-size: 12px; }
   .ao-tab { font-size: 10px; }
 }
+
+/* While live, the LIVE badge and viewer count sit in the title bar (YouTube shows its own title over the video) */
+.ao-titlebar__text > .ao-badges { margin-bottom: 4px; }
+.ao-titlebar__text > .ao-badges .ao-watching { background: #1F1F1F; }

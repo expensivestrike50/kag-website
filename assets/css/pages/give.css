@@ -150,3 +150,40 @@
   .gv-acc summary { font-size: 18px; padding: 20px 0; }
   .gv-acc details > div { padding-right: 0; font-size: 16px; }
 }
+
+/* ---------- Give Online pop-up ---------- */
+html.pay-lock { overflow: hidden; }
+.pay { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; display: none; }
+.pay[open] { display: grid; place-items: center; padding: 20px; }
+.pay::backdrop { background: rgba(18, 18, 18, .6); backdrop-filter: blur(3px); }
+.pay__box { position: relative; width: min(520px, 100%); max-height: calc(100dvh - 40px); overflow: auto; background: var(--white); color: var(--ink); border-radius: 20px; padding: 36px 32px 32px; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); }
+.pay__close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--cream); font-size: 26px; line-height: 1; color: var(--ink); cursor: pointer; }
+.pay__close:hover { background: #EAE3D9; }
+.pay__title { font-size: 28px; line-height: 1.15; font-weight: 700; margin: 8px 40px 22px 0; }
+.pay__opts { display: grid; gap: 12px; }
+.pay__opt { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; padding: 18px; border: 1.5px solid #E2DCD3; border-radius: 14px; background: var(--white); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s, background .15s; }
+.pay__opt:hover, .pay__opt:focus-visible { border-color: var(--ink); background: #FBF9F6; }
+.pay__ico { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; }
+.pay__ico--card { background: #E9F7F1; color: #0BA4DB; }
+.pay__ico--momo { background: #FFF6D6; color: #8A6A00; }
+.pay__txt { flex: 1; display: grid; gap: 3px; }
+.pay__txt strong { font-size: 17px; }
+.pay__txt span { font-size: 14px; color: var(--grey); line-height: 1.4; }
+.pay__chev { font-size: 28px; color: var(--grey); }
+.pay__back { border: 0; background: none; padding: 0; font: inherit; font-size: 15px; font-weight: 600; color: var(--purple); cursor: pointer; }
+.pay__view[data-pay-view="momo"] .pay__title { margin-top: 12px; }
+.pay__momo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--cream); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+.pay__momo strong { display: block; font-size: 17px; }
+.pay__num { letter-spacing: .02em; }
+.pay__lbl { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); margin-bottom: 4px; }
+.pay__steps { list-style: decimal; margin: 0 0 18px; padding-left: 20px; font-size: 15px; color: var(--grey); line-height: 1.6; }
+.pay__field { display: grid; gap: 6px; margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+.pay__field input, .pay__field textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 1.5px solid #D9D3CA; border-radius: 10px; background: var(--white); color: var(--ink); resize: vertical; }
+.pay__field input:focus, .pay__field textarea:focus { outline: none; border-color: var(--ink); }
+.pay__note { margin-top: 12px; font-size: 13px; color: var(--grey); text-align: center; }
+.pay__note a { color: var(--ink); text-decoration: underline; }
+@media (max-width: 560px) {
+  .pay__box { padding: 30px 20px 22px; border-radius: 16px; }
+  .pay__title { font-size: 23px; }
+  .pay__momo { grid-template-columns: 1fr; }
+}

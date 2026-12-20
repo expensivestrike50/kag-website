@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=1797783521">
-  <link rel="stylesheet" href="assets/css/components.css?v=1797783521">
-  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797783521">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797783963">
+  <link rel="stylesheet" href="assets/css/components.css?v=1797783963">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797783963">
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="page-admin">
@@ -63,68 +63,89 @@
       <div class="adm-warn" data-adm-storage-warn hidden>Storage is not connected, so changes can’t be saved. Connect Upstash for Redis in Vercel.</div>
 
       <!-- LIVE -->
-      <section class="adm-sec" data-adm-sec="live">
-        <header class="adm-hero">
-          <span class="adm-pattern adm-pattern--tr" aria-hidden="true"></span>
-          <div><p class="adm-eyebrow">Live Service</p><h1>Go <span class="adm-accent">Live</span></h1><p class="adm-lead">Paste your YouTube stream, switch to Live and publish. Every live box on the website follows these settings.</p></div>
-          <div class="adm-hero__actions">
-            <span class="adm-status" data-adm-status>Off air</span>
-            <button class="adm-btn adm-btn--stop" type="button" data-adm-end-live hidden><i></i>End Live</button>
-          </div>
-        </header>
+      <section class="adm-sec adm-sec--mail" data-adm-sec="live">
+        <div class="adm-mail adm-mail--live">
+          <aside class="adm-mail__side" aria-label="Live settings">
+            <div class="adm-mail__acct"><img src="assets/img/shared/kac-emblem.svg" alt="" width="28" height="20"><span>Kingdom Alignment Church</span></div>
+            <nav class="adm-mail__folders" data-live-nav>
+              <button type="button" class="is-active" data-live-jump="status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>Status</span><em data-adm-status>Off air</em></button>
+              <button type="button" data-live-jump="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>YouTube Stream</span></button>
+              <button type="button" data-live-jump="player"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg><span>On the Player</span></button>
+              <button type="button" data-live-jump="offair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Off Air Screen</span></button>
+              <hr>
+              <button type="button" data-adm-goto="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Live Chat</span></button>
+              <button type="button" data-adm-goto="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Message Notes</span></button>
+              <button type="button" data-adm-goto="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Schedule</span></button>
+            </nav>
+            <div class="adm-mail__tools">
+              <a class="adm-btn" href="attend-online.html" target="_blank" rel="noopener">View Live Page</a>
+            </div>
+          </aside>
 
-        <div class="adm-grid">
-          <div class="adm-col adm-col--8">
-            <div class="adm-card">
-              <div class="adm-card__head"><h2>Status</h2><p class="adm-hint">Viewers switch over within about 45 seconds.</p></div>
-              <div class="adm-seg" role="radiogroup" aria-label="Status">
+          <div class="adm-mail__list adm-live__form">
+            <header class="adm-mail__head">
+              <h1>Live Service</h1>
+              <div class="adm-mail__seg adm-live__seg" role="radiogroup" aria-label="Status">
                 <label><input type="radio" name="status" value="offline" data-cfg="status"><span>Off Air</span></label>
                 <label><input type="radio" name="status" value="live" data-cfg="status"><span><i class="adm-dot"></i>Live</span></label>
               </div>
-            </div>
-
-            <div class="adm-card">
-              <div class="adm-card__head"><h2>YouTube Stream</h2><p class="adm-hint">In YouTube Studio, open your stream and copy its share link. Each new link starts a fresh chat.</p></div>
-              <label class="adm-field"><span>YouTube link</span><input type="url" data-cfg="youtube" placeholder="https://www.youtube.com/live/…  or  https://youtu.be/…"></label>
-              <div class="adm-yt" data-adm-yt hidden>
-                <img data-adm-yt-thumb alt="">
-                <div><p class="adm-yt__ok">Video found</p><p class="adm-hint">ID <code data-adm-yt-id></code> · <a data-adm-yt-open target="_blank" rel="noopener">Open on YouTube</a></p></div>
+            </header>
+            <div class="adm-live__scroll" data-live-scroll>
+              <div class="adm-live__block" id="live-status">
+                <h2>Status</h2>
+                <p class="adm-hint">Switch to Live, then press Save &amp; Publish. Every live box on the website follows these settings, and viewers switch over within about 45 seconds.</p>
               </div>
-              <p class="adm-error" data-adm-yt-bad hidden>That doesn’t look like a YouTube video link.</p>
-            </div>
-
-            <div class="adm-card">
-              <div class="adm-card__head"><h2>On the Player</h2></div>
-              <div class="adm-grid2">
-                <label class="adm-field"><span>Service title</span><input type="text" data-cfg="title" maxlength="80" placeholder="Sunday Service"></label>
-                <label class="adm-field"><span>Location line</span><input type="text" data-cfg="location" maxlength="80" placeholder="Live from Accra"></label>
-                <label class="adm-field"><span>Small heading (off air)</span><input type="text" data-cfg="eyebrow" maxlength="60" placeholder="PROPHETIC WORSHIP"></label>
-                <label class="adm-field"><span>Big heading (off air)</span><input type="text" data-cfg="headline" maxlength="80" placeholder="Carrying Heaven’s Presence."></label>
+              <div class="adm-live__block" id="live-youtube">
+                <h2>YouTube Stream</h2>
+                <p class="adm-hint">In YouTube Studio, open your stream and copy its share link. Each new link starts a fresh chat.</p>
+                <label class="adm-field"><span>YouTube link</span><input type="url" data-cfg="youtube" placeholder="https://www.youtube.com/live/…  or  https://youtu.be/…"></label>
+                <div class="adm-yt" data-adm-yt hidden>
+                  <img data-adm-yt-thumb alt="">
+                  <div><p class="adm-yt__ok">Video found</p><p class="adm-hint">ID <code data-adm-yt-id></code> · <a data-adm-yt-open target="_blank" rel="noopener">Open on YouTube</a></p></div>
+                </div>
+                <p class="adm-error" data-adm-yt-bad hidden>That doesn’t look like a YouTube video link.</p>
               </div>
-              <label class="adm-field"><span>“Watch the Latest Message” link (off air)</span><input type="url" data-cfg="replay" placeholder="https://youtube.com/@bpkaofficial"></label>
+              <div class="adm-live__block" id="live-player">
+                <h2>On the Player</h2>
+                <div class="adm-grid2">
+                  <label class="adm-field"><span>Service title</span><input type="text" data-cfg="title" maxlength="80" placeholder="Sunday Service"></label>
+                  <label class="adm-field"><span>Location line</span><input type="text" data-cfg="location" maxlength="80" placeholder="Live from Accra"></label>
+                </div>
+              </div>
+              <div class="adm-live__block" id="live-offair">
+                <h2>Off Air Screen</h2>
+                <p class="adm-hint">Shown on the player when nothing is streaming.</p>
+                <div class="adm-grid2">
+                  <label class="adm-field"><span>Small heading</span><input type="text" data-cfg="eyebrow" maxlength="60" placeholder="PROPHETIC WORSHIP"></label>
+                  <label class="adm-field"><span>Big heading</span><input type="text" data-cfg="headline" maxlength="80" placeholder="Carrying Heaven’s Presence."></label>
+                </div>
+                <label class="adm-field"><span>“Watch the Latest Message” link</span><input type="url" data-cfg="replay" placeholder="https://youtube.com/@bpkaofficial"></label>
+              </div>
             </div>
           </div>
 
-          <aside class="adm-col adm-col--4 adm-sticky">
-            <div class="adm-card adm-card--dark">
-              <div class="adm-card__head"><h2>What Viewers See</h2></div>
+          <div class="adm-mail__read adm-live__side">
+            <div class="adm-mail__bar">
+              <span class="adm-live__label">What Viewers See</span>
+              <span class="adm-mail__grow"></span>
+              <button class="adm-btn adm-btn--stop adm-live__end" type="button" data-adm-end-live hidden><i></i>End Live</button>
+              <a class="adm-ico" href="attend-online.html" target="_blank" rel="noopener" title="Open the Watch Live page" aria-label="Open the Watch Live page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            </div>
+            <div class="adm-live__prev">
               <div class="adm-preview" data-adm-preview>
                 <img data-adm-preview-img src="assets/img/pages/attend-online/stage.jpg" alt="">
                 <span class="adm-preview__badge" data-adm-preview-badge>Off Air</span>
                 <div class="adm-preview__off" data-adm-preview-off><p data-adm-preview-eyebrow></p><strong data-adm-preview-headline></strong></div>
               </div>
               <p class="adm-preview__title" data-adm-preview-title></p>
-              <button class="adm-btn adm-btn--stop adm-btn--block" type="button" data-adm-end-live hidden><i></i>End Live Now</button>
             </div>
-            <div class="adm-card adm-card--chat">
-              <div class="adm-card__head"><h2>Live Chat</h2><button class="adm-link" type="button" data-adm-goto="chat">Open</button></div>
-              <ul class="adm-chat__list adm-chat__list--mini" data-adm-chat-list></ul>
-              <form class="adm-add" data-adm-chat-form>
-                <input type="text" name="text" maxlength="300" placeholder="Message as Host">
-                <button class="adm-btn adm-btn--dark" type="submit">Send</button>
-              </form>
-            </div>
-          </aside>
+            <div class="adm-live__chathead"><strong>Live Chat</strong><button class="adm-link" type="button" data-adm-goto="chat">Open</button></div>
+            <ul class="adm-chat__list adm-chat__list--mini adm-live__chat" data-adm-chat-list></ul>
+            <form class="adm-mail__reply adm-live__send" data-adm-chat-form>
+              <textarea name="text" rows="2" maxlength="300" placeholder="Message as Host..."></textarea>
+              <div class="adm-mail__reply-row"><span class="adm-hint">Shows in the chat with a Host badge.</span><button class="adm-btn adm-btn--dark" type="submit">Send</button></div>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -325,7 +346,7 @@
 
   <div class="adm-toast" data-adm-toast role="status" hidden></div>
 </div>
-<script src="assets/js/admin.js?v=1797783521" defer></script>
-<script src="assets/js/admin-editor.js?v=1797783521" defer></script>
+<script src="assets/js/admin.js?v=1797783963" defer></script>
+<script src="assets/js/admin-editor.js?v=1797783963" defer></script>
 </body>
 </html>

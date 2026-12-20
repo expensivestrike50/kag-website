@@ -81,6 +81,18 @@
   $$("[data-adm-nav]").forEach((b) => b.addEventListener("click", () => go(b.dataset.admNav)));
   $$("[data-adm-goto]").forEach((b) => b.addEventListener("click", () => go(b.dataset.admGoto)));
 
+  /* Live: side list jumps to each block; Enter sends a chat message. */
+  const liveScroll = $("[data-live-scroll]");
+  $$("[data-live-jump]").forEach((b) => b.addEventListener("click", () => {
+    const el = $(`#live-${b.dataset.liveJump}`);
+    if (liveScroll && el) liveScroll.scrollTo({ top: el.offsetTop - liveScroll.offsetTop - 8, behavior: "smooth" });
+    if (window.innerWidth <= 1100 && el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    $$("[data-live-jump]").forEach((i) => i.classList.toggle("is-active", i === b));
+  }));
+  $$("[data-adm-chat-form] textarea").forEach((t) => t.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); t.form.requestSubmit(); }
+  }));
+
   /* ---------------- Live settings ---------------- */
   let cfg = {};
   let savedJson = "";

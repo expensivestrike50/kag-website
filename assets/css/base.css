@@ -96,7 +96,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: 8px; color: #242424; }
-.logo img { width: 34px; height: 34px; padding: 2px 2.25px 2px 2.25px; }
+.logo img { width: auto; height: 32px; flex: none; }
 .logo__words { display: flex; flex-direction: column; white-space: nowrap; }
 .logo__name { font-size: 16px; font-weight: 700; line-height: 20px; letter-spacing: -0.1px; }
 .logo__sub { font-size: 10px; font-weight: 600; line-height: 12px; letter-spacing: 2.6px; margin-top: 2px; }
@@ -214,7 +214,7 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 /* Very small phones: keep the one-line logo clear of the menu button */
 @media (max-width: 380px) {
   .logo__name { font-size: 14px; }
-  .logo img { width: 30px; height: 30px; }
+  .logo img { height: 26px; }
 }
 @media (max-width: 340px) {
   .menu-btn__label { display: none; }

@@ -43,39 +43,3 @@
   window.addEventListener("load", update);
   update();
 })();
-
-/* Gather With Us: full-screen toggle for the online church frame */
-(function () {
-  "use strict";
-  const card = document.querySelector("[data-fs-card]");
-  const btn = card && card.querySelector("[data-fs-toggle]");
-  if (!btn) return;
-  const label = btn.querySelector("[data-fs-label]");
-  const native = !!(card.requestFullscreen && document.fullscreenEnabled);
-
-  const setState = (on) => {
-    card.classList.toggle("is-full", on);
-    const host = card.closest(".hm-events__inner");
-    if (host) host.classList.toggle("hm-fs-host", on);
-    document.documentElement.classList.toggle("hm-fs-lock", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
-    if (label) label.textContent = on ? "Exit full screen" : "Full screen";
-  };
-
-  btn.addEventListener("click", () => {
-    const on = !card.classList.contains("is-full");
-    if (native) {
-      if (on) card.requestFullscreen().catch(() => setState(true));
-      else if (document.fullscreenElement) document.exitFullscreen();
-      else setState(false);
-    } else {
-      setState(on);
-    }
-  });
-
-  document.addEventListener("fullscreenchange", () => setState(document.fullscreenElement === card));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && card.classList.contains("is-full") && !document.fullscreenElement) setState(false);
-  });
-})();

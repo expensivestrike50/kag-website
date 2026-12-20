@@ -81,3 +81,71 @@
   .go-freq button { min-height: 44px; }
   .go-secure { font-size: 12px; }
 }
+
+/* ---------- Give Online pop-up ---------- */
+html.pay-lock { overflow: hidden; }
+.pay { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; display: none; }
+.pay[open] { display: grid; place-items: center; padding: 20px; }
+.pay::backdrop { background: rgba(18, 18, 18, .6); backdrop-filter: blur(3px); }
+.pay__box { position: relative; width: min(600px, 100%); max-height: calc(100dvh - 40px); overflow: auto; background: var(--white); color: var(--ink); border-radius: 20px; box-shadow: 0 18px 40px rgba(0, 0, 0, .18); }
+.pay__close { position: absolute; z-index: 2; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--white); font-size: 26px; line-height: 1; color: var(--ink); cursor: pointer; }
+.pay__close:hover { background: #EAE3D9; }
+.pay__box:has([data-pay-view="momo"]:not([hidden])) .pay__close { background: var(--cream); color: var(--ink); }
+
+/* Choose view */
+.pay__head { position: relative; overflow: hidden; background: var(--purple-deep); color: var(--white); padding: 32px 32px 30px; }
+.pay__head::after { content: ""; position: absolute; right: -70px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(205, 176, 242, .28), rgba(205, 176, 242, 0) 70%); pointer-events: none; }
+.pay__emblem { display: block; height: 30px; width: auto; margin-bottom: 18px; }
+.pay__eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #CDB0F2; }
+.pay__head .pay__title { color: var(--white); font-weight: 900; font-size: 32px; letter-spacing: -.01em; margin: 6px 40px 10px 0; }
+.pay__sub { font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, .78); max-width: 420px; }
+.pay__body { padding: 28px 24px 22px; display: grid; gap: 12px; background: var(--cream); }
+.pay__opt { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; padding: 20px; border: 1.5px solid transparent; border-radius: 16px; background: var(--white); color: var(--ink); font: inherit; cursor: pointer; box-shadow: 0 16px 40px rgba(51, 38, 26, .08); transition: border-color .15s, transform .15s; }
+.pay__opt:hover, .pay__opt:focus-visible { border-color: var(--ink); transform: translateY(-1px); outline: none; }
+.pay__ico { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--ink); }
+.pay__txt { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.pay__txt strong { font-size: 18px; font-weight: 700; }
+.pay__txt > span:not(.pay__tags) { font-size: 14.5px; color: var(--grey); line-height: 1.45; }
+.pay__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pay__tags span { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--white); border: 1.5px solid #E2DCD3; color: var(--ink); white-space: nowrap; }
+.pay__cta { flex: none; background: var(--ink); color: var(--white); border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 600; }
+.pay__opt:hover .pay__cta { background: #000; }
+.pay__secure { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--grey); text-align: center; }
+.pay__secure a { color: var(--ink); text-decoration: underline; }
+
+/* MoMo view */
+.pay__view[data-pay-view="momo"] { padding: 32px; }
+.pay__title { font-size: 28px; line-height: 1.15; font-weight: 700; margin: 8px 40px 22px 0; }
+.pay__back { border: 0; background: none; padding: 0; font: inherit; font-size: 15px; font-weight: 600; color: var(--purple); cursor: pointer; }
+.pay__view[data-pay-view="momo"] .pay__title { margin-top: 12px; }
+.pay__momo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--cream); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+.pay__momo strong { display: block; font-size: 17px; }
+.pay__num { letter-spacing: .02em; }
+.pay__lbl { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); margin-bottom: 4px; }
+.pay__steps { list-style: decimal; margin: 0 0 18px; padding-left: 20px; font-size: 15px; color: var(--grey); line-height: 1.6; }
+.pay__field { display: grid; gap: 6px; margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+.pay__field input, .pay__field textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 1.5px solid #D9D3CA; border-radius: 10px; background: var(--white); color: var(--ink); resize: vertical; }
+.pay__field input:focus, .pay__field textarea:focus { outline: none; border-color: var(--ink); }
+.pay__note { margin-top: 12px; font-size: 13px; color: var(--grey); text-align: center; }
+.pay__note a { color: var(--ink); text-decoration: underline; }
+@media (max-width: 560px) {
+  .pay__box { border-radius: 16px; }
+  .pay__title { font-size: 23px; }
+  .pay__momo { grid-template-columns: 1fr; }
+}
+.pay__momo-name { grid-column: 1 / -1; }
+@media (max-width: 560px) {
+  .pay__head { padding: 26px 20px 24px; }
+  .pay__head .pay__title { font-size: 26px; }
+  .pay__body { padding: 16px 14px 18px; }
+  .pay__opt { flex-wrap: wrap; align-items: flex-start; padding: 18px 16px; gap: 14px; }
+  .pay__ico { width: 44px; height: 44px; }
+  .pay__txt { flex-basis: calc(100% - 58px); }
+  .pay__cta { flex-basis: 100%; text-align: center; padding: 12px 18px; }
+  .pay__view[data-pay-view="momo"] { padding: 28px 20px 22px; }
+}
+.pay:focus, .pay__box:focus { outline: none; }
+.pay__title--choose { font-weight: 900; font-size: 30px; letter-spacing: -.01em; margin: 0 48px 8px 4px; }
+@media (max-width: 560px) { .pay__title--choose { font-size: 25px; margin-top: 6px; } }
+.pay__soon { margin: 2px 4px 0; padding: 12px 14px; border-radius: 12px; background: var(--white); border: 1.5px solid #E2DCD3; font-size: 14px; font-weight: 600; text-align: center; }
+.pay__soon[hidden] { display: none; }

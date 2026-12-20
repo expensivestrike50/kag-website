@@ -9,8 +9,10 @@
     if (first) first.focus();
   }
   function open(e) {
-    if (e) e.preventDefault();
+    if (e && e.preventDefault) e.preventDefault();
     show('choose');
+    var soon = dlg.querySelector('[data-paystack-soon]');
+    if (soon) soon.hidden = true;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     dlg.querySelector('.pay__box').focus();
     document.documentElement.classList.add('pay-lock');
@@ -18,10 +20,28 @@
   function close() {
     if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
   }
+  /* Open from other scripts, optionally filling the MoMo form: KACPay.open({ amount, about }) */
+  window.KACPay = {
+    open: function (fill) {
+      var f = dlg.querySelector('[data-momo-form]');
+      if (fill && f) {
+        if (fill.amount) f.elements.amount.value = fill.amount;
+        if (fill.about && !f.elements.about.value) f.elements.about.value = fill.about;
+      }
+      open();
+    }
+  };
   dlg.addEventListener('close', function () { document.documentElement.classList.remove('pay-lock'); });
   document.querySelectorAll('[data-pay-open]').forEach(function (b) { b.addEventListener('click', open); });
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg || e.target.closest('[data-pay-close]')) return close();
+    var ps = e.target.closest('[data-paystack-link]');
+    if (ps && ps.getAttribute('href').charAt(0) === '#') {
+      e.preventDefault();
+      var soon = dlg.querySelector('[data-paystack-soon]');
+      if (soon) soon.hidden = false;
+      return;
+    }
     var go = e.target.closest('[data-pay-go]');
     if (go) show(go.getAttribute('data-pay-go'));
   });

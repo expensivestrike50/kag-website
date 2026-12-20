@@ -49,6 +49,15 @@
   }, true);
   other.addEventListener("input", () => other.setCustomValidity(""));
 
+  // Give button: open the payment method pop-up (Paystack or direct MoMo), passing the choices along.
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const v = form.elements;
+    const about = `${v.fund.value}${v.frequency.value === "Monthly Partner" ? " (monthly Kingdom Partner)" : ""}`;
+    if (window.KACPay) window.KACPay.open({ amount: v.amount.value, about });
+  });
+
   // Preselect a fund from ?fund=building|outreach|media|discipleship|general (links from give.html).
   const key = new URLSearchParams(location.search).get("fund");
   const fundBtn = key && form.querySelector(`.go-fund[data-key="${CSS.escape(key)}"]`);

@@ -13,9 +13,7 @@
 .hm-player__shadow { position: absolute; left: 10px; top: 12px; width: 100%; height: 100%; border-radius: 16px; background: #121212; }
 .hm-player__screen { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; background: #121212; }
 .hm-player__img { position: absolute; max-width: none; width: 183.51%; height: 161.29%; left: -14.68%; top: -16.13%; }
-.hm-player__slides { position: absolute; inset: 0; }
-.hm-player__img--photo { inset: 0; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; opacity: 0; transition: opacity 1.2s ease; }
-.hm-player__img--photo.is-on { opacity: 1; }
+.hm-player__img--photo { inset: 0; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
 .hm-player__grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 70%, rgba(0,0,0,.75) 100%); }
 .hm-player__top { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; align-items: center; }
 .hm-live, .hm-viewers { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 10px; border-radius: 6px; font-size: 12px; color: #fff; line-height: normal; }

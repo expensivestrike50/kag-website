@@ -80,26 +80,29 @@
         </div>
       </div>
     </div>
-    <div class="mseries">
+    <div class="mseries" data-filter-group>
       <div class="mhead mhead--between">
         <h2 class="mhead__title">Message Series</h2>
         <a class="mseries__all" href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener">View All</a>
       </div>
-      <div class="mseries__chips" data-choice>
-          <button class="mseries__chip is-active" type="button" data-choice-item aria-pressed="true">All</button>
-          <button class="mseries__chip" type="button" data-choice-item aria-pressed="false">Discipleship</button>
-          <button class="mseries__chip" type="button" data-choice-item aria-pressed="false">Relationships</button>
-          <button class="mseries__chip" type="button" data-choice-item aria-pressed="false">Holy Spirit</button>
-          <button class="mseries__chip" type="button" data-choice-item aria-pressed="false">Destiny &amp; Purpose</button>
-          <button class="mseries__chip" type="button" data-choice-item aria-pressed="false">Prayer</button>
-          <button class="mseries__chip" type="button" data-choice-item aria-pressed="false">Faith</button>
+      <!-- CMS: one chip per category. data-filter = the category slug; "all" shows everything. -->
+      <div class="mseries__chips" role="group" aria-label="Filter messages by category">
+          <button class="mseries__chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="mseries__chip" type="button" data-filter="discipleship" aria-pressed="false">Discipleship</button>
+          <button class="mseries__chip" type="button" data-filter="relationships" aria-pressed="false">Relationships</button>
+          <button class="mseries__chip" type="button" data-filter="holy-spirit" aria-pressed="false">Holy Spirit</button>
+          <button class="mseries__chip" type="button" data-filter="destiny-purpose" aria-pressed="false">Destiny &amp; Purpose</button>
+          <button class="mseries__chip" type="button" data-filter="prayer" aria-pressed="false">Prayer</button>
+          <button class="mseries__chip" type="button" data-filter="faith" aria-pressed="false">Faith</button>
       </div>
+      <!-- CMS: each message is an .mseries__thumb with data-category="<slug>" (several allowed, separated by spaces). -->
       <div class="mseries__grid">
-          <a class="mseries__thumb" href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener"><img src="assets/img/pages/media/series-1.jpg" alt="Part 1: The Markers of Kairos Moments"></a>
-          <a class="mseries__thumb" href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener"><img src="assets/img/pages/media/series-2.jpg" alt="The Expectations of God, Part 1"></a>
-          <a class="mseries__thumb" href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener"><img src="assets/img/pages/media/series-3.jpg" alt="Week 1: Before You Choose"></a>
-          <a class="mseries__thumb" href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener"><img src="assets/img/pages/media/series-4.jpg" alt="Being Rooted in Christ, Session 1"></a>
+          <a class="mseries__thumb" data-category="destiny-purpose" href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener"><img src="assets/img/pages/media/series-1.jpg" alt="Part 1: The Markers of Kairos Moments"></a>
+          <a class="mseries__thumb" data-category="faith" href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener"><img src="assets/img/pages/media/series-2.jpg" alt="The Expectations of God, Part 1"></a>
+          <a class="mseries__thumb" data-category="relationships" href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener"><img src="assets/img/pages/media/series-3.jpg" alt="Week 1: Before You Choose"></a>
+          <a class="mseries__thumb" data-category="discipleship" href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener"><img src="assets/img/pages/media/series-4.jpg" alt="Being Rooted in Christ, Session 1"></a>
       </div>
+      <p class="mseries__empty" data-filter-empty hidden>No messages in this category yet. <a href="https://youtube.com/@bpkaofficial" target="_blank" rel="noopener">Watch all messages on YouTube</a></p>
       <div class="mseries__yt">
         <span class="mseries__yt-left"><img src="assets/img/pages/media/icon-youtube.svg" alt="" width="48" height="34">Watch every message on YouTube</span>
         <a class="mseries__sub" href="https://youtube.com/@bpkaofficial?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>

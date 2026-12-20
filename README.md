@@ -39,3 +39,14 @@ The site appears at `https://<your-account>.github.io/<repo-name>/` after a minu
 ## Not connected yet
 
 Forms (I'm New, Serve, Give Online, Contact, Prayer, School of Alignment) go to the thank-you page but do not send data anywhere yet. Connect them to a form service (for example Formspree or Netlify Forms) or a backend, and connect Give Online to a payment provider, before launch.
+
+## CMS notes: Media › Message Series filter
+
+The category chips on `media.html` filter the message thumbnails in the browser (`assets/js/media.js`). When the CMS renders this block, keep this markup:
+
+- Wrapper: `<div class="mseries" data-filter-group>`.
+- One chip per category: `<button class="mseries__chip" type="button" data-filter="prayer" aria-pressed="false">Prayer</button>`. The first chip is `data-filter="all"` with `is-active` and `aria-pressed="true"`.
+- One link per message: `<a class="mseries__thumb" data-category="prayer" …>`. A message in several categories lists them all, separated by spaces: `data-category="prayer faith"`.
+- Use the same lowercase slug in `data-filter` and `data-category` (`destiny-purpose`, `holy-spirit`, …). Labels can be anything.
+- Keep `<p class="mseries__empty" data-filter-empty hidden>…</p>`; it shows when a category has no messages.
+- `media.html?category=prayer` opens with that category selected. Messages added to the page after it loads are filtered too.

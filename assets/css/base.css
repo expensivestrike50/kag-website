@@ -221,6 +221,7 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
 }
 
 /* Cream header on these pages */
+.page-index .site-header,
 .page-media .site-header,
 .page-locations .site-header,
 .page-give .site-header,

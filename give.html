@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=1797744939">
-  <link rel="stylesheet" href="assets/css/pages/give.css?v=1797744939">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797745082">
+  <link rel="stylesheet" href="assets/css/pages/give.css?v=1797745082">
 </head>
 <body class="page-give">
 <style>
@@ -366,23 +366,36 @@
   <div class="pay__box">
     <button class="pay__close" type="button" data-pay-close aria-label="Close">&times;</button>
     <div class="pay__view" data-pay-view="choose">
-      <p class="eyebrow">Give Online</p>
-      <h2 class="pay__title" id="pay-title">How would you like to give?</h2>
-      <div class="pay__opts">
+      <div class="pay__head">
+        <img class="pay__emblem" src="assets/img/shared/kac-emblem-white.svg" alt="" width="45" height="32">
+        <p class="pay__eyebrow">Give Online</p>
+        <h2 class="pay__title" id="pay-title">How would you like to give?</h2>
+        <p class="pay__sub">Choose a way to give. Every gift helps carry Heaven’s presence to more lives.</p>
+      </div>
+      <div class="pay__body">
         <a class="pay__opt" href="give-online.html" data-paystack-link>
-          <span class="pay__ico pay__ico--card" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
-          <span class="pay__txt"><strong>Pay through Paystack</strong><span>Card, Mobile Money or bank, securely through Paystack.</span></span>
-          <span class="pay__chev" aria-hidden="true">&rsaquo;</span>
+          <span class="pay__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
+          <span class="pay__txt">
+            <strong>Pay through Paystack</strong>
+            <span>Give securely online in a few taps.</span>
+            <span class="pay__tags"><span>Visa</span><span>Mastercard</span><span>Mobile Money</span><span>Bank</span></span>
+          </span>
+          <span class="pay__cta">Continue</span>
         </a>
         <button class="pay__opt" type="button" data-pay-go="momo">
-          <span class="pay__ico pay__ico--momo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
-          <span class="pay__txt"><strong>Pay directly with MoMo</strong><span>Send to our Mobile Money number and tell us what it’s for.</span></span>
-          <span class="pay__chev" aria-hidden="true">&rsaquo;</span>
+          <span class="pay__ico pay__ico--momo" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+          <span class="pay__txt">
+            <strong>Pay directly with MoMo</strong>
+            <span>Send to our Mobile Money and tell us what it’s for.</span>
+            <span class="pay__tags"><span>MoMo 059 350 9337</span><span>ID 884846</span></span>
+          </span>
+          <span class="pay__cta">Continue</span>
         </button>
+        <p class="pay__secure"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Secure giving to Kingdom Alignment Church. Questions? <a href="mailto:give@kingdombearer.com">give@kingdombearer.com</a></p>
       </div>
     </div>
     <form class="pay__view" data-pay-view="momo" data-momo-form hidden>
-      <button class="pay__back" type="button" data-pay-go="choose">&lsaquo; Back</button>
+      <button class="pay__back" type="button" data-pay-go="choose">Back</button>
       <h2 class="pay__title">Pay directly with MoMo</h2>
       <div class="pay__momo">
         <div class="pay__momo-name"><span class="pay__lbl">Account name</span><strong data-momo-name>Kingdom Alignment Church</strong></div>
@@ -443,7 +456,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=1797744939" defer></script>
-<script src="assets/js/give.js?v=1797744939" defer></script>
+<script src="assets/js/main.js?v=1797745082" defer></script>
+<script src="assets/js/give.js?v=1797745082" defer></script>
 </body>
 </html>

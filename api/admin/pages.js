@@ -2,11 +2,12 @@
    GET            list pages
    GET ?slug=x    one page: meta + content (+ sha to detect clashes)
    GET ?slug=x&history=1      recent published versions;  &version=<sha> one old version
+   GET ?commit=<sha>          has a publish gone live yet? { state: pending | success | failure }
    PUT {slug, meta, content, sha, create}   publish: commits _src/pages/<slug>.html and the built <slug>.html
    DELETE ?slug=x  delete a page made in the editor */
 import { json } from "../_lib.js";
 import { isAdmin } from "../_admin.js";
-import { headTree, readFile, commitFiles, history, readFileAt, githubConfigured } from "../_github.js";
+import { headTree, readFile, commitFiles, history, readFileAt, githubConfigured, commitState } from "../_github.js";
 import { parseSource, sourceText, buildPage } from "../_sitebuild.js";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -20,7 +21,12 @@ export async function GET(request) {
   if (!githubConfigured()) return json({ error: "Publishing is not set up yet. Add GITHUB_TOKEN in Vercel.", setup: true }, 503);
   const url = new URL(request.url);
   const slug = url.searchParams.get("slug");
+  const commit = url.searchParams.get("commit");
   try {
+    if (commit) {
+      if (!/^[0-9a-f]{40}$/.test(commit)) return json({ error: "Unknown commit." }, 400);
+      return json({ state: await commitState(commit) });
+    }
     if (!slug) {
       const { files } = await headTree();
       const slugs = [...files.keys()].filter((p) => /^_src\/pages\/[^/]+\.html$/.test(p)).map((p) => p.slice(11, -5));

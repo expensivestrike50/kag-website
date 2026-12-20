@@ -121,7 +121,7 @@ Sign in at **/admin** with the `ADMIN_TOKEN` password (12 hour session, 5 tries 
 | Inbox | Prayer requests, testimonies and every website form; filter, delete, export CSV |
 
 Live Service, Notes and Schedule are saved together with **Save & Publish** (PUT /api/live). Viewers pick changes up within about 45 seconds.
-Admin endpoints: `/api/admin/login`, `/api/admin/logout`, `/api/admin/session`, `/api/admin/submissions`. Changing `ADMIN_TOKEN` in Vercel signs everyone out.
+Admin endpoints: `/api/admin/login`, `/api/admin/session`, `/api/admin/submissions`. Changing `ADMIN_TOKEN` in Vercel signs everyone out.
 
 ## Website editor: /admin > Components
 

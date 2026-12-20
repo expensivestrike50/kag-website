@@ -61,7 +61,7 @@
   });
 
   $("[data-adm-logout]").addEventListener("click", async () => {
-    await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+    await fetch("/api/admin/session", { method: "DELETE" }).catch(() => {});
     location.reload();
   });
 

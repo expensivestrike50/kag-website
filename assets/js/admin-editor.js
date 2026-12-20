@@ -769,7 +769,7 @@
     clearTimeout(deployTimer);
     deployTimer = setTimeout(async () => {
       let state = "pending";
-      try { state = (await api(`/api/admin/deploy?commit=${commit}`)).state; } catch { /* keep waiting */ }
+      try { state = (await api(`/api/admin/pages?commit=${commit}`)).state; } catch { /* keep waiting */ }
       if (state === "success") {
         delete el.state.dataset.deploy;
         setState();

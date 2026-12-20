@@ -36,9 +36,38 @@ git push -u origin main
 Then on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root) → Save**.
 The site appears at `https://<your-account>.github.io/<repo-name>/` after a minute or two. A custom domain can be added on the same Pages screen.
 
-## Not connected yet
+## Backend (Vercel): Paystack giving and site forms
 
-Forms (I'm New, Serve, Give Online, Contact, Prayer, School of Alignment) go to the thank-you page but do not send data anywhere yet. Connect them to a form service (for example Formspree or Netlify Forms) or a backend, and connect Give Online to a payment provider, before launch.
+The `api/` folder holds small Vercel functions. Keys are read from environment variables and never live in the code.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/give/initialize` | Starts a Paystack payment for the Payment page (amount, fund, one-time or monthly). Monthly Partner gifts use a Paystack monthly plan for that amount, created automatically the first time. |
+| `GET /api/give/verify?reference=` | Confirms a payment for the thank-you page. |
+| `POST /api/paystack/webhook` | Paystack calls this after each payment. Checks Paystack's signature and emails a gift notification. |
+| `POST /api/forms` | Emails form submissions: Contact, Prayer request, I'm New, Serve, School of Alignment, email sign-ups, MoMo gift notes. |
+
+On a host without the backend (GitHub Pages, local preview) the forms still go to the thank-you page and the Paystack button says checkout is being set up, so nothing breaks before the move.
+
+### Environment variables (Vercel > Project > Settings > Environment Variables)
+
+See `.env.example` for the list:
+
+- `PAYSTACK_SECRET_KEY`: from Paystack > Settings > API Keys & Webhooks. Start with `sk_test_...`, switch to `sk_live_...` to go live.
+- `SITE_URL`: `https://www.kingdomalignmentchurch.com`
+- `RESEND_API_KEY`, `FORMS_FROM_EMAIL`, `FORMS_TO_EMAIL`, optional `GIVING_TO_EMAIL`: email delivery through Resend (resend.com). Verify the sending domain in Resend first (it gives DNS records to add at Spaceship).
+
+After changing a variable, redeploy so the functions pick it up.
+
+### Moving the site to Vercel
+
+1. In Vercel, **Add New > Project**, import the GitHub repo `expensivestrike50/kag-website`. Framework preset: **Other**. No build command (the built HTML is committed). Output directory: the repo root.
+2. Add the environment variables above, then deploy. Test on the `*.vercel.app` address with Paystack **test** keys.
+3. In Paystack, set the **Webhook URL** to `https://www.kingdomalignmentchurch.com/api/paystack/webhook` (and the Callback URL can stay empty; the site sends its own).
+4. Vercel > Project > Settings > Domains: add `kingdomalignmentchurch.com` and `www.kingdomalignmentchurch.com`. At Spaceship (DNS), replace the GitHub Pages records with the ones Vercel shows (usually an `A` record `76.76.21.21` for the root and a `CNAME` `cname.vercel-dns.com` for `www`).
+5. When the domain works on Vercel, turn off GitHub Pages for the repo.
+
+Keep editing `_src/` and running `python3 build.py` as before; pushing to `main` redeploys on Vercel.
 
 ## CMS notes: Media › Message Series filter
 

@@ -50,6 +50,15 @@
   other.addEventListener("input", () => other.setCustomValidity(""));
 
   // Give button: open the payment method pop-up (Paystack or direct MoMo), passing the choices along.
+  // Gift details for Paystack (read by give.js when "Pay through Paystack" is chosen).
+  if (window.KACPay) window.KACPay.giftDetails = () => ({
+    amount: Number(form.elements.amount.value),
+    fund: form.elements.fund.value,
+    frequency: form.elements.frequency.value,
+    name: form.elements.name.value.trim(),
+    email: form.elements.email.value.trim(),
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;

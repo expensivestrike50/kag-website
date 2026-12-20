@@ -1,0 +1,7 @@
+{
+  "name": "kingdom-alignment-church-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site (built by build.py) plus Vercel functions in api/ for Paystack giving and site forms.",
+  "engines": { "node": ">=20" }
+}

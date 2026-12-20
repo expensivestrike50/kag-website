@@ -323,3 +323,7 @@ html.hm-fs-lock, html.hm-fs-lock body { overflow: hidden; }
   .hm-live-card__fs span { display: none; }
   .hm-live-card__fs { padding: 0; width: 36px; height: 36px; justify-content: center; }
 }
+
+/* Form send error (main.js) */
+.form-error { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #FDECEC; color: #8A1C1C; font-size: 14px; font-weight: 600; }
+.form-error[hidden] { display: none; }

@@ -1,0 +1,5 @@
+_src
+build.py
+.env
+.env.*
+!.env.example

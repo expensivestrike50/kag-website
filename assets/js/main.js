@@ -88,11 +88,58 @@
   });
 
   /* ---- Forms: go to the thank-you page (no backend yet) ---- */
+  /* ---- Site forms: send to /api/forms (Vercel backend), then go to the thank-you page ----
+     <form data-thanks="thank-you.html" data-form="contact-message"> … </form>
+     If the site is served without the backend (404/405/501), it falls back to just showing the thank-you page. */
+  const formFields = (f) => {
+    const out = {};
+    new FormData(f).forEach((v, k) => {
+      if (typeof v !== "string") return;
+      out[k] = k in out ? [].concat(out[k], v) : v;
+    });
+    f.querySelectorAll("[data-choice]").forEach((g) => {
+      const key = g.dataset.field || g.getAttribute("aria-label") || "choice";
+      const on = g.querySelector("[data-choice-item].is-active");
+      if (on && !(key in out)) out[key] = on.dataset.value || on.textContent.trim();
+    });
+    return out;
+  };
+  window.KACForms = {
+    send: async (form, fields) => {
+      const res = await fetch("/api/forms", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ form, page: location.pathname.split("/").pop(), fields }),
+      }).catch(() => null);
+      if (!res) return { ok: false, error: "No connection. Please check your internet and try again." };
+      if ([404, 405, 501].includes(res.status)) return { ok: true, offline: true };
+      const data = await res.json().catch(() => ({}));
+      return res.ok ? { ok: true } : { ok: false, error: data.error || "Something went wrong. Please try again." };
+    },
+  };
   document.querySelectorAll("form[data-thanks]").forEach((f) => {
-    f.addEventListener("submit", (e) => {
+    const trap = document.createElement("input"); // honeypot for bots
+    Object.assign(trap, { type: "text", name: "website", tabIndex: -1, autocomplete: "off" });
+    trap.setAttribute("aria-hidden", "true");
+    trap.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+    f.append(trap);
+    const msg = document.createElement("p");
+    msg.className = "form-error";
+    msg.setAttribute("role", "alert");
+    msg.hidden = true;
+    f.append(msg);
+    f.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!f.reportValidity()) return;
-      location.href = f.dataset.thanks || "thank-you.html";
+      const btn = f.querySelector('[type="submit"]');
+      const label = btn && btn.textContent;
+      if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+      msg.hidden = true;
+      const r = await window.KACForms.send(f.dataset.form || "contact-message", formFields(f));
+      if (r.ok) { location.href = f.dataset.thanks || "thank-you.html"; return; }
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+      msg.textContent = r.error;
+      msg.hidden = false;
     });
   });
 

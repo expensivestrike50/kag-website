@@ -91,6 +91,14 @@
         </div>
       </div>
 
+      <div class="go-block">
+        <p class="go-label">Your Details</p>
+        <div class="go-details">
+          <label class="go-field"><span>Full name</span><input type="text" name="name" autocomplete="name" placeholder="Full name"></label>
+          <label class="go-field"><span>Email for your receipt</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+        </div>
+      </div>
+
       <button type="submit" class="go-submit" data-give-label>Give GHS 100</button>
       <p class="go-secure"><img src="assets/img/pages/give-online/icon-lock.svg" alt="" width="16" height="16">Secure and encrypted. Your information is always safe.</p>
     </form>
@@ -136,7 +144,7 @@
 </section>
 
 <!-- Give Online pop-up. Fill in the real details here:
-     PAYSTACK: replace href="#paystack" on [data-paystack-link] with the Paystack payment page link.
+     PAYSTACK: handled by the backend (api/give/initialize.js); keys live in Vercel environment variables.
      MOMO: put the number and account name in [data-momo-number] / [data-momo-name]. -->
 <dialog class="pay" data-pay aria-labelledby="pay-title">
   <div class="pay__box" tabindex="-1">
@@ -144,7 +152,7 @@
     <div class="pay__view" data-pay-view="choose">
       <div class="pay__body">
         <h2 class="pay__title pay__title--choose" id="pay-title">Choose your payment method</h2>
-        <a class="pay__opt" href="#paystack" data-paystack-link>
+        <button class="pay__opt" type="button" data-paystack>
           <span class="pay__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
           <span class="pay__txt">
             <strong>Pay through Paystack</strong>
@@ -152,8 +160,8 @@
             <span class="pay__tags"><span>Visa</span><span>Mastercard</span><span>Mobile Money</span><span>Bank</span></span>
           </span>
           <span class="pay__cta">Continue</span>
-        </a>
-        <p class="pay__soon" data-paystack-soon hidden>Paystack checkout is being set up. Please give with MoMo for now.</p>
+        </button>
+        <p class="pay__soon" data-pay-msg role="status" hidden></p>
         <p class="pay__secure"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Secure giving to Kingdom Alignment Church. Questions? <a href="mailto:give@kingdombearer.com">give@kingdombearer.com</a></p>
       </div>
     </div>
@@ -175,5 +183,11 @@
       <button class="btn btn--dark btn--block" type="submit">Send details</button>
       <p class="pay__note">This opens your email app with your details addressed to <a href="mailto:give@kingdombearer.com">give@kingdombearer.com</a>.</p>
     </form>
+    <div class="pay__view pay__done" data-pay-view="momo-done" hidden>
+      <span class="pay__done-check" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <h2 class="pay__title">Thank you. God bless you!</h2>
+      <p class="pay__done-text">We received your note about your MoMo gift.</p>
+      <button class="btn btn--dark" type="button" data-pay-close>Done</button>
+    </div>
   </div>
 </dialog>

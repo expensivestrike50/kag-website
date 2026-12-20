@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=1797747091">
-  <link rel="stylesheet" href="assets/css/pages/contact.css?v=1797747091">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797747607">
+  <link rel="stylesheet" href="assets/css/pages/contact.css?v=1797747607">
 </head>
 <body class="page-contact">
 <style>
@@ -182,7 +182,7 @@
   <div class="sq-pattern sq-pattern--br" data-w="312" data-h="480" data-seed="11"></div>
   <div class="sq-pattern sq-pattern--bl" data-w="312" data-h="300" data-seed="3"></div>
   <div class="container ct-main__grid">
-    <form class="ct-form" data-thanks="thank-you.html">
+    <form class="ct-form" data-thanks="thank-you.html" data-form="contact-message">
       <p class="eyebrow">Send a message</p>
       <h2 class="ct-form__title">Let’s Start a Conversation</h2>
       <div class="ct-row">
@@ -252,14 +252,14 @@
         <cite>Philippians 4:6</cite>
       </blockquote>
     </div>
-    <form class="ct-pcard" data-thanks="thank-you.html">
+    <form class="ct-pcard" data-thanks="thank-you.html" data-form="prayer-request">
       <div class="ct-pcard__head">
         <h3>Your Prayer Request</h3>
         <p>All requests are kept confidential.</p>
       </div>
       <div class="ct-cats">
         <p class="ct-label" id="ct-cats-label">What can we pray with you about?</p>
-        <div class="ct-chips" data-choice role="group" aria-labelledby="ct-cats-label">
+        <div class="ct-chips" data-choice data-field="category" role="group" aria-labelledby="ct-cats-label">
           <button type="button" class="ct-chip is-active" data-choice-item aria-pressed="true">Healing</button>
           <button type="button" class="ct-chip" data-choice-item aria-pressed="false">Finances</button>
           <button type="button" class="ct-chip" data-choice-item aria-pressed="false">Family</button>
@@ -360,6 +360,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=1797747091" defer></script>
+<script src="assets/js/main.js?v=1797747607" defer></script>
 </body>
 </html>

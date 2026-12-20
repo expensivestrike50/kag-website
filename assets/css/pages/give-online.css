@@ -166,3 +166,16 @@ html.pay-lock { overflow: hidden; }
 @media (max-width: 560px) { .pay__info-list { grid-template-columns: 1fr 1fr; } }
 .go-momo { margin-top: 14px; padding: 0; }
 .go-momo + .go-intro__note { margin-top: 18px; font-size: 15px; }
+
+/* Your details (name + receipt email) */
+.go-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.go-field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--grey); }
+.go-field input { height: 52px; padding: 0 16px; border: 1px solid var(--line, #E2DCD3); border-radius: 10px; background: var(--white); font: inherit; font-size: 16px; font-weight: 400; color: #121212; }
+.go-field input:focus { outline: none; border-color: #121212; }
+@media (max-width: 560px) { .go-details { grid-template-columns: 1fr; } }
+button.pay__opt[disabled] { opacity: .7; cursor: progress; }
+.pay__done { padding: 40px 32px 32px; text-align: center; display: grid; justify-items: center; gap: 6px; }
+.pay__done[hidden] { display: none; }
+.pay__done-check { width: 56px; height: 56px; border-radius: 50%; background: #121212; display: grid; place-items: center; margin-bottom: 8px; }
+.pay__done .pay__title { margin: 0; }
+.pay__done-text { color: var(--grey); margin-bottom: 14px; }

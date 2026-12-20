@@ -1,4 +1,4 @@
-/* Give page: "Give Online" pop-up with Paystack and direct MoMo options. */
+/* Payment page: "Choose your payment method" pop-up (Paystack through the backend) and the MoMo note form. */
 (function () {
   var dlg = document.querySelector('[data-pay]');
   if (!dlg) return;
@@ -8,11 +8,12 @@
     var first = dlg.querySelector('[data-pay-view="' + name + '"] input, [data-pay-view="' + name + '"] .pay__opt');
     if (first) first.focus();
   }
+  var msgEl = dlg.querySelector('[data-pay-msg]');
+  function msg(text) { if (msgEl) { msgEl.textContent = text; msgEl.hidden = !text; } }
   function open(e) {
     if (e && e.preventDefault) e.preventDefault();
     show('choose');
-    var soon = dlg.querySelector('[data-paystack-soon]');
-    if (soon) soon.hidden = true;
+    msg(''); 
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     dlg.querySelector('.pay__box').focus();
     document.documentElement.classList.add('pay-lock');
@@ -32,17 +33,33 @@
       if (fill && fill.view) show(fill.view);
     }
   };
+  /* Pay through Paystack: the page supplies the gift details (KACPay.giftDetails), the backend starts the payment. */
+  function startPaystack(btn) {
+    var gift = window.KACPay.giftDetails ? window.KACPay.giftDetails() : null;
+    if (!gift) return close();
+    var cta = btn.querySelector('.pay__cta');
+    btn.disabled = true;
+    if (cta) cta.textContent = 'Connecting…';
+    msg('');
+    fetch('/api/give/initialize', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(gift) })
+      .then(function (res) {
+        if ([404, 405, 501].indexOf(res.status) > -1) return { error: 'Paystack checkout is being set up. Please give with MoMo for now.' };
+        return res.json().catch(function () { return {}; });
+      })
+      .catch(function () { return { error: 'No connection. Please check your internet and try again.' }; })
+      .then(function (data) {
+        if (data && data.authorization_url) { window.location.href = data.authorization_url; return; }
+        btn.disabled = false;
+        if (cta) cta.textContent = 'Continue';
+        msg((data && data.error) || 'We couldn’t start the payment. Please try again.');
+      });
+  }
   dlg.addEventListener('close', function () { document.documentElement.classList.remove('pay-lock'); });
   document.querySelectorAll('[data-pay-open]').forEach(function (b) { b.addEventListener('click', open); });
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg || e.target.closest('[data-pay-close]')) return close();
-    var ps = e.target.closest('[data-paystack-link]');
-    if (ps && ps.getAttribute('href').charAt(0) === '#') {
-      e.preventDefault();
-      var soon = dlg.querySelector('[data-paystack-soon]');
-      if (soon) soon.hidden = false;
-      return;
-    }
+    var ps = e.target.closest('[data-paystack]');
+    if (ps) return startPaystack(ps);
     var go = e.target.closest('[data-pay-go]');
     if (go) show(go.getAttribute('data-pay-go'));
   });
@@ -51,8 +68,21 @@
     e.preventDefault();
     var d = new FormData(form);
     var num = (dlg.querySelector('[data-momo-number]') || {}).textContent || '';
-    var body = 'Name: ' + (d.get('name') || '') + '\nAmount: GHS ' + (d.get('amount') || '') +
-      '\nSent by MoMo to: ' + num.trim() + '\n\nWhat this gift is for:\n' + (d.get('about') || '');
-    window.location.href = 'mailto:give@kingdombearer.com?subject=' + encodeURIComponent('MoMo gift' + (d.get('name') ? ' from ' + d.get('name') : '')) + '&body=' + encodeURIComponent(body);
+    var fields = { name: d.get('name') || '', amount: d.get('amount') ? 'GHS ' + d.get('amount') : '', sent_to: num.trim(), what_it_is_for: d.get('about') || '' };
+    var submit = form.querySelector('[type="submit"]');
+    var label = submit.textContent;
+    submit.disabled = true; submit.textContent = 'Sending…';
+    var mailto = function () {
+      var body = 'Name: ' + fields.name + '\nAmount: ' + fields.amount + '\nSent by MoMo to: ' + fields.sent_to + '\n\nWhat this gift is for:\n' + fields.what_it_is_for;
+      window.location.href = 'mailto:give@kingdombearer.com?subject=' + encodeURIComponent('MoMo gift' + (fields.name ? ' from ' + fields.name : '')) + '&body=' + encodeURIComponent(body);
+    };
+    var send = window.KACForms ? window.KACForms.send('momo-gift', fields) : Promise.resolve({ ok: true, offline: true });
+    send.then(function (r) {
+      submit.disabled = false; submit.textContent = label;
+      if (r.ok && r.offline) return mailto();
+      if (r.ok) { form.reset(); return show('momo-done'); }
+      var err = form.querySelector('.form-error') || form.appendChild(Object.assign(document.createElement('p'), { className: 'form-error' }));
+      err.textContent = r.error; err.hidden = false;
+    });
   });
 })();

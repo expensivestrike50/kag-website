@@ -72,7 +72,6 @@
     section = name;
     $$("[data-adm-nav]").forEach((b) => b.classList.toggle("is-active", b.dataset.admNav === name));
     $$("[data-adm-sec]").forEach((s) => { s.hidden = s.dataset.admSec !== name; });
-    $("[data-adm-save]").hidden = true;
     if (!fromHistory) {
       if (changed && location.hash.slice(1) !== name && location.hash) history.pushState(null, "", `#${name}`);
       else history.replaceState(null, "", `#${name}`);
@@ -167,7 +166,7 @@
       if (["source", "youtube", "facebook", "camera", "zoom", "forceaudio"].includes(el.dataset.cfg)) updateYt();
       if (el.dataset.cfg === "status") updateStatus();
       updatePreviews();
-      markDirty();
+      if (el.dataset.cfg === "status") publish(true); else markDirty();
     });
   });
 
@@ -176,12 +175,6 @@
     const pill = $("[data-adm-status]");
     pill.textContent = live ? "Live" : "Off air";
     pill.classList.toggle("is-live", live);
-    updateOffairWarn();
-  }
-  /* Warn when a valid stream link is set but the status is still Off Air (the website then shows the countdown). */
-  function updateOffairWarn() {
-    const w = $("[data-adm-offair-warn]");
-    if (w) w.hidden = cfg.status === "live" || !streamOf(cfg);
   }
 
   const SRC_NOTES = {
@@ -207,7 +200,6 @@
       $("[data-adm-yt-open]").href = `https://www.youtube.com/watch?v=${id}`;
     }
     $("[data-src-ok]").hidden = !(chk.ok && src !== "youtube");
-    updateOffairWarn();
     if (chk.ok && src !== "youtube") $("[data-src-open]").href = (KACStream.resolve({ source: src, [src]: link }) || {}).url || link;
   }
 
@@ -277,48 +269,50 @@
       </li>`).join("") || '<li class="adm-hint">Nothing scheduled. The live boxes will show “No Live Event”.</li>';
   }
 
-  const saveBar = $("[data-adm-save]");
-  const publishBtn = $("[data-adm-publish]");
+  /* No Save button: edits save by themselves a moment after you stop typing; Go Live and Off Air save at once. */
   const dirty = () => JSON.stringify(cfg) !== savedJson;
+  let publishing = false, again = false, saveTimer = 0;
+  function saveNote(text, error) {
+    $$("[data-adm-autosave]").forEach((n) => { n.textContent = text; n.classList.toggle("is-error", Boolean(error)); });
+  }
   function markDirty() {
-    const d = dirty();
-    saveBar.classList.toggle("is-dirty", d);
-    publishBtn.disabled = !d;
-    $$("[data-adm-publish-head]").forEach((b) => { b.disabled = !d || publishing; b.classList.toggle("is-dirty", d); b.title = d ? "You have unpublished changes" : "No changes to publish"; });
-    const st = $("[data-adm-save-text]"); st.textContent = d ? "You have unpublished changes." : ""; st.hidden = !d;
+    if (!dirty()) return;
+    saveNote("Saving…");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => publish(false), 1200);
   }
   window.addEventListener("beforeunload", (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
 
-  let publishing = false;
-  $$("[data-adm-publish-head]").forEach((b) => b.addEventListener("click", () => publishBtn.click()));
-  publishBtn.addEventListener("click", async () => {
+  async function publish(statusChange) {
+    clearTimeout(saveTimer);
+    if (publishing) { again = true; return; }
     if (cfg.status === "live" && !streamOf(cfg)) {
-      toast(`Add a valid ${KACStream.SOURCES[cfg.source || "youtube"].name} link before going live.`, true);
-      go("live");
+      const msg = `Add a valid ${KACStream.SOURCES[cfg.source || "youtube"].name} link before going live.`;
+      if (statusChange) { cfg.status = "offline"; fillForm(); toast(msg, true); go("live"); }
+      saveNote(statusChange ? "" : msg, !statusChange);
       return;
     }
-    const out = structuredClone(cfg);
+    if (!dirty()) { saveNote("All changes saved"); return; }
+    const snap = JSON.stringify(cfg);
+    const out = JSON.parse(snap);
     out.notes.points = (out.notes.points || []).map((p) => p.trim()).filter(Boolean);
     out.recurring = (out.recurring || []).filter((r) => r.name && r.time);
     out.events = (out.events || []).filter((e) => e.name && e.start);
-    publishBtn.disabled = true;
     publishing = true;
-    $$("[data-adm-publish-head]").forEach((b) => { b.disabled = true; b.textContent = "Publishing…"; });
+    saveNote("Saving…");
     try {
       await api("/api/live", { method: "PUT", body: JSON.stringify(out) });
-      publishing = false;
-      cfg = out;
-      savedJson = JSON.stringify(cfg);
-      fillForm();
+      savedJson = snap;
       navLive();
-      toast(cfg.status === "live" ? "Published. The website is now LIVE." : streamOf(cfg) ? "Published. The website is Off Air and shows the countdown. Switch to Live to show the stream." : "Published.");
+      saveNote("All changes saved");
+      if (statusChange) toast(out.status === "live" ? "You are live. The website shows the stream within about a minute." : "The website is now off air.");
     } catch (ex) {
-      publishing = false;
+      saveNote("Not saved. Check your connection.", true);
       toast(ex.message, true);
-      markDirty();
     }
-    $$("[data-adm-publish-head]").forEach((b) => { b.textContent = "Save & Publish"; });
-  });
+    publishing = false;
+    if (again) { again = false; if (dirty()) publish(false); }
+  }
 
   /* Off air background picture: shrink it in the browser, store it, then save its link with the settings. */
   const offFile = $("[data-adm-offimg-file]");

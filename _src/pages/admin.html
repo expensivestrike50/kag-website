@@ -64,12 +64,11 @@
               <h1>Live Service</h1>
               <div class="adm-mail__seg adm-live__seg" role="radiogroup" aria-label="Status">
                 <label><input type="radio" name="status" value="offline" data-cfg="status"><span>Off Air</span></label>
-                <label><input type="radio" name="status" value="live" data-cfg="status"><span><i class="adm-dot"></i>Live</span></label>
+                <label><input type="radio" name="status" value="live" data-cfg="status"><span><i class="adm-dot"></i>Go Live</span></label>
               </div>
-              <button class="adm-btn adm-btn--dark adm-btn--sm adm-pub" type="button" data-adm-publish-head disabled title="No changes to publish">Save &amp; Publish</button>
+              <span class="adm-autosave" data-adm-autosave></span>
             </header>
             <div class="adm-live__scroll" data-scroll>
-              <p class="adm-offair-warn" data-adm-offair-warn hidden>The stream link is ready, but the website shows the countdown while the status is Off Air. Switch to <b>Live</b> and press Save &amp; Publish to show the stream.</p>
               <div class="adm-live__block" id="live-youtube">
                 <h2>Stream Source</h2>
                 <p class="adm-hint">Choose where the service is streaming, then paste its link. Each new link starts a fresh chat.</p>
@@ -171,7 +170,7 @@
           </aside>
 
           <div class="adm-mail__list adm-live__form">
-            <header class="adm-mail__head"><h1>Message Notes</h1><span class="adm-hint adm-mail__grow">Viewers see these in the Notes tab.</span><button class="adm-btn adm-btn--dark adm-btn--sm adm-pub" type="button" data-adm-publish-head disabled title="No changes to publish">Save &amp; Publish</button></header>
+            <header class="adm-mail__head"><h1>Message Notes</h1><span class="adm-hint adm-mail__grow">Viewers see these in the Notes tab.</span><span class="adm-autosave" data-adm-autosave></span></header>
             <div class="adm-live__scroll" data-scroll>
               <div class="adm-live__block" id="notes-message">
                 <h2>Message</h2>
@@ -215,7 +214,7 @@
           </aside>
 
           <div class="adm-mail__list adm-live__form">
-            <header class="adm-mail__head"><h1>Service Schedule</h1><span class="adm-hint adm-mail__grow">All times GMT (Accra)</span><button class="adm-btn adm-btn--dark adm-btn--sm adm-pub" type="button" data-adm-publish-head disabled title="No changes to publish">Save &amp; Publish</button></header>
+            <header class="adm-mail__head"><h1>Service Schedule</h1><span class="adm-hint adm-mail__grow">All times GMT (Accra)</span><span class="adm-autosave" data-adm-autosave></span></header>
             <div class="adm-live__scroll" data-scroll>
               <div class="adm-live__block" id="sched-regular">
                 <div class="adm-live__bhead"><h2>Regular Times</h2><button class="adm-btn adm-btn--sm" type="button" data-adm-add-recurring>Add Regular Time</button></div>
@@ -320,11 +319,6 @@
         <div class="ke-pages" data-ke-pages><p class="adm-hint">Loading pages…</p></div>
       </section>
 
-      <!-- Save bar -->
-      <div class="adm-save" data-adm-save>
-        <p data-adm-save-text hidden></p>
-        <button class="adm-btn adm-btn--dark adm-btn--lg" type="button" data-adm-publish disabled>Save &amp; Publish</button>
-      </div>
     </main>
   </div>
   <!-- Visual editor (full screen) -->

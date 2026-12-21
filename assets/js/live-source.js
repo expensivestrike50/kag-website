@@ -30,7 +30,7 @@
     try { const u = new URL(String(link || "").trim()); return /^https?:$/.test(u.protocol) ? u : null; } catch { return null; }
   }
   const host = (u, ...names) => names.some((n) => u.hostname === n || u.hostname.endsWith(`.${n}`));
-  /* ForceAudio player address from what the admin pastes: a live link (…/embed/live/ID), the player code
+  /* ForceAudio player address from what the admin pastes: a live link (…/embed/live/ID), a radio link (…/embed/radio/ID), the player code
      (<iframe src="…/embed/ORG">), a live room address (…/live/ID) or the organization page (…/organizations/ORG). */
   function forceaudioSrc(link) {
     link = String(link || "").trim();
@@ -44,7 +44,9 @@
     const id = "([A-Za-z0-9_-]{4,})";
     let r;
     if ((r = path.match(new RegExp(`^/embed/live/${id}$`)))) return `https://useforceaudio.com/embed/live/${r[1]}`;
+    if ((r = path.match(new RegExp(`^/embed/radio/${id}$`)))) return `https://useforceaudio.com/embed/radio/${r[1]}`;
     if ((r = path.match(new RegExp(`^/embed/${id}$`)))) return `https://useforceaudio.com/embed/${r[1]}`;
+    if ((r = path.match(new RegExp(`/radio/${id}$`)))) return `https://useforceaudio.com/embed/radio/${r[1]}`;
     if ((r = path.match(new RegExp(`/live/${id}$`)))) return `https://useforceaudio.com/embed/live/${r[1]}`;
     if ((r = path.match(new RegExp(`^/organizations/${id}$`)))) return `https://useforceaudio.com/embed/${r[1]}`;
     return "";
@@ -57,7 +59,7 @@
     link = String(link || "").trim();
     if (!link) return { ok: false, error: "" };
     if (source === "youtube") return youtubeId(link) ? { ok: true } : { ok: false, error: "That doesn’t look like a YouTube video link." };
-    if (source === "forceaudio") return forceaudioSrc(link) ? { ok: true } : { ok: false, error: "Paste the live link from ForceAudio (Website link on the live screen), or the player code." };
+    if (source === "forceaudio") return forceaudioSrc(link) ? { ok: true } : { ok: false, error: "Paste a ForceAudio live link, radio link or player code." };
     const u = httpUrl(link);
     if (!u) return { ok: false, error: "Paste a full link that starts with https://" };
     if (source === "facebook" && !host(u, "facebook.com", "fb.watch")) return { ok: false, error: "That doesn’t look like a Facebook video link." };

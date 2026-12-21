@@ -182,7 +182,7 @@
     facebook: "Open the live video on Facebook, click Share, then Copy link. The video must be public so everyone can watch it on the website.",
     camera: "The playback link from your camera or streaming encoder, usually ending in .m3u8 (HLS) or .mp4. It plays inside the website.",
     zoom: "Zoom can’t play inside the website. Viewers see a Join on Zoom button that opens your meeting or webinar. The live chat still works on the website.",
-    forceaudio: "Plays inside the website. On the ForceAudio live screen press Website link (computer) or the </> button (phone) and paste it here. You can also paste the player code from Admin panel, Share your page, Live player for your website: it plays every live you start.",
+    forceaudio: "Plays inside the website: Audio Live, Video Live, YouTube, Facebook, Twitch and Owncast. Paste one of these. Live link: on the ForceAudio live screen press Website link (computer) or </> (phone). Radio link: Website link on the radio console; it never changes. Player code: Admin panel, Share your page, Live player for your website; it plays every live you start, and your radio in between.",
   };
   function updateYt() {
     const src = KACStream.SOURCES[cfg.source] ? cfg.source : "youtube";

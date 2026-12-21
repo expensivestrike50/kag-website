@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=1797825462">
-  <link rel="stylesheet" href="assets/css/components.css?v=1797825462">
-  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797825462">
+  <link rel="stylesheet" href="assets/css/base.css?v=1797825611">
+  <link rel="stylesheet" href="assets/css/components.css?v=1797825611">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=1797825611">
   <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="page-admin">
@@ -161,8 +161,12 @@
                 <img data-adm-preview-img src="assets/img/pages/attend-online/stage.jpg" alt="">
                 <span class="adm-preview__badge" data-adm-preview-badge>Off Air</span>
                 <div class="adm-preview__off" data-adm-preview-off><p data-adm-preview-eyebrow></p><strong data-adm-preview-headline></strong></div>
+                <div class="adm-preview__player" data-adm-preview-player hidden></div>
               </div>
-              <p class="adm-preview__title" data-adm-preview-title></p>
+              <div class="adm-preview__row">
+                <p class="adm-preview__title" data-adm-preview-title></p>
+                <button class="adm-link" type="button" data-adm-preview-try hidden>Preview stream</button>
+              </div>
             </div>
             <div class="adm-live__chathead"><strong>Live Chat</strong><button class="adm-link" type="button" data-adm-goto="chat">Open</button></div>
             <ul class="adm-chat__list adm-chat__list--mini adm-live__chat" data-adm-chat-list></ul>
@@ -396,8 +400,8 @@
 
   <div class="adm-toast" data-adm-toast role="status" hidden></div>
 </div>
-<script src="assets/js/live-source.js?v=1797825462" defer></script>
-<script src="assets/js/admin.js?v=1797825462" defer></script>
-<script src="assets/js/admin-editor.js?v=1797825462" defer></script>
+<script src="assets/js/live-source.js?v=1797825611" defer></script>
+<script src="assets/js/admin.js?v=1797825611" defer></script>
+<script src="assets/js/admin-editor.js?v=1797825611" defer></script>
 </body>
 </html>

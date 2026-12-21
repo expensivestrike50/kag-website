@@ -112,6 +112,7 @@
 
   const youtubeId = (l) => KACStream.youtubeId(l);
   const streamOf = (c) => KACStream.resolve(c);
+  let previewTry = false, previewKey = "";
 
   async function loadConfig() {
     let c = null;
@@ -218,7 +219,15 @@
     box.classList.toggle("is-live", live);
     box.classList.toggle("is-off", !live);
     $("[data-adm-preview-img]").src = live && st && st.thumb ? st.thumb : (!live && cfg.offImage) || "assets/img/pages/attend-online/stage.jpg";
-    $("[data-adm-preview-badge]").textContent = live ? (st ? `Live · ${st.name}` : "Live") : cfg.offBadge || "Off Air";
+    // Streams without a thumbnail (ForceAudio, Facebook, camera, Zoom) show their real player: always when Live, or on request while Off Air.
+    if (!st) previewTry = false;
+    const showPlayer = Boolean(st && !st.thumb && (live || previewTry));
+    setPreviewPlayer(showPlayer ? st : null);
+    box.classList.toggle("has-player", showPlayer);
+    const tryBtn = $("[data-adm-preview-try]");
+    tryBtn.hidden = !st || live || Boolean(st.thumb);
+    tryBtn.textContent = previewTry ? "Hide preview" : "Preview stream";
+    $("[data-adm-preview-badge]").textContent = live ? (st ? `Live · ${st.name}` : "Live") : showPlayer ? "Preview · not live yet" : cfg.offBadge || "Off Air";
     $("[data-adm-offimg-thumb]").src = cfg.offImage || "assets/img/pages/attend-online/stage.jpg";
     $("[data-adm-offimg-note]").textContent = cfg.offImage ? "Using your uploaded picture." : "Using the default stage picture.";
     $("[data-adm-offimg-reset]").hidden = !cfg.offImage;
@@ -234,6 +243,17 @@
       : '<p class="adm-notes-prev__empty">No notes yet. Viewers see “Notes will appear here during the service”.</p>';
     renderUpcoming();
   }
+
+  function setPreviewPlayer(st) {
+    const el = $("[data-adm-preview-player]");
+    const key = st ? `${st.source}:${st.src || st.url}` : "";
+    el.hidden = !st;
+    if (key === previewKey) return;
+    previewKey = key;
+    el.innerHTML = st ? KACStream.html(st) : "";
+    if (st) KACStream.mount(el);
+  }
+  $("[data-adm-preview-try]").addEventListener("click", () => { previewTry = !previewTry; updatePreviews(); });
 
   function renderUpcoming() {
     const now = new Date();

@@ -30,6 +30,25 @@
     try { const u = new URL(String(link || "").trim()); return /^https?:$/.test(u.protocol) ? u : null; } catch { return null; }
   }
   const host = (u, ...names) => names.some((n) => u.hostname === n || u.hostname.endsWith(`.${n}`));
+  /* ForceAudio player address from what the admin pastes: a live link (…/embed/live/ID), the player code
+     (<iframe src="…/embed/ORG">), a live room address (…/live/ID) or the organization page (…/organizations/ORG). */
+  function forceaudioSrc(link) {
+    link = String(link || "").trim();
+    const m = link.match(/src\s*=\s*["']([^"']+)["']/i);
+    if (m) link = m[1];
+    let u = httpUrl(link);
+    if (!u || !host(u, "useforceaudio.com")) return "";
+    const next = u.searchParams.get("next");
+    if (next && next.startsWith("/")) u = new URL(next, "https://useforceaudio.com");
+    const path = u.pathname.replace(/\/+$/, "");
+    const id = "([A-Za-z0-9_-]{4,})";
+    let r;
+    if ((r = path.match(new RegExp(`^/embed/live/${id}$`)))) return `https://useforceaudio.com/embed/live/${r[1]}`;
+    if ((r = path.match(new RegExp(`^/embed/${id}$`)))) return `https://useforceaudio.com/embed/${r[1]}`;
+    if ((r = path.match(new RegExp(`/live/${id}$`)))) return `https://useforceaudio.com/embed/live/${r[1]}`;
+    if ((r = path.match(new RegExp(`^/organizations/${id}$`)))) return `https://useforceaudio.com/embed/${r[1]}`;
+    return "";
+  }
   // Short stable id for a link, so each stream gets its own chat room.
   function hash(s) { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return h.toString(36); }
 
@@ -38,6 +57,7 @@
     link = String(link || "").trim();
     if (!link) return { ok: false, error: "" };
     if (source === "youtube") return youtubeId(link) ? { ok: true } : { ok: false, error: "That doesn’t look like a YouTube video link." };
+    if (source === "forceaudio") return forceaudioSrc(link) ? { ok: true } : { ok: false, error: "Paste the live link from ForceAudio (Website link on the live screen), or the player code." };
     const u = httpUrl(link);
     if (!u) return { ok: false, error: "Paste a full link that starts with https://" };
     if (source === "facebook" && !host(u, "facebook.com", "fb.watch")) return { ok: false, error: "That doesn’t look like a Facebook video link." };
@@ -61,13 +81,14 @@
     const room = `${source.slice(0, 2)}-${hash(link)}`;
     if (source === "facebook") return { ...base, kind: "iframe", room, src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&show_text=false&autoplay=true&mute=true&allowfullscreen=true` };
     if (source === "camera") return { ...base, kind: "video", room, src: link };
+    if (source === "forceaudio") { const src = forceaudioSrc(link); return { ...base, kind: "iframe", room, src, url: src }; }
     return { ...base, kind: "link", room };
   }
 
-  /* Player markup. Zoom and ForceAudio can't be played inside the website, so viewers get a button that opens them. */
+  /* Player markup. Zoom can't be played inside the website, so viewers get a button that opens it. */
   function html(s) {
     if (!s) return "";
-    if (s.kind === "iframe") return `<iframe src="${esc(s.src)}" title="Live service video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    if (s.kind === "iframe") return `<iframe src="${esc(s.src)}" title="${s.source === "forceaudio" ? "Our live on ForceAudio" : "Live service video"}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     if (s.kind === "video") return `<video data-kac-stream="${esc(s.src)}" autoplay muted playsinline controls></video>`;
     return `<div class="kac-stream-link"><p>We are live on ${esc(s.name)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.action)}</a></div>`;
   }

@@ -182,7 +182,7 @@
     facebook: "Open the live video on Facebook, click Share, then Copy link. The video must be public so everyone can watch it on the website.",
     camera: "The playback link from your camera or streaming encoder, usually ending in .m3u8 (HLS) or .mp4. It plays inside the website.",
     zoom: "Zoom can’t play inside the website. Viewers see a Join on Zoom button that opens your meeting or webinar. The live chat still works on the website.",
-    forceaudio: "ForceAudio can’t play inside the website. Viewers see a Listen on ForceAudio button that opens your live room. The live chat still works on the website.",
+    forceaudio: "Plays inside the website. On the ForceAudio live screen press Website link (computer) or the </> button (phone) and paste it here. You can also paste the player code from Admin panel, Share your page, Live player for your website: it plays every live you start.",
   };
   function updateYt() {
     const src = KACStream.SOURCES[cfg.source] ? cfg.source : "youtube";
@@ -200,7 +200,7 @@
       $("[data-adm-yt-open]").href = `https://www.youtube.com/watch?v=${id}`;
     }
     $("[data-src-ok]").hidden = !(chk.ok && src !== "youtube");
-    if (chk.ok && src !== "youtube") $("[data-src-open]").href = link;
+    if (chk.ok && src !== "youtube") $("[data-src-open]").href = (KACStream.resolve({ source: src, [src]: link }) || {}).url || link;
   }
 
   /* Live previews: what viewers see, notes tab, coming up */

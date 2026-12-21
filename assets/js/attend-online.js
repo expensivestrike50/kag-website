@@ -54,6 +54,7 @@
   let stream = null;
   function setLive(on, s) {
     video.classList.toggle("is-live", on);
+    video.classList.toggle("is-forceaudio", Boolean(on && s && s.source === "forceaudio"));
     if (on) $(".ao-titlebar__text").prepend(badges);
     else video.insertBefore(badges, $(".ao-caption", video));
     $("[data-ao-live]").hidden = !on;

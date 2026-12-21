@@ -198,6 +198,7 @@ a.ao-card:hover { background: #262626; }
 }
 @media (max-width: 1000px) {
   .ao-video.is-live { aspect-ratio: 16 / 9; }
+  .ao-video.is-live.is-forceaudio { aspect-ratio: auto; height: min(560px, 78vh); }
   .ao-panel:not(.ao-panel--chat) { min-height: 480px; }
 }
 @media (max-width: 760px) {

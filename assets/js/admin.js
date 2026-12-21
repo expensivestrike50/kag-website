@@ -175,6 +175,12 @@
     const pill = $("[data-adm-status]");
     pill.textContent = live ? "Live" : "Off air";
     pill.classList.toggle("is-live", live);
+    updateOffairWarn();
+  }
+  /* Warn when a valid stream link is set but the status is still Off Air (the website then shows the countdown). */
+  function updateOffairWarn() {
+    const w = $("[data-adm-offair-warn]");
+    if (w) w.hidden = cfg.status === "live" || !streamOf(cfg);
   }
 
   const SRC_NOTES = {
@@ -200,6 +206,7 @@
       $("[data-adm-yt-open]").href = `https://www.youtube.com/watch?v=${id}`;
     }
     $("[data-src-ok]").hidden = !(chk.ok && src !== "youtube");
+    updateOffairWarn();
     if (chk.ok && src !== "youtube") $("[data-src-open]").href = (KACStream.resolve({ source: src, [src]: link }) || {}).url || link;
   }
 
@@ -284,7 +291,7 @@
       savedJson = JSON.stringify(cfg);
       fillForm();
       navLive();
-      toast(cfg.status === "live" ? "Published. The website is now LIVE." : "Published.");
+      toast(cfg.status === "live" ? "Published. The website is now LIVE." : streamOf(cfg) ? "Published. The website is Off Air and shows the countdown. Switch to Live to show the stream." : "Published.");
     } catch (ex) {
       publishing = false;
       toast(ex.message, true);

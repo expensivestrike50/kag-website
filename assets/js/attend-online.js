@@ -91,10 +91,13 @@
     return c || {};
   }
 
+  let endTimer = 0;
   function apply(c) {
     cfg = c;
     const s = KACStream.resolve(c);
-    const live = c.status === "live" && Boolean(s);
+    const live = KACStream.isLive(c);
+    clearTimeout(endTimer);
+    if (live && KACStream.endTime(c)) endTimer = setTimeout(() => apply(cfg), KACStream.endTime(c) - Date.now() + 500);
     const newRoom = live ? s.room.replace(/[^\w-]/g, "") : "lobby";
     if (c.eyebrow) $("[data-ao-eyebrow]").textContent = c.eyebrow;
     if (c.headline) $("[data-ao-headline]").textContent = c.headline;
@@ -388,7 +391,7 @@
       new FormData(form).forEach((v, k) => { fields[k] = v; });
       if (fields.name) store.set("kac_chat_name", myName() || String(fields.name).slice(0, 40));
       if (fields.anonymous) delete fields.name; // asked to stay anonymous: don't send the name at all
-      fields.source = cfg && cfg.status === "live" ? `Live: ${cfg.title || "service"}` : "Watch Live page";
+      fields.source = cfg && KACStream.isLive(cfg) ? `Live: ${cfg.title || "service"}` : "Watch Live page";
       const r = window.KACForms ? await window.KACForms.send(form.dataset.aoForm, fields) : { ok: false, error: "Please try again." };
       btn.disabled = false; btn.textContent = label;
       msg.hidden = false;

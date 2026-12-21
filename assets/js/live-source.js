@@ -128,5 +128,15 @@
   }
   const canUnmute = (s) => Boolean(s) && (s.source === "youtube" || s.kind === "video");
 
-  window.KACStream = { SOURCES, resolve, check, html, mount, unmute, canUnmute, youtubeId };
+  /* "Live ends at" (admin, GMT): the website shows the off air screen 3 minutes after it. */
+  const END_GRACE = 3 * 60 * 1000;
+  function endTime(c) {
+    const v = String((c && c.endsAt) || "").trim();
+    if (!v) return 0;
+    const t = Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(v) ? v : `${v}Z`);
+    return Number.isNaN(t) ? 0 : t + END_GRACE;
+  }
+  const ended = (c, now = Date.now()) => { const t = endTime(c); return Boolean(t) && now >= t; };
+  const isLive = (c) => Boolean(c) && c.status === "live" && !ended(c) && Boolean(resolve(c));
+  window.KACStream = { SOURCES, resolve, check, html, mount, unmute, canUnmute, youtubeId, endTime, ended, isLive };
 })();

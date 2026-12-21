@@ -47,9 +47,12 @@
   });
 
   let room = "";
+  let endTimer = 0;
   function apply(cfg) {
     const st = window.KACStream ? KACStream.resolve(cfg) : null;
-    const live = cfg.status === "live" && Boolean(st);
+    const live = Boolean(st) && KACStream.isLive(cfg);
+    clearTimeout(endTimer);
+    if (live && KACStream.endTime(cfg)) endTimer = setTimeout(() => apply(cfg), KACStream.endTime(cfg) - Date.now() + 500);
     const id = live ? `${st.source}:${st.src || st.url}` : "";
     const label = [cfg.title, cfg.location].filter(Boolean).join(" · ");
     cards.forEach((card) => {

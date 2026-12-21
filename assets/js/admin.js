@@ -104,7 +104,7 @@
   /* ---------------- Live settings ---------------- */
   let cfg = {};
   let savedJson = "";
-  const DEFAULTS = { status: "offline", source: "youtube", youtube: "", facebook: "", camera: "", zoom: "", forceaudio: "", offImage: "", offLabel: "", offBadge: "", replayText: "", meta: "", title: "", location: "", eyebrow: "", headline: "", replay: "", notes: { title: "", speaker: "", scripture: "", points: [] }, recurring: [], events: [] };
+  const DEFAULTS = { status: "offline", source: "youtube", youtube: "", facebook: "", camera: "", zoom: "", forceaudio: "", endsAt: "", offImage: "", offLabel: "", offBadge: "", replayText: "", meta: "", title: "", location: "", eyebrow: "", headline: "", replay: "", notes: { title: "", speaker: "", scripture: "", points: [] }, recurring: [], events: [] };
 
   const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), cfg);
   const set = (path, v) => { const ks = path.split("."); const last = ks.pop(); ks.reduce((o, k) => (o[k] ||= {}), cfg)[last] = v; };
@@ -121,10 +121,19 @@
     savedJson = JSON.stringify(cfg);
     fillForm();
     navLive();
+    checkEnded();
   }
+  /* Past "Live ends at" + 3 minutes: the website already shows off air, so switch the admin to Off Air too. */
+  function checkEnded() {
+    if (cfg.status !== "live" || !KACStream.ended(savedCfg())) return;
+    cfg.status = "offline";
+    fillForm();
+    publish(true);
+  }
+  setInterval(checkEnded, 30000);
   function navLive() {
     const c = savedCfg();
-    const live = c.status === "live" && Boolean(streamOf(c));
+    const live = KACStream.isLive(c);
     $("[data-adm-nav-live]").hidden = !live;
     $$("[data-adm-end-live]").forEach((b) => { b.hidden = !live; });
   }
@@ -286,6 +295,7 @@
   async function publish(statusChange) {
     clearTimeout(saveTimer);
     if (publishing) { again = true; return; }
+    if (statusChange && cfg.status === "live" && KACStream.ended(cfg)) { cfg.endsAt = ""; fillForm(); }
     if (cfg.status === "live" && !streamOf(cfg)) {
       const msg = `Add a valid ${KACStream.SOURCES[cfg.source || "youtube"].name} link before going live.`;
       if (statusChange) { cfg.status = "offline"; fillForm(); toast(msg, true); go("live"); }

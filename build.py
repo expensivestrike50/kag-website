@@ -26,7 +26,7 @@ PAGES = SRC / "pages"
 PARTS = SRC / "partials"
 
 # Set to False on launch day to remove the "Coming Soon" overlay from every page.
-COMING_SOON = True
+COMING_SOON = False
 
 import time
 VER = str(int(time.time()))  # cache-busting stamp for CSS/JS links
